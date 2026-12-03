@@ -1,6 +1,6 @@
 # Feature Contract & Tasks: miniprogram-lawyer-entry
 
-- **Contract-Status**: DRAFT (Pending Approval)
+- **Contract-Status**: FROZEN & APPROVED
 - **Feature Branch**: `feature/miniprogram-lawyer-entry`
 - **LoopX Goal**: `miniprogram-lawyer-entry-goal`
 - **Scope**: `apps/miniprogram/**`, `apps/admin-web/**`, `cloudfunctions/**`, `database/migrations/**`, `cloudbase/**`, `packages/shared/**`, `tests/**`, `docs/prd/paralegal-mvp.md`, `docs/adr/0001-self-service-publishing-before-certification.md`, `docs/adr/0002-cloudbase-postgresql-mvp.md`, `docs/adr/0003-tools-category-and-product-boundary.md`, `docs/adr/0004-versioned-ai-configuration.md`, `docs/design/cloudbase-operating-baseline.md`, `docs/design/miniprogram-design-system.md`, `docs/design/admin-ai-configuration.md`, `specs/features/miniprogram-lawyer-entry/**`

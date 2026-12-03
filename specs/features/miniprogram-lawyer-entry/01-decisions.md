@@ -1,6 +1,6 @@
 # Architecture Decisions: miniprogram-lawyer-entry
 
-- **Status**: PROPOSED
+- **Status**: APPROVED BY HUMAN (cuimingming123611@2026-12-03 13:16:40)
 - **Feature**: `miniprogram-lawyer-entry`
 - **Linked ADRs**:
   - [ADR-0001 认证不阻塞自助发布与咨询承接](../../../docs/adr/0001-self-service-publishing-before-certification.md)

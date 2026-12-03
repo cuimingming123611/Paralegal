@@ -5,8 +5,8 @@
 - **Feature Name**: `miniprogram-lawyer-entry`
 - **Branch**: `feature/miniprogram-lawyer-entry`
 - **LoopX Goal**: `miniprogram-lawyer-entry-goal`
-- **Current Status**: `SPEC_READY_FOR_HUMAN_REVIEW`
-- **Contract Status**: `DRAFT (Pending Gate1 Approval)`
+- **Current Status**: APPROVED (Stage 5 TDD Ready)
+- **Contract Status**: FROZEN & APPROVED
 - **Implementation Status**: `NOT_STARTED`
 
 ## 1. 本次 PR 交付什么
