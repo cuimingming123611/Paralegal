@@ -1,0 +1,4 @@
+node_modules/
+dist/
+.loopx/
+.DS_Store
