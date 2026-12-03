@@ -98,10 +98,11 @@ AI 配置后台不在 PR-1 编码范围：
 - PR-2 使用固定发布包完成 AI 追问和摘要；
 - PR-3 实现 AI 全局设置、案型模板、提示词、预览、发布和恢复；
 - 提示词分为固定安全规则、可编辑业务提示词和固定输出 Schema；
-- 后台可以通过受控云函数配置和轮换 API Key；
-- API Key 明文不进入数据库、后台页面、小程序或日志；
-- MVP 使用 AES-256-GCM 保存加密密文，主密钥放在云函数环境变量；
-- 数据库只显示密钥状态和不可逆指纹；若不允许任何密文入库，改用腾讯云 Secret Manager。
+- Web 后台可以配置 AI 参数和 API Key，并保存到 PostgreSQL 的 `ai_settings`；
+- 云函数调用 AI 时直接读取当前配置；
+- 管理后台读取配置时只返回掩码，不返回完整 Key；
+- 完整 Key 不进入小程序、公开接口和日志；
+- MVP 暂不引入 KMS、Secret Manager 或多层加密。
 
 详细方案见 `docs/design/admin-ai-configuration.md` 和 `docs/adr/0004-versioned-ai-configuration.md`。
 

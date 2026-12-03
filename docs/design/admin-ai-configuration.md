@@ -43,7 +43,7 @@ Web 后台需要让平台管理员在不修改代码的情况下维护：
 | AI 总开关 | 紧急停止所有 AI 调用 |
 | 服务商标识 | 只显示别名，不显示密钥 |
 | 模型名称 | 当前使用的模型 |
-| API Key 配置 | 后台可创建或替换；只写入加密密文，不显示原值 |
+| API Key | 后台可编辑，保存到 ai_settings；读取时只返回掩码 |
 | 超时时间 | 单次模型调用超时 |
 | 最大重试次数 | 默认 1 次 |
 | 最大输出 Token | 防止异常长输出 |
@@ -52,45 +52,53 @@ Web 后台需要让平台管理员在不修改代码的情况下维护：
 | 月度预警值 | 只做告警，不自动扣费 |
 | 内容安全模式 | 启用固定安全和禁止规则 |
 
-### 2.1.1 后台密钥配置
+### 2.1.1 AI 配置存储与读取
 
-管理员需要能够在 Web 后台配置 AI Key。密钥采用 write-only 模式：
+MVP 不建设独立的密钥管理系统，AI 配置直接保存到 PostgreSQL 的 `ai_settings` 表。
 
-```text
-管理员输入新 Key
-→ adminCloudFunction 校验管理员身份
-→ AES-256-GCM 加密
-→ 写入 ai_secrets
-→ 返回指纹和配置状态
-```
-
-后台可以显示：
-
-- 服务商；
-- 模型；
-- 密钥状态：已配置、未配置、校验失败、已撤销；
-- 不可逆指纹，例如 `sha256:ab12cd34ef56`；
-- 最近更新时间和操作人。
-
-后台不能显示：
-
-- API Key 原值；
-- 完整 Authorization Header；
-- 可逆编码；
-- 密钥输入历史。
-
-密钥轮换流程：
+建议字段：
 
 ```text
-输入新 Key
-→ 加密
-→ 调用服务商校验
-→ 新 Key 设为 active
-→ 旧 Key 设为 retired
-→ 写审计
+id
+provider
+model
+api_key
+base_url
+temperature
+max_tokens
+timeout_ms
+max_retries
+enabled
+created_by
+updated_by
+created_at
+updated_at
 ```
 
-如果安全规范不允许任何密文进入业务数据库，则切换到腾讯云 Secret Manager，数据库只存 `secret_ref` 和版本号。
+后台行为：
+
+- 管理员可以新增、编辑和停用 AI 配置；
+- API Key 输入框只用于提交新值；
+- 读取配置时只显示掩码，例如 `sk-****3xQ9`；
+- 不提供“查看完整 Key”按钮；
+- 保存和修改写入审计记录。
+
+云函数调用时：
+
+```text
+读取 active ai_settings
+→ 使用数据库中的 api_key
+→ 调用 AI 服务商
+→ 返回并校验结果
+```
+
+约束：
+
+- `ai_settings` 只允许管理员和云函数访问；
+- 小程序、律师端和公开接口不能读取；
+- 日志不得输出完整 API Key；
+- 错误信息不得包含完整请求头；
+- 数据库备份需要限制访问权限。
 ### 2.2 业务场景
 
 | 场景 | MVP | 说明 |
@@ -164,7 +172,7 @@ template_release
 - 超时和重试；
 - 单草稿最大调用次数；
 - 月度用量提示；
-- API Key 配置状态。
+- API Key 掩码和配置状态。
 
 操作：
 
@@ -435,7 +443,7 @@ AI 返回的 `targetInfoItemId` 必须是当前发布包中的有效 ID。
 → 服务端选择当前 active release
 → 草稿写入 ai_release_id
 → AI 追问云函数读取 release
-→ 读取 active ai_secret 并仅在内存中解密
+→ 读取 active ai_settings 并使用数据库中的 API Key
 → 组装固定安全规则 + 业务提示词 + 当前回答
 → 调用模型
 → 服务端校验
@@ -467,9 +475,9 @@ audit_events
 
 - `template_releases` 发布后不可修改；
 - `drafts.ai_release_id` 不可为空；
-- API Key 明文不进入数据库；允许保存加密密文和不可逆指纹；
+- AI 配置直接保存到 ai_settings；API Key 读取时仅返回掩码；
 - `ai_runs` 只保存脱敏输入引用、模型、耗时、状态和 Token；
-- `ai_secrets` 只保存密文、IV、Tag、主密钥版本、指纹和状态，不保存明文；
+- `ai_settings` 只允许管理员和云函数访问；完整 API Key 不返回前端；
 - 配置表只有管理员可读写；
 - 管理员操作和发布操作写审计记录。
 
@@ -491,7 +499,7 @@ audit_events
 
 ### PR-3
 
-- 实现 AI 全局设置和后台密钥配置；
+- 实现 AI 全局设置和后台 AI 配置；
 - 实现案型配置；
 - 实现追问范围和提示词编辑器；
 - 实现摘要配置；
@@ -505,6 +513,6 @@ audit_events
 - 发布包不可变，历史版本可恢复；
 - 新发布不影响已创建草稿；
 - AI 输出经过 Schema 和业务规则校验；
-- 管理员可以配置和轮换 AI Key；API Key 明文不在数据库、Web 页面或小程序中出现；
+- 管理员可以在后台配置和修改 AI Key；完整 Key 不出现在读取接口、小程序或日志中；
 - 发布、恢复和停用操作有审计记录；
 - AI 失败时仍可完成原始信息提交。
