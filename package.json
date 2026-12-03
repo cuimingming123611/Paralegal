@@ -16,6 +16,7 @@
     "@eslint/js": "^9.39.2",
     "@types/node": "^26.6.11",
     "eslint": "^9.39.2",
+    "globals": "^17.15.0",
     "miniprogram-api-typings": "^5.3.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.48.1",
