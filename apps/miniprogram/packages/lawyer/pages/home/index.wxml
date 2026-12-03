@@ -39,6 +39,9 @@
       <button wx:if="{{hasProfile}}" class="secondary-button verification-button" bindtap="openVerification">
         提交或查看认证
       </button>
+      <button wx:if="{{profileStatus === '已发布'}}" class="secondary-button verification-button" bindtap="openChannels">
+        管理分享渠道
+      </button>
     </view>
   </block>
 </view>

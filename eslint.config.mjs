@@ -6,7 +6,13 @@ export default tseslint.config(
   { ignores: ['dist/**', 'node_modules/**', '.loopx/**', 'miniprogram_npm/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
+
   {
+    files: ['apps/admin-web/**/*.js'],
+    languageOptions: {
+      globals: globals.browser,
+    },
+  },  {
     files: ['cloudfunctions/**/*.js'],
     languageOptions: {
       globals: globals.node,

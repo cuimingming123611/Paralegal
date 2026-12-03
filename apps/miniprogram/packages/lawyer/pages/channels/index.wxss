@@ -1,0 +1,15 @@
+.page { min-height: 100vh; padding: 32rpx 28rpx calc(60rpx + env(safe-area-inset-bottom)); box-sizing: border-box; }
+.page-title { color: var(--color-text); font-size: 44rpx; font-weight: 700; }
+.intro { margin-top: 10rpx; line-height: 1.6; }
+.create-card { margin-top: 24rpx; }
+.section-title { margin-bottom: 16rpx; font-size: 32rpx; font-weight: 650; }
+.name-input { height: 70rpx; padding: 0 20rpx; border: 1rpx solid var(--color-border); border-radius: var(--radius-sm); font-size: 28rpx; }
+.picker-row { margin: 18rpx 0; padding: 20rpx; border-radius: var(--radius-sm); background: var(--color-primary-soft); color: var(--color-primary); }
+.notice { margin-top: 24rpx; padding: 20rpx 24rpx; border-radius: var(--radius-md); font-size: 26rpx; }
+.error-notice { color: #9a3d33; background: #fbefed; }
+.state-card { margin-top: 24rpx; }
+.channel-list { margin-top: 24rpx; }
+.channel-card { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18rpx; }
+.channel-name { font-size: 31rpx; font-weight: 650; }
+.channel-code { margin-top: 6rpx; font-size: 24rpx; }
+.share-button { margin: 0; padding: 0 30rpx; border-radius: 10rpx; background: var(--color-primary); color: #fff; font-size: 26rpx; }

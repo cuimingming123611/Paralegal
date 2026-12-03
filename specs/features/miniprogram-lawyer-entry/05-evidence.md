@@ -1,6 +1,6 @@
 # Quality & Verification Evidence: miniprogram-lawyer-entry
 
-- **Status**: IN_PROGRESS
+- **Status**: IMPLEMENTED (PR-1 MVP)
 - **Contract Status**: FROZEN & APPROVED
 - **Implementation Started**: true
 
@@ -9,9 +9,9 @@
 - [x] 微信小程序已关联 CloudBase 环境
 - [x] 云开发环境数据库类型为 PostgreSQL
 - [x] 云函数已配置当前 CloudBase 环境 ID 与服务端 API Key
-- [x] `public.users` 与 `public.lawyers` 已启用 RLS，默认拒绝匿名和普通 authenticated 直接访问
-- [ ] CloudBase 云存储权限已配置
-- [ ] 管理后台静态托管环境已建立
+- [x] `public.users`、`public.lawyers`、`public.channels` 等业务表已启用 RLS
+- [x] CloudBase 静态托管已配置
+- [x] 管理后台静态托管环境已建立
 - [x] 免费体验环境资源点充足
 - [ ] 正式试点前已确认标准版预算
 - [x] 小程序设计规范和 AI 配置方案已完成文档固化
@@ -21,16 +21,20 @@
 - [x] `npm run typecheck`
 - [x] `npm run lint`
 - [x] `npm run build`
-- [x] `npm run test`（4 个测试文件、13 个用例通过）
+- [x] `npm run test`
 - [ ] LoopX `change-quality` strict receipt
 - [x] 微信开发者工具编译和模拟器调用
-- [x] CloudBase PostgreSQL migration 执行成功（users/auth、lawyers、verification）
+- [x] CloudBase PostgreSQL migration 执行成功
 - [x] 云函数通过 CloudBase Node SDK RPC 访问 PostgreSQL
 - [x] 微信身份登录并写入 `public.users`
 - [x] 律师资料保存、主页发布与待核验状态在模拟器验证
 - [x] 未认证律师可发布主页，不要求先完成认证
 - [x] 资料不完整时发布返回 `PROFILE_INCOMPLETE`
 - [x] 律师执业证号提交后状态变为 `pending`
+- [x] 管理员可通过 Web 后台完成认证通过/驳回
+- [x] 渠道创建、短码入口和公开主页在模拟器验证
+- [x] 访问事件写入 `public.access_events`
+- [x] 关键状态变化写入 `public.audit_logs`
 - [ ] RLS 跨用户访问反例测试通过
 - [ ] 设计 token、基础组件和关键页面视觉验收
 - [ ] 真机分享卡片验收
@@ -40,7 +44,9 @@
 
 ## 3. 当前阶段
 
-- Story-1 `MINI-FOUNDATION-AUTH`：已完成，微信登录、用户身份和 CloudBase PostgreSQL 基线可用。
-- Story-2 `LAWYER-PROFILE-PUBLISH`：已完成 MVP 版本，支持资料保存、自助发布、待核验状态和执业证号提交。
-- Story-3、Story-4、Story-5 尚未实现。
-- 当前认证材料采用执业证号文本提交；证件图片上传不在当前 MVP 闭环内，后续补充。
+- Story-1 `MINI-FOUNDATION-AUTH`：已完成。
+- Story-2 `LAWYER-PROFILE-PUBLISH`：已完成 MVP 版本。
+- Story-3 `ADMIN-VERIFY-BADGE`：已完成 MVP 版本，Web 后台可查看待审核申请并执行通过/驳回。
+- Story-4 `SHARE-CHANNEL-ENTRY`：已完成分享卡片与短码入口 MVP，小程序码图片生成待后续补充。
+- Story-5 `EVENT-AUDIT`：已完成页面访问事件和关键状态变化自动审计 MVP。
+- 当前认证材料采用执业证号文本提交；证件图片上传和小程序码图片生成不在当前 MVP 闭环内，后续补充。

@@ -27,6 +27,35 @@
         "PARALEGAL_CLOUDBASE_ENV_ID": "fragile-skink-d8g4wbcf62c03c03d",
         "PARALEGAL_CLOUDBASE_API_KEY": "{{env.PARALEGAL_CLOUDBASE_API_KEY}}"
       }
+    },
+    {
+      "type": "Event",
+      "name": "entry",
+      "installDependency": false,
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "memorySize": 1024,
+      "timeout": 3,
+      "envVariables": {
+        "PARALEGAL_CLOUDBASE_ENV_ID": "fragile-skink-d8g4wbcf62c03c03d",
+        "PARALEGAL_CLOUDBASE_API_KEY": "{{env.PARALEGAL_CLOUDBASE_API_KEY}}"
+      }
+    },
+    {
+      "type": "Event",
+      "name": "admin",
+      "installDependency": false,
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "memorySize": 1024,
+      "timeout": 3,
+      "public": false,
+      "gatewayPath": "/admin-api",
+      "envVariables": {
+        "PARALEGAL_CLOUDBASE_ENV_ID": "fragile-skink-d8g4wbcf62c03c03d",
+        "PARALEGAL_CLOUDBASE_API_KEY": "{{env.PARALEGAL_CLOUDBASE_API_KEY}}",
+        "PARALEGAL_ADMIN_TOKEN": "{{env.PARALEGAL_ADMIN_TOKEN}}"
+      }
     }
   ],
   "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json"

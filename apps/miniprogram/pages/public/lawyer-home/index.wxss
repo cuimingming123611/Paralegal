@@ -1,22 +1,17 @@
-.eyebrow {
-  font-size: 26rpx;
-  margin-bottom: 20rpx;
-}
-.title {
-  font-size: 44rpx;
-  font-weight: 600;
-  color: var(--color-primary);
-}
-.status {
-  display: inline-flex;
-  margin-top: 20rpx;
-  padding: 8rpx 18rpx;
-  border-radius: 999rpx;
-  background: #FFF5E6;
-  color: var(--color-warning);
-  font-size: 26rpx;
-}
-.notice {
-  margin-top: 28rpx;
-  font-size: 28rpx;
-}
+.state-card { margin-top: 40rpx; }
+.section-title { margin-bottom: 16rpx; font-size: 32rpx; font-weight: 650; }
+.error-text { margin-top: 12rpx; color: var(--color-danger); line-height: 1.6; }
+.hero-card { margin-top: 18rpx; padding-top: 36rpx; }
+.eyebrow { color: var(--color-secondary); font-size: 24rpx; letter-spacing: 1rpx; }
+.lawyer-name { margin-top: 16rpx; color: var(--color-primary); font-size: 48rpx; font-weight: 700; }
+.firm-line { margin-top: 8rpx; color: var(--color-text-secondary); font-size: 28rpx; }
+.verification { display: inline-block; margin-top: 22rpx; padding: 8rpx 18rpx; border-radius: 999rpx; font-size: 24rpx; }
+.verification.verified { color: #256044; background: #e9f5ee; }
+.verification.pending { color: #955b00; background: #fbf0dd; }
+.boundary { margin-top: 26rpx; color: var(--color-muted); font-size: 25rpx; line-height: 1.7; }
+.section-card { margin-top: 22rpx; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 12rpx; }
+.tag { padding: 8rpx 16rpx; border-radius: 8rpx; color: var(--color-primary); background: var(--color-primary-soft); font-size: 24rpx; }
+.case-tag { color: var(--color-secondary); background: #eaf4f3; }
+.bio { margin-top: 24rpx; color: var(--color-text-secondary); font-size: 27rpx; line-height: 1.8; }
+.source { margin-top: 22rpx; font-size: 24rpx; }
