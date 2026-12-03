@@ -220,7 +220,8 @@ AI 配置和提示词编辑不在 PR-1 编码范围内。PR-1 只固化：
 - AI 配置的信息架构；
 - 不可变发布包和草稿版本绑定规则；
 - 固定安全规则、业务提示词和输出 Schema 的分层；
-- API Key 不得进入客户端或后台页面；
+- API Key 明文不得进入数据库、客户端、后台页面或日志；管理员可通过受控云函数写入加密密文，后台只显示状态和不可逆指纹；
+- 加密主密钥只存在云函数环境变量，生产阶段优先升级腾讯云 KMS 或 Secret Manager；
 - PR-2 使用固定发布包，PR-3 实现后台配置、预览、发布和恢复。
 
 详细方案见 `docs/design/admin-ai-configuration.md` 和 `docs/adr/0004-versioned-ai-configuration.md`。本 PR 不冻结 AI 运行时的实现接口。
