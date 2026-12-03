@@ -3,9 +3,9 @@
 - **Contract-Status**: DRAFT (Pending Approval)
 - **Feature Branch**: `feature/miniprogram-lawyer-entry`
 - **LoopX Goal**: `miniprogram-lawyer-entry-goal`
-- **Scope**: `apps/miniprogram/**`, `apps/admin-web/**`, `cloudfunctions/**`, `database/migrations/**`, `cloudbase/**`, `packages/shared/**`, `tests/**`, `docs/prd/paralegal-mvp.md`, `docs/adr/0001-self-service-publishing-before-certification.md`, `docs/adr/0002-cloudbase-postgresql-mvp.md`, `docs/adr/0003-tools-category-and-product-boundary.md`, `docs/design/cloudbase-operating-baseline.md`, `specs/features/miniprogram-lawyer-entry/**`
+- **Scope**: `apps/miniprogram/**`, `apps/admin-web/**`, `cloudfunctions/**`, `database/migrations/**`, `cloudbase/**`, `packages/shared/**`, `tests/**`, `docs/prd/paralegal-mvp.md`, `docs/adr/0001-self-service-publishing-before-certification.md`, `docs/adr/0002-cloudbase-postgresql-mvp.md`, `docs/adr/0003-tools-category-and-product-boundary.md`, `docs/adr/0004-versioned-ai-configuration.md`, `docs/design/cloudbase-operating-baseline.md`, `docs/design/miniprogram-design-system.md`, `docs/design/admin-ai-configuration.md`, `specs/features/miniprogram-lawyer-entry/**`
 - **依赖顺序**: `Story-1` -> `Story-2` -> `Story-3` / `Story-4` -> `Story-5`
-- **引用**: `REQ-ENTRY-1`, `REQ-POSITION-1`, `REQ-LAWYER-1`, `REQ-LAWYER-2`, `REQ-LAWYER-3`, `REQ-ADMIN-1`, `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3`, `REQ-EVENT-1`, `REQ-AUDIT-1`, `ADR-0001`, `ADR-0002`, `ADR-0003`
+- **引用**: `REQ-ENTRY-1`, `REQ-POSITION-1`, `REQ-DESIGN-1`, `REQ-LAWYER-1`, `REQ-LAWYER-2`, `REQ-LAWYER-3`, `REQ-ADMIN-1`, `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3`, `REQ-EVENT-1`, `REQ-AUDIT-1`, `ADR-0001`, `ADR-0002`, `ADR-0003`, `ADR-0004`
 
 ## 1. 契约冻结 (TypeScript Interfaces & Invariants)
 
@@ -191,7 +191,7 @@ export type ApiResult<T> =
 
 | AC | Story | 覆盖 REQ / ADR | 验收断言 |
 |---|---|---|---|
-| **AC-1** | `Story-1` | `REQ-ENTRY-1`, `REQ-POSITION-1`, `REQ-LAWYER-1`, `ADR-0002` | 一个原生微信小程序可通过 `wx.login` 建立会话；律师分包只在律师角色下可进入；服务端拒绝跨账号读取和修改律师资料 |
+| **AC-1** | `Story-1` | `REQ-ENTRY-1`, `REQ-POSITION-1`, `REQ-DESIGN-1`, `REQ-LAWYER-1`, `ADR-0002` | 一个原生微信小程序可通过 `wx.login` 建立会话；律师分包只在律师角色下可进入；服务端拒绝跨账号读取和修改律师资料 |
 | **AC-2** | `Story-2` | `REQ-LAWYER-1`, `REQ-LAWYER-2`, `ADR-0001` | 注册律师资料完整时可自行发布；认证状态为 `not_submitted/pending/rejected` 时仍可发布；缺必填字段时返回 `PROFILE_INCOMPLETE` |
 | **AC-3** | `Story-3` | `REQ-LAWYER-3`, `REQ-ADMIN-1` | 管理员可通过或驳回认证；通过后公开页返回 `verified=true`；驳回或未认证时返回 `verified=false` 且不展示认证标识；审核不改变主页状态 |
 | **AC-4** | `Story-4` | `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3` | 律师可创建唯一渠道并生成分享路径和二维码；分享卡片与二维码使用同一短码解析到同一律师和渠道；分享路径、场景参数和重复打开均不改变归属 |
@@ -200,6 +200,7 @@ export type ApiResult<T> =
 | **AC-7** | `Story-4`, `Story-5` | `REQ-SHARE-2`, `REQ-SHARE-3` | 篡改 `lawyerId/channelId`、使用他人入口、停用渠道、下线主页和禁用账号均不能绕过服务端解析与校验 |
 | **AC-8** | `Story-3`, `Story-5` | `REQ-AUDIT-1` | 每条关键审计记录包含操作者类型、操作者 ID、动作、目标、前后状态、结果和请求 ID；审计不包含敏感正文且不能由客户端修改 |
 | **AC-9** | `Story-1` | `REQ-POSITION-1`, `ADR-0003` | 小程序按工具类报审，优先“工具-办公”；页面文案和导航不表现为法律服务平台或公开律师市场，不提供平台法律意见、律师排名、推荐或撮合 |
+| **AC-10** | `Story-1`, `Story-2`, `Story-4` | `REQ-DESIGN-1` | 客户页和律师页使用统一设计 token、基础组件、原生导航和安全区；关键页面覆盖空状态、加载、错误、弱网和真机验收 |
 
 ### Negative Invariants
 
@@ -212,6 +213,17 @@ export type ApiResult<T> =
 - 手机号、认证材料和 OpenID 不得出现在公开页响应。
 - 重复点击发布、创建渠道和审核请求不得产生重复审计事实。
 
+### 2.1 跨 PR AI 配置边界
+
+AI 配置和提示词编辑不在 PR-1 编码范围内。PR-1 只固化：
+
+- AI 配置的信息架构；
+- 不可变发布包和草稿版本绑定规则；
+- 固定安全规则、业务提示词和输出 Schema 的分层；
+- API Key 不得进入客户端或后台页面；
+- PR-2 使用固定发布包，PR-3 实现后台配置、预览、发布和恢复。
+
+详细方案见 `docs/design/admin-ai-configuration.md` 和 `docs/adr/0004-versioned-ai-configuration.md`。本 PR 不冻结 AI 运行时的实现接口。
 ## 3. Verification Plan
 
 | 维度 | 验证内容 | 预期证据 |
@@ -220,7 +232,7 @@ export type ApiResult<T> =
 | Integration | CloudBase PostgreSQL 测试环境、云函数调用、RLS、SQL 事务、管理员审核、主页发布、渠道创建、事件写入 | 集成测试连接 PostgreSQL 模式测试环境并通过 |
 | UI / E2E | 律师注册、资料填写、发布、渠道创建、分享卡、二维码、公开页展示 | 微信开发者工具自动化和真机手工验收记录 |
 | Security | 跨律师写入、越权审核、伪造入口、失效入口、敏感字段泄露、重复提交 | 安全用例全部通过，无 High/Medium 缺陷 |
-| Manual / Real WeChat | 分享卡片、群聊打开、二维码扫码、未认证提示、管理员审核后标识变化 | 真机截图或录屏证据，绑定测试版本号 |
+| Manual / Real WeChat | 分享卡片、群聊打开、二维码扫码、未认证提示、管理员审核后标识变化、设计规范和弱网状态 | 真机截图或录屏证据，绑定测试版本号 |
 
 ### 3.1 执行命令
 
@@ -250,7 +262,7 @@ npm run test
 
 ## 5. 任务清单 (Tasks)
 
-- [ ] `t1` (`Story-1`): 初始化原生小程序、分包、共享类型、CloudBase PostgreSQL 环境、RLS 基线和登录会话。
+- [ ] `t1` (`Story-1`): 初始化原生小程序、设计 token 和基础组件、分包、共享类型、CloudBase PostgreSQL 环境、RLS 基线和登录会话。
 - [ ] `t2` (`Story-2`): 实现律师资料、发布资格、自助发布和待核验公开状态。
 - [ ] `t3` (`Story-3`): 实现管理员登录、认证审核、认证标识与基础审核页面。
 - [ ] `t4` (`Story-4`): 实现渠道创建、分享卡片、小程序码、入口短码和入口会话。

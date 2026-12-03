@@ -20,6 +20,7 @@
 7. 客户通过入口短码进入，云函数解析唯一律师和渠道。
 8. 访问事件和关键操作结构化审计。
 9. Web 后台仅提供律师认证审核所需的最小页面。
+10. 固化小程序设计规范和 Web 后台 AI 配置方案；AI 配置界面在 PR-3 实现，不在 PR-1 编码范围。
 
 ## 2. 正式技术基线
 
@@ -90,6 +91,8 @@
 5. 分享短码和云函数解析是否满足渠道统计与防篡改要求。
 6. RLS 与云函数权限边界是否足够清晰。
 7. 认证审核和关键写操作是否需要增加额外审计字段。
+8. 小程序设计风格是否符合律师端和客户侧场景。
+9. AI 配置、提示词版本和发布包方案是否满足后续运营。
 
 ## 6. 过程文档索引
 
@@ -98,7 +101,10 @@
 3. [03-stories.md](03-stories.md) — 5 个可独立验证的 Story
 4. [04-contract.md](04-contract.md) — TypeScript 契约、19 条不变量、AC 矩阵和 Verification Plan
 5. [05-evidence.md](05-evidence.md) — 待执行验证清单
-6. [PR_DESCRIPTION.md](PR_DESCRIPTION.md) — 待创建 GitHub PR 时使用的四段式说明
+6. [miniprogram-design-system.md](../../../docs/design/miniprogram-design-system.md) — 小程序视觉、组件和场景设计规范
+7. [admin-ai-configuration.md](../../../docs/design/admin-ai-configuration.md) — Web 后台 AI 配置、提示词和发布方案
+8. [0004-versioned-ai-configuration.md](../../../docs/adr/0004-versioned-ai-configuration.md) — AI 发布包 ADR
+9. [PR_DESCRIPTION.md](PR_DESCRIPTION.md) — 待创建 GitHub PR 时使用的四段式说明
 
 ## 7. Gate1 前状态
 
@@ -106,10 +112,12 @@
 - [x] 认证与发布解耦决策已形成 ADR
 - [x] CloudBase PostgreSQL 决策已形成 ADR
 - [x] 工具类产品边界已形成 ADR
+- [x] 小程序设计规范已建立
+- [x] Web 后台 AI 配置与发布包方案已建立
 - [x] 费用与资质基线已建立
 - [x] Story 与 AC 已映射
 - [x] TypeScript 契约已形成
-- [ ] 人类评审本 Feature 胶囊
+- [ ] 人类评审本 Feature 胶囊、设计规范和 AI 配置方案
 - [ ] 推送分支并创建 Draft PR
 - [ ] 第二 GitHub 账号完成 Gate1 契约评论
 - [ ] 执行 `loopx-flow approve contract miniprogram-lawyer-entry`

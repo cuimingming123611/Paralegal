@@ -6,6 +6,7 @@
   - [ADR-0001 认证不阻塞自助发布与咨询承接](../../../docs/adr/0001-self-service-publishing-before-certification.md)
   - [ADR-0002 MVP 使用 CloudBase PostgreSQL 模式](../../../docs/adr/0002-cloudbase-postgresql-mvp.md)
   - [ADR-0003 小程序按工具类报审](../../../docs/adr/0003-tools-category-and-product-boundary.md)
+  - [ADR-0004 AI 配置采用不可变发布包](../../../docs/adr/0004-versioned-ai-configuration.md)
 - **Product Baseline**: [paralegal-mvp.md](../../../docs/prd/paralegal-mvp.md)
 - **Operating Baseline**: [cloudbase-operating-baseline.md](../../../docs/design/cloudbase-operating-baseline.md)
 
@@ -115,6 +116,29 @@ Web 管理后台
 - 不承诺委托或诉讼结果；
 - 页面文案避免“法律服务平台”“在线法律咨询平台”等表述；
 - 律师认证材料只作为产品内部风控数据，不作为法律服务类目资质。
+### 决策 10：使用统一小程序设计规范
+
+采纳 [miniprogram-design-system.md](../../../docs/design/miniprogram-design-system.md)。
+
+- 设计关键词为可信、克制、专业、低压力、清晰；
+- 客户侧一屏一事，律师侧强调效率；
+- 使用墨蓝、暖白和少量铜色；
+- 客户页放主包，律师页放分包；
+- 使用微信原生组件、原生导航、`rpx` 和安全区；
+- 状态和异常必须同时有文字和视觉提示；
+- 不建设公开律师市场、排名或推荐视觉。
+
+### 决策 11：AI 配置使用版本化发布包
+
+采纳 [ADR-0004](../../../docs/adr/0004-versioned-ai-configuration.md) 和 [admin-ai-configuration.md](../../../docs/design/admin-ai-configuration.md)。
+
+- PR-1 只固化设计、数据边界和管理员权限，不实现 AI 配置界面；
+- PR-2 使用固定发布包完成 AI 运行时；
+- PR-3 实现 AI 全局设置、案型配置、提示词编辑、预览、发布和恢复；
+- 提示词分为固定安全规则、可编辑业务提示词和固定输出 Schema；
+- AI 发布包绑定模板、提示词、模型参数和输出 Schema；
+- 草稿创建后绑定 `ai_release_id`，不因后台发布新版本而变化；
+- API Key 只存在云函数环境变量。
 ## 3. 数据边界
 
 - 公开页只返回公开资料、认证标识和接单状态。

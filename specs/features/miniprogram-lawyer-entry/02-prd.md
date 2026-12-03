@@ -1,7 +1,7 @@
 # Lean PRD: miniprogram-lawyer-entry
 
-- **Covered Requirements**: `REQ-ENTRY-1`, `REQ-POSITION-1`, `REQ-LAWYER-1`, `REQ-LAWYER-2`, `REQ-LAWYER-3`, `REQ-ADMIN-1`, `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3`, `REQ-EVENT-1`, `REQ-AUDIT-1`
-- **Linked ADRs**: `ADR-0001`, `ADR-0002`, `ADR-0003`
+- **Covered Requirements**: `REQ-ENTRY-1`, `REQ-POSITION-1`, `REQ-DESIGN-1`, `REQ-LAWYER-1`, `REQ-LAWYER-2`, `REQ-LAWYER-3`, `REQ-ADMIN-1`, `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3`, `REQ-EVENT-1`, `REQ-AUDIT-1`
+- **Linked ADRs**: `ADR-0001`, `ADR-0002`, `ADR-0003`, `ADR-0004`
 - **Product Baseline**: [paralegal-mvp.md](../../../docs/prd/paralegal-mvp.md)
 
 ## 1. 核心用户旅程
@@ -39,7 +39,9 @@
 - 访问、案型点击等基础事件；
 - 关键操作结构化审计；
 - 账号禁用、主页下线、接单暂停的服务端规则；
-- 工具类产品定位和页面文案边界。
+- 工具类产品定位和页面文案边界；
+- 小程序设计 token、组件和关键页面规范；
+- Web 后台 AI 配置数据模型和 PR 边界设计。
 
 ### Out of Scope
 
@@ -49,7 +51,8 @@
 - 订阅、支付和额度购买；
 - 朋友圈文案；
 - 平台公开律师搜索和推荐；
-- 复杂 RBAC 和审计查询界面。
+- 复杂 RBAC 和审计查询界面；
+- PR-1 中的 AI 配置界面；AI 配置在 PR-3 实现，PR-1 只固化设计与发布包边界。
 
 ## 3. 承重假设与反证
 

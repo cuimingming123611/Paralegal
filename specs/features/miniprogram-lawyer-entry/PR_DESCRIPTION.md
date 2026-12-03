@@ -62,6 +62,15 @@ This PR decouples certification from self-service publishing. A lawyer can publi
 - 管理后台使用 CloudBase 静态网站托管；
 - 数据库变更使用可追踪 SQL migration。
 
+### 设计规范
+
+- 设计关键词为可信、克制、专业、低压力、清晰；
+- 客户侧一屏一事，律师侧强调效率；
+- 使用墨蓝、暖白和少量铜色；
+- 客户页放主包，律师页放分包；
+- 使用原生导航、`rpx` 和安全区；
+- 状态和异常同时显示文字与视觉提示。
+
 ### 微信原生能力
 
 - `wx.login`：建立微信身份；
@@ -80,6 +89,18 @@ This PR decouples certification from self-service publishing. A lawyer can publi
 4. 页面启动后调用云函数 `resolveEntry(entryCode)`。
 5. 云函数校验账号、主页、接单和渠道状态，返回律师公开资料、渠道信息和 `entrySessionId`。
 6. 客户端不能提交 `lawyerId` 或 `channelId` 来决定归属。
+
+### AI 配置边界
+
+AI 配置后台不在 PR-1 编码范围：
+
+- PR-1 只固化信息架构、发布包和版本边界；
+- PR-2 使用固定发布包完成 AI 追问和摘要；
+- PR-3 实现 AI 全局设置、案型模板、提示词、预览、发布和恢复；
+- 提示词分为固定安全规则、可编辑业务提示词和固定输出 Schema；
+- API Key 只存在云函数环境变量。
+
+详细方案见 `docs/design/admin-ai-configuration.md` 和 `docs/adr/0004-versioned-ai-configuration.md`。
 
 ### 认证状态
 
@@ -111,6 +132,9 @@ not_submitted → pending → verified
 | 认证解耦决策 | `docs/adr/0001-self-service-publishing-before-certification.md` |
 | CloudBase PostgreSQL 决策 | `docs/adr/0002-cloudbase-postgresql-mvp.md` |
 | 工具类产品边界 | `docs/adr/0003-tools-category-and-product-boundary.md` |
+| 小程序设计规范 | `docs/design/miniprogram-design-system.md` |
+| Web 后台 AI 配置方案 | `docs/design/admin-ai-configuration.md` |
+| AI 发布包决策 | `docs/adr/0004-versioned-ai-configuration.md` |
 | 费用与资质基线 | `docs/design/cloudbase-operating-baseline.md` |
 | 实现取舍 | `specs/features/miniprogram-lawyer-entry/01-decisions.md` |
 | Story 与 AC | `specs/features/miniprogram-lawyer-entry/03-stories.md` |
@@ -129,6 +153,8 @@ not_submitted → pending → verified
 - [ ] 是否接受 CloudBase PostgreSQL 模式和供应商绑定？
 - [ ] 免费环境只用于开发，正式试点升级标准版，是否接受？
 - [ ] 工具类产品定位和页面文案边界是否清晰？
+- [ ] 小程序设计风格是否符合律师端和客户侧场景？
+- [ ] AI 配置、提示词版本和发布包设计是否满足后续运营？
 - [ ] 未认证律师允许通过本人入口接单，是否接受？
 - [ ] “资料待核验”提示是否符合业务和合规要求？
 - [ ] Web 后台本期只做认证审核，是否足够？
@@ -177,6 +203,8 @@ not_submitted → pending → verified
 - [ ] `ADR-0001` 与产品规则一致。
 - [ ] `ADR-0002` 明确 PostgreSQL 模式和访问边界。
 - [ ] `ADR-0003` 明确工具类定位和产品边界。
+- [ ] 小程序设计规范已评审。
+- [ ] Web 后台 AI 配置方案和 `ADR-0004` 已评审。
 - [ ] 入口短码不超过小程序码 `scene` 32 字符限制。
 - [ ] 所有公开接口不返回手机号、OpenID、认证材料或内部备注。
 - [ ] 所有关键写操作包含审计记录。
