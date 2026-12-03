@@ -1,0 +1,13 @@
+<view class="page">
+  <view class="card">
+    <view class="eyebrow muted">律师个人咨询信息整理工具</view>
+    <view class="title">{{lawyerName}}</view>
+    <view class="status">{{statusText}}</view>
+    <view class="notice muted">
+      本工具用于整理咨询事实和信息，不构成法律意见。律师资料以最终发布内容为准。
+    </view>
+  </view>
+  <view class="bottom-action">
+    <button class="primary-button" disabled>开始整理咨询信息</button>
+  </view>
+</view>

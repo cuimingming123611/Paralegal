@@ -1,0 +1,59 @@
+page {
+  --color-primary: #243B53;
+  --color-secondary: #2F6F73;
+  --color-accent: #B0895A;
+  --color-bg: #F7F5F1;
+  --color-card: #FFFFFF;
+  --color-text: #1F2933;
+  --color-muted: #667085;
+  --color-border: #E4E7EC;
+  --color-success: #2F7D5A;
+  --color-warning: #A15C00;
+  --color-danger: #B42318;
+  --radius-card: 16rpx;
+  --space-page: 32rpx;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: "PingFang SC", "Noto Sans SC", sans-serif;
+  font-size: 30rpx;
+  line-height: 1.6;
+}
+
+.page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: var(--space-page);
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
+}
+
+.card {
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+  padding: 32rpx;
+  box-shadow: 0 8rpx 28rpx rgba(36, 59, 83, 0.06);
+}
+
+.primary-button {
+  min-height: 88rpx;
+  border-radius: 12rpx;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 32rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bottom-action {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: rgba(247, 245, 241, 0.96);
+  border-top: 1rpx solid var(--color-border);
+}
+
+.muted {
+  color: var(--color-muted);
+}
