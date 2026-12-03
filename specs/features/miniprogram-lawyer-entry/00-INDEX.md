@@ -5,9 +5,9 @@
 - **Feature Name**: `miniprogram-lawyer-entry`
 - **Branch**: `feature/miniprogram-lawyer-entry`
 - **LoopX Goal**: `miniprogram-lawyer-entry-goal`
-- **Current Status**: APPROVED (Stage 5 TDD Ready)
+- **Current Status**: IN_PROGRESS (Story-1/2 Implemented)
 - **Contract Status**: FROZEN & APPROVED
-- **Implementation Status**: `NOT_STARTED`
+- **Implementation Status**: `IN_PROGRESS`
 
 ## 1. 本次 PR 交付什么
 

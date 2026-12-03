@@ -1,0 +1,122 @@
+.page {
+  min-height: 100vh;
+  padding: 32rpx 28rpx calc(180rpx + env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+
+.page-title {
+  color: var(--color-text);
+  font-size: 44rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+
+.intro {
+  margin-top: 10rpx;
+  line-height: 1.6;
+}
+
+.state-card {
+  margin-top: 28rpx;
+}
+
+.notice {
+  margin-top: 24rpx;
+  padding: 20rpx 24rpx;
+  border-radius: var(--radius-md);
+  font-size: 26rpx;
+  line-height: 1.6;
+}
+
+.error-notice {
+  color: #9a3d33;
+  background: #fbefed;
+  border: 1rpx solid #efd2cd;
+}
+
+.success-notice {
+  color: #256044;
+  background: #edf7f1;
+  border: 1rpx solid #cce5d8;
+}
+
+.form-card {
+  margin-top: 24rpx;
+  padding: 10rpx 24rpx;
+}
+
+.field {
+  display: block;
+  padding: 22rpx 0;
+  border-bottom: 1rpx solid var(--color-border);
+}
+
+.field:last-child {
+  border-bottom: 0;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 12rpx;
+  color: var(--color-text);
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.field-input,
+.field-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--color-text);
+  font-size: 29rpx;
+  background: transparent;
+}
+
+.field-input {
+  height: 52rpx;
+}
+
+.field-textarea {
+  min-height: 190rpx;
+  line-height: 1.6;
+}
+
+.case-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16rpx;
+}
+
+.case-option {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 16rpx 18rpx;
+  border: 1rpx solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  font-size: 26rpx;
+}
+
+.case-option.selected {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  background: var(--color-primary-soft);
+}
+
+.actions {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  gap: 18rpx;
+  padding: 20rpx 28rpx calc(20rpx + env(safe-area-inset-bottom));
+  background: rgba(247, 245, 241, 0.96);
+  border-top: 1rpx solid var(--color-border);
+}
+
+.actions button {
+  flex: 1;
+  margin: 0;
+}

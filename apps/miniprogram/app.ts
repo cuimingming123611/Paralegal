@@ -17,6 +17,7 @@ App<IAppOption>({
         this.globalData.session = session;
       })
       .catch((error: unknown) => {
+        this.globalData.session = null;
         console.error('[auth] 登录失败', error);
       });
   },

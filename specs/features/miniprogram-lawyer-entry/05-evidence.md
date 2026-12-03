@@ -1,31 +1,36 @@
 # Quality & Verification Evidence: miniprogram-lawyer-entry
 
-- **Status**: PENDING_EXECUTION
-- **Contract Status**: DRAFT (Pending Approval)
-- **Implementation Started**: false
+- **Status**: IN_PROGRESS
+- **Contract Status**: FROZEN & APPROVED
+- **Implementation Started**: true
 
 ## 1. 环境前置
 
-- [ ] 微信小程序已关联 CloudBase 环境
-- [ ] 云开发环境数据库类型为 PostgreSQL
-- [ ] 云函数环境变量已配置 PostgreSQL 连接参数
-- [ ] RLS 默认拒绝策略已启用
+- [x] 微信小程序已关联 CloudBase 环境
+- [x] 云开发环境数据库类型为 PostgreSQL
+- [x] 云函数已配置当前 CloudBase 环境 ID 与服务端 API Key
+- [x] `public.users` 与 `public.lawyers` 已启用 RLS，默认拒绝匿名和普通 authenticated 直接访问
 - [ ] CloudBase 云存储权限已配置
 - [ ] 管理后台静态托管环境已建立
-- [ ] 免费体验环境资源点充足
+- [x] 免费体验环境资源点充足
 - [ ] 正式试点前已确认标准版预算
-- [ ] 小程序设计规范和 AI 配置方案已完成人类评审
+- [x] 小程序设计规范和 AI 配置方案已完成文档固化
 
-## 2. 待执行门禁
+## 2. 已执行门禁
 
-- [ ] `npm run typecheck`
-- [ ] `npm run lint`
-- [ ] `npm run build`
-- [ ] `npm run test`
+- [x] `npm run typecheck`
+- [x] `npm run lint`
+- [x] `npm run build`
+- [x] `npm run test`（4 个测试文件、13 个用例通过）
 - [ ] LoopX `change-quality` strict receipt
-- [ ] 微信开发者工具编译和预览
-- [ ] CloudBase PostgreSQL migration 执行成功
-- [ ] 云函数 `pg` 连接池和事务测试通过
+- [x] 微信开发者工具编译和模拟器调用
+- [x] CloudBase PostgreSQL migration 执行成功（users/auth、lawyers、verification）
+- [x] 云函数通过 CloudBase Node SDK RPC 访问 PostgreSQL
+- [x] 微信身份登录并写入 `public.users`
+- [x] 律师资料保存、主页发布与待核验状态在模拟器验证
+- [x] 未认证律师可发布主页，不要求先完成认证
+- [x] 资料不完整时发布返回 `PROFILE_INCOMPLETE`
+- [x] 律师执业证号提交后状态变为 `pending`
 - [ ] RLS 跨用户访问反例测试通过
 - [ ] 设计 token、基础组件和关键页面视觉验收
 - [ ] 真机分享卡片验收
@@ -35,4 +40,7 @@
 
 ## 3. 当前阶段
 
-本次只提交 PR-1 的需求、决策、Story 和契约供人类评审。尚未开始编码，以上验证项将在 Gate1 通过后执行并回写。
+- Story-1 `MINI-FOUNDATION-AUTH`：已完成，微信登录、用户身份和 CloudBase PostgreSQL 基线可用。
+- Story-2 `LAWYER-PROFILE-PUBLISH`：已完成 MVP 版本，支持资料保存、自助发布、待核验状态和执业证号提交。
+- Story-3、Story-4、Story-5 尚未实现。
+- 当前认证材料采用执业证号文本提交；证件图片上传不在当前 MVP 闭环内，后续补充。

@@ -1,0 +1,33 @@
+{
+  "functionRoot": "cloudfunctions",
+  "envId": "fragile-skink-d8g4wbcf62c03c03d",
+  "functions": [
+    {
+      "type": "Event",
+      "name": "auth",
+      "installDependency": false,
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "memorySize": 1024,
+      "timeout": 3,
+      "envVariables": {
+        "PARALEGAL_CLOUDBASE_ENV_ID": "fragile-skink-d8g4wbcf62c03c03d",
+        "PARALEGAL_CLOUDBASE_API_KEY": "{{env.PARALEGAL_CLOUDBASE_API_KEY}}"
+      }
+    },
+    {
+      "type": "Event",
+      "name": "lawyer",
+      "installDependency": false,
+      "runtime": "Nodejs24.11",
+      "handler": "index.main",
+      "memorySize": 1024,
+      "timeout": 3,
+      "envVariables": {
+        "PARALEGAL_CLOUDBASE_ENV_ID": "fragile-skink-d8g4wbcf62c03c03d",
+        "PARALEGAL_CLOUDBASE_API_KEY": "{{env.PARALEGAL_CLOUDBASE_API_KEY}}"
+      }
+    }
+  ],
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json"
+}

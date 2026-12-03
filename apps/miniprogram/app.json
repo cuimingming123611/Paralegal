@@ -6,7 +6,9 @@
     {
       "root": "packages/lawyer",
       "pages": [
-        "pages/home/index"
+        "pages/home/index",
+        "pages/profile/index",
+        "pages/verification/index"
       ]
     }
   ],

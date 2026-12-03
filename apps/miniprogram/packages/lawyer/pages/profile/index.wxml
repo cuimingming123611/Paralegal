@@ -1,0 +1,61 @@
+<view class="page">
+  <view class="page-title">完善律师资料</view>
+  <view class="muted intro">资料保存后即可发布，不需要等待认证审核。</view>
+
+  <view wx:if="{{loading}}" class="card state-card">
+    <view class="section-title">正在读取资料</view>
+    <view class="muted">请稍候。</view>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{error}}" class="notice error-notice">{{error}}</view>
+    <view wx:if="{{success}}" class="notice success-notice">{{success}}</view>
+
+    <view class="card form-card">
+      <label class="field">
+        <text class="field-label">姓名 *</text>
+        <input class="field-input" maxlength="40" value="{{displayName}}" data-field="displayName" bindinput="onFieldInput" placeholder="请输入对外展示的姓名" />
+      </label>
+
+      <label class="field">
+        <text class="field-label">律所 *</text>
+        <input class="field-input" maxlength="100" value="{{firmName}}" data-field="firmName" bindinput="onFieldInput" placeholder="请输入律所名称" />
+      </label>
+
+      <label class="field">
+        <text class="field-label">城市 *</text>
+        <input class="field-input" maxlength="40" value="{{city}}" data-field="city" bindinput="onFieldInput" placeholder="例如：上海" />
+      </label>
+
+      <label class="field">
+        <text class="field-label">擅长领域 *</text>
+        <input class="field-input" maxlength="200" value="{{practiceAreasText}}" data-field="practiceAreasText" bindinput="onFieldInput" placeholder="多个领域用逗号分隔" />
+      </label>
+
+      <label class="field">
+        <text class="field-label">个人简介 *</text>
+        <textarea class="field-textarea" maxlength="1000" value="{{bio}}" data-field="bio" bindinput="onFieldInput" placeholder="介绍服务范围、办案经验和沟通方式" />
+      </label>
+
+      <label class="field">
+        <text class="field-label">联系电话（不公开）</text>
+        <input class="field-input" type="number" maxlength="30" value="{{contactPhone}}" data-field="contactPhone" bindinput="onFieldInput" placeholder="用于平台联系，不展示在公开页" />
+      </label>
+
+      <view class="field">
+        <text class="field-label">可接案型 *</text>
+        <checkbox-group class="case-grid" bindchange="onCaseTypeChange">
+          <label wx:for="{{caseOptions}}" wx:key="value" class="case-option {{item.checked ? 'selected' : ''}}">
+            <checkbox value="{{item.value}}" checked="{{item.checked}}" color="#24445C" />
+            <text>{{item.label}}</text>
+          </label>
+        </checkbox-group>
+      </view>
+    </view>
+
+    <view class="actions">
+      <button class="secondary-button" loading="{{saving}}" disabled="{{saving || publishing}}" bindtap="saveDraft">保存草稿</button>
+      <button class="primary-button" loading="{{publishing}}" disabled="{{saving || publishing}}" bindtap="publish">保存并发布主页</button>
+    </view>
+  </block>
+</view>

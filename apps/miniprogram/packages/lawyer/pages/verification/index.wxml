@@ -1,0 +1,33 @@
+<view class="page">
+  <view class="page-title">律师认证</view>
+  <view class="muted intro">认证不阻塞主页发布和客户咨询承接。管理员审核通过后，公开主页会显示“已认证律师”。</view>
+
+  <view wx:if="{{loading}}" class="card state-card">
+    <view class="section-title">正在读取认证状态</view>
+    <view class="muted">请稍候。</view>
+  </view>
+
+  <block wx:else>
+    <view class="card status-card">
+      <view class="status-label">当前状态</view>
+      <view class="status-value">{{statusLabel}}</view>
+    </view>
+
+    <view wx:if="{{error}}" class="notice error-notice">{{error}}</view>
+    <view wx:if="{{success}}" class="notice success-notice">{{success}}</view>
+
+    <view wx:if="{{canSubmit}}" class="card form-card">
+      <label class="field">
+        <text class="field-label">律师执业证号</text>
+        <input class="field-input" maxlength="60" value="{{lawyerLicenseNo}}" bindinput="onLicenseInput" placeholder="请输入执业证号，仅供平台内部核验" />
+      </label>
+      <view class="muted privacy-note">执业证号不会展示在公开主页，也不会出现在分享页面。</view>
+      <button class="primary-button submit-button" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">提交认证材料</button>
+    </view>
+
+    <view wx:elif="{{verificationStatus === 'pending'}}" class="card pending-card">
+      <view class="section-title">等待管理员核验</view>
+      <view class="muted">你可以继续使用主页和分享功能，无需等待审核完成。</view>
+    </view>
+  </block>
+</view>

@@ -7,7 +7,7 @@ import {
 
 describe('foundation auth contract', () => {
   it('requires a configured CloudBase environment id', () => {
-    expect(CLOUD_ENV_ID).toBe('related-locust-d3gmlhtu4538143ea');
+    expect(CLOUD_ENV_ID).toBe('fragile-skink-d8g4wbcf62c03c03d');
     expect(hasCloudEnvId()).toBe(true);
   });
 
