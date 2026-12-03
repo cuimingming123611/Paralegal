@@ -1,7 +1,7 @@
 # Lean PRD: miniprogram-lawyer-entry
 
 - **Covered Requirements**: `REQ-ENTRY-1`, `REQ-LAWYER-1`, `REQ-LAWYER-2`, `REQ-LAWYER-3`, `REQ-ADMIN-1`, `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3`, `REQ-EVENT-1`, `REQ-AUDIT-1`
-- **Linked ADR**: `ADR-0001`
+- **Linked ADRs**: `ADR-0001`, `ADR-0002`
 - **Product Baseline**: [paralegal-mvp.md](../../../docs/prd/paralegal-mvp.md)
 
 ## 1. 核心用户旅程
@@ -28,7 +28,8 @@
 ### In Scope
 
 - 一个原生微信小程序及律师分包；
-- `wx.login` 与角色身份；
+- wx.login、微信云开发身份与角色隔离；
+- CloudBase PostgreSQL 模式和 RLS 权限基线；
 - 律师资料填写、保存和发布；
 - 认证材料提交；
 - Web 后台认证审核；
@@ -82,3 +83,5 @@
 - 同一渠道的分享卡片和二维码解析到同一律师和渠道。
 - 客户端伪造律师、渠道参数无效果。
 - 管理员审核、主页发布和渠道状态变化均可追溯。
+- 云开发环境为 PostgreSQL 模式，关键写操作只通过云函数完成。
+- 未认证律师只能通过本人入口进入咨询闭环，且页面状态透明。

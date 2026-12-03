@@ -3,9 +3,9 @@
 - **Contract-Status**: DRAFT (Pending Approval)
 - **Feature Branch**: `feature/miniprogram-lawyer-entry`
 - **LoopX Goal**: `miniprogram-lawyer-entry-goal`
-- **Scope**: `apps/miniprogram/**`, `apps/admin-web/**`, `cloudfunctions/**`, `packages/shared/**`, `tests/**`, `docs/prd/paralegal-mvp.md`, `docs/adr/0001-self-service-publishing-before-certification.md`, `specs/features/miniprogram-lawyer-entry/**`
+- **Scope**: `apps/miniprogram/**`, `apps/admin-web/**`, `cloudfunctions/**`, `database/migrations/**`, `cloudbase/**`, `packages/shared/**`, `tests/**`, `docs/prd/paralegal-mvp.md`, `docs/adr/0001-self-service-publishing-before-certification.md`, `docs/adr/0002-cloudbase-postgresql-mvp.md`, `docs/design/cloudbase-operating-baseline.md`, `specs/features/miniprogram-lawyer-entry/**`
 - **依赖顺序**: `Story-1` -> `Story-2` -> `Story-3` / `Story-4` -> `Story-5`
-- **引用**: `REQ-ENTRY-1`, `REQ-LAWYER-1`, `REQ-LAWYER-2`, `REQ-LAWYER-3`, `REQ-ADMIN-1`, `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3`, `REQ-EVENT-1`, `REQ-AUDIT-1`, `ADR-0001`
+- **引用**: `REQ-ENTRY-1`, `REQ-LAWYER-1`, `REQ-LAWYER-2`, `REQ-LAWYER-3`, `REQ-ADMIN-1`, `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3`, `REQ-EVENT-1`, `REQ-AUDIT-1`, `ADR-0001`, `ADR-0002`
 
 ## 1. 契约冻结 (TypeScript Interfaces & Invariants)
 
@@ -24,9 +24,16 @@ export type ChannelKind =
   | 'offline'
   | 'custom';
 export type ActorType = 'client' | 'lawyer' | 'admin' | 'system';
+export type CloudBaseDatabaseMode = 'postgresql';
 
 export type JsonPrimitive = string | number | boolean | null;
 export type JsonValue = JsonPrimitive | JsonValue[] | { [key: string]: JsonValue };
+
+export interface CloudFunctionContext {
+  openid: string;
+  appid: string;
+  unionid: string | null;
+}
 
 export interface SessionIdentity {
   userId: string;
@@ -172,12 +179,18 @@ export type ApiResult<T> =
 10. **INV-10 数据最小化**：公开接口和事件不得返回或记录手机号全文、认证材料地址、OpenID、内部审核备注和后续案情正文。
 11. **INV-11 二维码长度**：`wxacode.getUnlimited` 使用的 `scene` 总长度不得超过微信限制的 32 个字符。
 12. **INV-12 幂等性**：创建渠道、发布主页和认证审核必须支持请求幂等，不得因重复点击产生重复渠道或重复审计事实。
+13. **INV-13 PostgreSQL 环境**：云开发环境必须是 `postgresql` 模式；文档型数据库环境不得作为本项目正式环境。
+14. **INV-14 环境不可切换**：数据库类型在云开发环境创建后不可更改，开发和正式环境都必须从 PostgreSQL 模式创建。
+15. **INV-15 身份来源**：云函数必须从微信云开发上下文读取 OpenID；不得使用客户端传入的 OpenID、用户 ID 或律师 ID 作为可信身份。
+16. **INV-16 RLS 默认拒绝**：PostgreSQL 表启用 RLS；未配置明确 Policy 的角色不得访问业务表。service role、数据库密码和后端 API Key 不得进入小程序。
+17. **INV-17 SQL 安全**：云函数通过环境变量配置 `PGHOST`、`PGPORT`、`PGDATABASE`、`PGUSER`、`PGPASSWORD`；所有 SQL 使用参数占位符，连接池上限从 3～5 起步。
+18. **INV-18 写操作边界**：律师资料发布、认证审核、渠道状态、事件和审计等关键写操作必须经过云函数；客户端只允许在 RLS 保护下执行明确的只读查询。
 
 ## 2. AC 矩阵
 
 | AC | Story | 覆盖 REQ / ADR | 验收断言 |
 |---|---|---|---|
-| **AC-1** | `Story-1` | `REQ-ENTRY-1`, `REQ-LAWYER-1` | 一个原生微信小程序可通过 `wx.login` 建立会话；律师分包只在律师角色下可进入；服务端拒绝跨账号读取和修改律师资料 |
+| **AC-1** | `Story-1` | `REQ-ENTRY-1`, `REQ-LAWYER-1`, `ADR-0002` | 一个原生微信小程序可通过 `wx.login` 建立会话；律师分包只在律师角色下可进入；服务端拒绝跨账号读取和修改律师资料 |
 | **AC-2** | `Story-2` | `REQ-LAWYER-1`, `REQ-LAWYER-2`, `ADR-0001` | 注册律师资料完整时可自行发布；认证状态为 `not_submitted/pending/rejected` 时仍可发布；缺必填字段时返回 `PROFILE_INCOMPLETE` |
 | **AC-3** | `Story-3` | `REQ-LAWYER-3`, `REQ-ADMIN-1` | 管理员可通过或驳回认证；通过后公开页返回 `verified=true`；驳回或未认证时返回 `verified=false` 且不展示认证标识；审核不改变主页状态 |
 | **AC-4** | `Story-4` | `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3` | 律师可创建唯一渠道并生成分享路径和二维码；分享卡片与二维码使用同一短码解析到同一律师和渠道；分享路径、场景参数和重复打开均不改变归属 |
@@ -202,7 +215,7 @@ export type ApiResult<T> =
 | 维度 | 验证内容 | 预期证据 |
 |---|---|---|
 | Unit | 状态机、发布资格、认证标识、入口解析、入口会话、审计字段、幂等键 | Vitest 单测全部通过，覆盖正反例 |
-| Integration | 云函数调用、数据库事务、管理员审核、主页发布、渠道创建、事件写入 | 集成测试连接隔离测试环境并通过 |
+| Integration | CloudBase PostgreSQL 测试环境、云函数调用、RLS、SQL 事务、管理员审核、主页发布、渠道创建、事件写入 | 集成测试连接 PostgreSQL 模式测试环境并通过 |
 | UI / E2E | 律师注册、资料填写、发布、渠道创建、分享卡、二维码、公开页展示 | 微信开发者工具自动化和真机手工验收记录 |
 | Security | 跨律师写入、越权审核、伪造入口、失效入口、敏感字段泄露、重复提交 | 安全用例全部通过，无 High/Medium 缺陷 |
 | Manual / Real WeChat | 分享卡片、群聊打开、二维码扫码、未认证提示、管理员审核后标识变化 | 真机截图或录屏证据，绑定测试版本号 |
@@ -220,21 +233,22 @@ npm run test
 
 - 微信登录：单测使用 Contract Fake 的 `wx.login`/`jscode2session`；真机验收使用真实微信测试号。
 - 分享和二维码：自动化可验证路径和短码；最终必须在真实微信环境完成分享卡片和扫码验证。
-- 管理员审核：集成测试使用隔离数据库；真机验收使用测试管理员账号。
+- 管理员审核：集成测试使用 CloudBase PostgreSQL 测试环境；真机验收使用测试管理员账号。
+- PostgreSQL：集成测试使用真实 PostgreSQL 协议连接；禁止用内存数据库代替 RLS 和事务验证。
 
 ## 4. Story 执行表
 
 | Story ID | Required Write Scope | Depends On | Validation Command |
 |---|---|---|---|
-| `Story-1` | `apps/miniprogram/app.*`, `apps/miniprogram/services/**`, `cloudfunctions/api/**`, `packages/shared/**`, `tests/unit/foundation/**` | - | `npm run test` |
-| `Story-2` | `apps/miniprogram/packages/lawyer/pages/home/**`, `apps/miniprogram/packages/lawyer/pages/profile/**`, `apps/miniprogram/packages/lawyer/pages/verification/**`, `cloudfunctions/api/lawyer/**`, `packages/shared/lawyer/**`, `tests/unit/lawyer/**` | `Story-1` | `npm run test` |
-| `Story-3` | `apps/admin-web/**`, `cloudfunctions/api/admin/**`, `packages/shared/admin/**`, `tests/unit/admin/**` | `Story-1`, `Story-2` | `npm run test` |
-| `Story-4` | `apps/miniprogram/pages/public/**`, `apps/miniprogram/packages/lawyer/pages/channels/**`, `cloudfunctions/api/entry/**`, `packages/shared/entry/**`, `tests/unit/entry/**` | `Story-2` | `npm run test` |
-| `Story-5` | `cloudfunctions/api/events/**`, `cloudfunctions/api/audit/**`, `packages/shared/events/**`, `packages/shared/audit/**`, `tests/unit/events/**`, `tests/integration/**` | `Story-3`, `Story-4` | `npm run test` |
+| `Story-1` | `apps/miniprogram/app.*`, `apps/miniprogram/services/**`, `cloudfunctions/auth/**`, `database/migrations/001_*`, `cloudbase/**`, `packages/shared/**`, `tests/unit/foundation/**` | - | `npm run test` |
+| `Story-2` | `apps/miniprogram/packages/lawyer/pages/home/**`, `apps/miniprogram/packages/lawyer/pages/profile/**`, `apps/miniprogram/packages/lawyer/pages/verification/**`, `cloudfunctions/lawyer/**`, `database/migrations/002_*`, `packages/shared/lawyer/**`, `tests/unit/lawyer/**` | `Story-1` | `npm run test` |
+| `Story-3` | `apps/admin-web/**`, `cloudfunctions/admin/**`, `database/migrations/003_*`, `packages/shared/admin/**`, `tests/unit/admin/**` | `Story-1`, `Story-2` | `npm run test` |
+| `Story-4` | `apps/miniprogram/pages/public/**`, `apps/miniprogram/packages/lawyer/pages/channels/**`, `cloudfunctions/entry/**`, `database/migrations/004_*`, `packages/shared/entry/**`, `tests/unit/entry/**` | `Story-2` | `npm run test` |
+| `Story-5` | `cloudfunctions/events/**`, `cloudfunctions/audit/**`, `database/migrations/005_*`, `packages/shared/events/**`, `packages/shared/audit/**`, `tests/unit/events/**`, `tests/integration/**` | `Story-3`, `Story-4` | `npm run test` |
 
 ## 5. 任务清单 (Tasks)
 
-- [ ] `t1` (`Story-1`): 初始化原生小程序、分包、共享类型、CloudBase 环境与登录会话。
+- [ ] `t1` (`Story-1`): 初始化原生小程序、分包、共享类型、CloudBase PostgreSQL 环境、RLS 基线和登录会话。
 - [ ] `t2` (`Story-2`): 实现律师资料、发布资格、自助发布和待核验公开状态。
 - [ ] `t3` (`Story-3`): 实现管理员登录、认证审核、认证标识与基础审核页面。
 - [ ] `t4` (`Story-4`): 实现渠道创建、分享卡片、小程序码、入口短码和入口会话。
@@ -246,20 +260,27 @@ npm run test
 ### 6.1 外部依赖
 
 - 微信小程序 AppID、测试号和开发者权限；
-- 微信云开发环境和环境 ID；
+- PostgreSQL 模式的微信云开发环境和环境 ID；
+- 官方计费基线：https://cloud.tencent.com/document/product/876/127357；
+- CloudBase 免费体验环境用于开发，正式试点升级标准版；
 - 管理员测试账号；
-- 小程序码生成所需 AppSecret，仅保存在云函数环境变量。
+- CloudBase PostgreSQL 连接参数，仅保存在云函数环境变量；
+- 小程序码生成所需 AppSecret，仅保存在云函数环境变量；
+- 小程序主体认证、备案和法律服务类目资质。
 
 ### 6.2 主要风险
 
 1. 未认证律师接收咨询可能被滥用：通过待核验标识、仅本人渠道入口、账号禁用和后续线索上限控制。
-2. CloudBase 供应商锁定：共享服务层接口，页面不直接依赖数据库集合。
-3. 分享参数被伪造：服务端短码解析，客户端不参与归属计算。
-4. 二维码和分享在开发者工具中的行为与真机不同：合并前必须真机验收。
-5. 单小程序包体增长：客户页放主包，律师页放分包，控制主包资源。
-
+2. CloudBase 供应商锁定：页面通过云函数和共享类型访问业务能力，数据库结构使用可迁移 SQL。
+3. 免费环境到期：小程序发布后免费环境通常仅保留到上线后第 15 天，正式试点前升级标准版并验证备份。
+4. 分享参数被伪造：服务端短码解析，客户端不参与归属计算。
+5. RLS 或云函数权限配置错误：默认拒绝、权限反例测试和 service role 隔离。
+6. 数据库连接池耗尽：云函数连接池从 3～5 开始并按实例数估算。
+7. 二维码和分享在开发者工具中的行为与真机不同：合并前必须真机验收。
+8. 单小程序包体增长：客户页放主包，律师页放分包，控制主包资源。
 ### 6.3 回滚
 
 - 小程序版本：回退到上一个线上版本。
 - 云函数：按环境恢复上一版本。
-- 数据：认证和发布状态均为增量字段，不删除已有资料；回滚时停止新入口解析，保留既有数据。
+- 数据：认证和发布状态均为增量字段，不删除已有资料；标准版使用 7 天数据回档，回滚时停止新入口解析并保留既有数据。
+- 数据库结构：通过 SQL migration 前滚/回滚，禁止依赖控制台不可追溯修改。

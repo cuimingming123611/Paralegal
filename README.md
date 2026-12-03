@@ -6,7 +6,9 @@
 
 - 一个原生微信小程序：客户公开页在主包，律师工作台在分包。
 - 一个极简 Web 业务后台：MVP 先用于律师认证审核。
-- 后端采用微信云开发 CloudBase：云函数、云数据库、云存储和静态托管。
+- 后端采用微信云开发 CloudBase PostgreSQL 模式。
+- 关键写操作通过云函数完成，数据库启用 RLS。
+- 认证材料使用 CloudBase 云存储，管理后台使用静态网站托管。
 
 核心闭环：
 
@@ -24,15 +26,25 @@ PR-1：`miniprogram-lawyer-entry`
 - 自助主页发布；
 - 异步认证审核；
 - 渠道分享入口和二维码；
-- 服务端入口短码解析；
-- 访问事件和结构化审计。
+- 云函数入口短码解析；
+- 访问事件和结构化审计；
+- CloudBase PostgreSQL、RLS 和 SQL migration 基线。
 
 客户案情采集、AI 追问与摘要、线索工作台、模板业务后台在后续 PR 交付。
+
+## 费用与资质
+
+- 开发测试：CloudBase 免费体验环境，¥0；
+- 正式小范围试点：建议标准版约 ¥199/月；
+- AI 模型和短信另计；
+- 上线前需要小程序主体认证、备案和法律服务类目资质。
 
 ## 文档
 
 - [MVP 需求基线](docs/prd/paralegal-mvp.md)
 - [认证与发布解耦决策](docs/adr/0001-self-service-publishing-before-certification.md)
+- [CloudBase PostgreSQL 决策](docs/adr/0002-cloudbase-postgresql-mvp.md)
+- [CloudBase 运行与费用基线](docs/design/cloudbase-operating-baseline.md)
 - [PR-1 Feature Capsule](specs/features/miniprogram-lawyer-entry/00-INDEX.md)
 - [PR-1 契约](specs/features/miniprogram-lawyer-entry/04-contract.md)
 - [PR-1 说明草稿](specs/features/miniprogram-lawyer-entry/PR_DESCRIPTION.md)

@@ -2,8 +2,11 @@
 
 - **Status**: PROPOSED
 - **Feature**: `miniprogram-lawyer-entry`
-- **Linked ADR**: [ADR-0001](../../../docs/adr/0001-self-service-publishing-before-certification.md)
+- **Linked ADRs**:
+  - [ADR-0001 认证不阻塞自助发布与咨询承接](../../../docs/adr/0001-self-service-publishing-before-certification.md)
+  - [ADR-0002 MVP 使用 CloudBase PostgreSQL 模式](../../../docs/adr/0002-cloudbase-postgresql-mvp.md)
 - **Product Baseline**: [paralegal-mvp.md](../../../docs/prd/paralegal-mvp.md)
+- **Operating Baseline**: [cloudbase-operating-baseline.md](../../../docs/design/cloudbase-operating-baseline.md)
 
 ## 1. 产品与交付边界
 
@@ -25,37 +28,78 @@
 
 ### 决策 2：微信原生技术栈
 
-采用 WXML、WXSS、TypeScript、微信原生组件和原生 API；通过 `miniprogram-ci` 发布。不使用 uni-app、Taro、H5 或 WebView 承载核心流程。
+采用 WXML、WXSS、TypeScript、微信原生组件、`wx.cloud` 和微信原生 API。通过 `miniprogram-ci` 发布。不使用 uni-app、Taro、H5 或 WebView 承载核心流程。
 
-### 决策 3：微信云开发 CloudBase 作为 MVP 后端
+### 决策 3：CloudBase PostgreSQL 模式
 
-采用云函数、云数据库、云存储和静态网站托管。所有敏感写操作通过云函数完成，小程序端不直接写业务集合。
+采纳 [ADR-0002](../../../docs/adr/0002-cloudbase-postgresql-mvp.md)。
 
-选择原因：
+创建云开发环境时选择 PostgreSQL 模式。该类型创建后不可更改，因此开发和正式环境都必须从 PostgreSQL 模式开始。
 
-- 降低 MVP 服务器与运维成本；
-- 原生集成微信登录、文件上传和小程序码能力；
-- 后续可通过服务层适配迁移到独立 API。
+采用：
 
-### 决策 4：认证与发布解耦
+- 云函数；
+- PostgreSQL；
+- RLS；
+- 云存储；
+- 静态网站托管；
+- CloudBase 身份认证。
+
+不采用：
+
+- 文档型数据库作为主数据库；
+- service role 密钥进入小程序；
+- 小程序直接修改关键业务表；
+- 控制台手工改表代替 SQL migration。
+
+### 决策 4：数据访问边界
+
+```text
+小程序公开读取
+→ CloudBase 客户端 SDK + RLS
+
+小程序关键写操作
+→ wx.cloud.callFunction
+→ Cloud Function
+→ pg Pool
+→ PostgreSQL 事务 + RLS/服务端校验
+
+Web 管理后台
+→ 受控管理员身份
+→ Cloud Function / CloudBase 数据访问
+→ PostgreSQL
+```
+
+关键规则：
+
+1. 云函数从微信云开发上下文获取 OpenID。
+2. 客户端不得传入或覆盖 `lawyerId`、认证状态、渠道归属和审计身份。
+3. service role 和 PostgreSQL 密码只能存在于云函数环境变量。
+4. 所有 SQL 使用参数占位符。
+5. 关键写操作和审计记录在同一 PostgreSQL 事务中完成。
+
+### 决策 5：认证与发布解耦
 
 采纳 [ADR-0001](../../../docs/adr/0001-self-service-publishing-before-certification.md)。认证审核异步进行，主页发布和咨询承接不等待认证。
 
-### 决策 5：分享入口使用服务端短码
+### 决策 6：分享入口使用服务端短码
 
-律师和渠道不直接暴露为客户端可修改的业务主键。每次分享使用随机 `entryCode`，服务端解析为唯一律师和渠道，并签发短时 `entrySessionId`。
+律师和渠道不直接暴露为客户端可修改的业务主键。每次分享使用随机 `entryCode`，云函数解析为唯一律师和渠道，并签发短时 `entrySessionId`。
 
 放弃方案：分享链接直接携带 `lawyerId` 和 `channelId`。该方案可被客户篡改并伪造线索归属。
 
-### 决策 6：审计由系统自动写入
+### 决策 7：审计由系统自动写入
 
 关键业务写操作在云函数事务中自动生成结构化审计记录。审计不使用普通应用日志代替，也不要求管理员日常逐条查看。
 
-选择原因：
+### 决策 8：免费环境与正式套餐
 
-- 可追溯认证、发布、禁用和渠道状态变化；
-- 支持争议处理、数据统计来源说明和隐私合规调查；
-- 不增加实时人工运营负担。
+- 开发和内部测试使用 CloudBase 免费体验环境；
+- 正式试点前升级为 CloudBase 标准版；
+- 免费环境在小程序发布后通常只保留到上线后第 15 天；
+- 个人版仅用于极低流量验证，不作为正式法律业务环境。
+
+费用和资质细节见 [CloudBase 运行与费用基线](../../../docs/design/cloudbase-operating-baseline.md)。
 
 ## 3. 数据边界
 
@@ -63,9 +107,11 @@
 - 手机号、认证材料、OpenID 和内部审核备注不出现在公开接口。
 - 事件记录不包含案情正文和完整手机号。
 - 审计记录保存业务对象 ID、状态变化和原因，不保存敏感正文。
+- 认证材料存入 CloudBase 云存储，通过短时授权地址访问。
 
 ## 4. 本次取舍
 
-- 采用 CloudBase 换取更低的 MVP 运维成本，接受供应商锁定风险。
+- 采用 CloudBase PostgreSQL 换取更低的 MVP 运维成本，接受微信云开发供应商绑定。
+- 使用标准 PostgreSQL 连接和 SQL migration，保持数据模型可迁移。
 - 采用单小程序换取发布效率，接受律师端与客户端的包体和角色隔离设计要求。
 - 采用待核验标识换取自助闭环，接受一定程度转化率损失。
