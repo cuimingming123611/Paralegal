@@ -13,3 +13,7 @@
 .channel-name { font-size: 31rpx; font-weight: 650; }
 .channel-code { margin-top: 6rpx; font-size: 24rpx; }
 .share-button { margin: 0; padding: 0 30rpx; border-radius: 10rpx; background: var(--color-primary); color: #fff; font-size: 26rpx; }
+.channel-card { flex-wrap: wrap; }
+.channel-actions { display: flex; gap: 10rpx; }
+.qr-button { background: var(--color-secondary); }
+.qr-image { width: 260rpx; height: 260rpx; margin: 20rpx auto 0; display: block; border-radius: 12rpx; }

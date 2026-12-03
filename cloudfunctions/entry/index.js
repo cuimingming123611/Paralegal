@@ -115,6 +115,49 @@ exports.main = async (event, context) => {
       const mapped = mapFailure(result, requestId);
       return mapped || { ok: true, data: { tracked: true } };
     }
+    if (action === 'createQrCode') {
+      const channelId = typeof event.channelId === 'string' ? event.channelId : '';
+      if (!channelId) return failure('INVALID_INPUT', '缺少渠道 ID', requestId);
+
+      const channelResult = await callRpc('get_lawyer_channel_for_qr', {
+        p_openid: OPENID,
+        p_channel_id: channelId,
+      });
+      const channelMapped = mapFailure(channelResult, requestId);
+      if (channelMapped) return channelMapped;
+
+      const scene = `e=${channelResult.entryCode}`;
+      if (scene.length > 32) {
+        return failure('INVALID_INPUT', '入口场景值超过微信限制', requestId);
+      }
+
+      try {
+        const qr = await cloud.openapi.wxacode.getUnlimited({
+          scene,
+          page: 'pages/public/lawyer-home/index',
+          checkPath: false,
+          envVersion: 'trial',
+          width: 430,
+        });
+        const fileContent = qr && qr.buffer ? qr.buffer : qr;
+        const uploaded = await cloud.uploadFile({
+          cloudPath: `channel-qrcodes/${channelId}.png`,
+          fileContent,
+        });
+        const tempUrls = await cloud.getTempFileURL({ fileList: [uploaded.fileID] });
+        const file = tempUrls.fileList && tempUrls.fileList[0];
+        return {
+          ok: true,
+          data: {
+            qrCodeAvailable: Boolean(file && file.tempFileURL),
+            qrCodeUrl: (file && file.tempFileURL) || '',
+          },
+        };
+      } catch (qrError) {
+        const detail = qrError && (qrError.errCode || qrError.code || qrError.name);
+        return failure('QR_UNAVAILABLE', `小程序码生成失败${detail ? `（${detail}）` : ''}`, requestId);
+      }
+    }
     return failure('INVALID_INPUT', '不支持的入口操作', requestId);
   } catch (error) {
     console.error('[entry] request failed', error && error.name ? error.name : 'unknown');

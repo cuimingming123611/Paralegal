@@ -1,4 +1,4 @@
-import { createChannel, listChannels } from '../../../../services/entry';
+import { createChannel, createChannelQrCode, listChannels } from '../../../../services/entry';
 import type { ChannelKind, ChannelSummary } from '../../../../services/entry-contract';
 
 const KIND_OPTIONS: Array<{ label: string; value: ChannelKind }> = [
@@ -20,7 +20,7 @@ Page({
     loading: true,
     creating: false,
     error: '',
-    channels: [] as ChannelSummary[],
+    channels: [] as Array<ChannelSummary & { qrCodeUrl?: string }>,
     name: '',
     kind: 'moments' as ChannelKind,
     kindOptions: KIND_OPTIONS,
@@ -69,6 +69,21 @@ Page({
     }
   },
 
+  async generateQrCode(event: WechatMiniprogram.TouchEvent) {
+    const channelId = event.currentTarget.dataset.channelId as string;
+    if (!channelId) return;
+    this.setData({ error: '' });
+    try {
+      const result = await createChannelQrCode(channelId);
+      this.setData({
+        channels: this.data.channels.map((item) =>
+          item.channelId === channelId ? { ...item, qrCodeUrl: result.qrCodeUrl } : item,
+        ),
+      });
+    } catch (error) {
+      this.setData({ error: errorMessage(error) });
+    }
+  },
   onShareAppMessage(options: WechatMiniprogram.Page.ICustomShareContent) {
     const channelId = options.target && options.target.dataset.channelId;
     const channel = this.data.channels.find((item) => item.channelId === channelId);

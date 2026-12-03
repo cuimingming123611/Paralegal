@@ -25,7 +25,11 @@
         <view class="channel-name">{{item.name}}</view>
         <view class="muted channel-code">入口码：{{item.shareCode}}</view>
       </view>
-      <button class="share-button" open-type="share" data-channel-id="{{item.channelId}}">分享</button>
+      <view class="channel-actions">
+        <button class="share-button" open-type="share" data-channel-id="{{item.channelId}}">分享</button>
+        <button class="share-button qr-button" data-channel-id="{{item.channelId}}" bindtap="generateQrCode">二维码</button>
+      </view>
+      <image wx:if="{{item.qrCodeUrl}}" class="qr-image" src="{{item.qrCodeUrl}}" mode="aspectFit" />
     </view>
   </view>
 </view>
