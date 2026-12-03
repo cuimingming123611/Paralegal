@@ -37,13 +37,14 @@ PR-1：`miniprogram-lawyer-entry`
 - 开发测试：CloudBase 免费体验环境，¥0；
 - 正式小范围试点：建议标准版约 ¥199/月；
 - AI 模型和短信另计；
-- 上线前需要小程序主体认证、备案和法律服务类目资质。
+- 小程序按工具类报审，优先评估“工具-办公”，不走法律服务类目；上线前仍需主体认证、备案和隐私合规。
 
 ## 文档
 
 - [MVP 需求基线](docs/prd/paralegal-mvp.md)
 - [认证与发布解耦决策](docs/adr/0001-self-service-publishing-before-certification.md)
 - [CloudBase PostgreSQL 决策](docs/adr/0002-cloudbase-postgresql-mvp.md)
+- [工具类产品边界](docs/adr/0003-tools-category-and-product-boundary.md)
 - [CloudBase 运行与费用基线](docs/design/cloudbase-operating-baseline.md)
 - [PR-1 Feature Capsule](specs/features/miniprogram-lawyer-entry/00-INDEX.md)
 - [PR-1 契约](specs/features/miniprogram-lawyer-entry/04-contract.md)

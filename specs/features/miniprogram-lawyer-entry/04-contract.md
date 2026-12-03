@@ -3,9 +3,9 @@
 - **Contract-Status**: DRAFT (Pending Approval)
 - **Feature Branch**: `feature/miniprogram-lawyer-entry`
 - **LoopX Goal**: `miniprogram-lawyer-entry-goal`
-- **Scope**: `apps/miniprogram/**`, `apps/admin-web/**`, `cloudfunctions/**`, `database/migrations/**`, `cloudbase/**`, `packages/shared/**`, `tests/**`, `docs/prd/paralegal-mvp.md`, `docs/adr/0001-self-service-publishing-before-certification.md`, `docs/adr/0002-cloudbase-postgresql-mvp.md`, `docs/design/cloudbase-operating-baseline.md`, `specs/features/miniprogram-lawyer-entry/**`
+- **Scope**: `apps/miniprogram/**`, `apps/admin-web/**`, `cloudfunctions/**`, `database/migrations/**`, `cloudbase/**`, `packages/shared/**`, `tests/**`, `docs/prd/paralegal-mvp.md`, `docs/adr/0001-self-service-publishing-before-certification.md`, `docs/adr/0002-cloudbase-postgresql-mvp.md`, `docs/adr/0003-tools-category-and-product-boundary.md`, `docs/design/cloudbase-operating-baseline.md`, `specs/features/miniprogram-lawyer-entry/**`
 - **依赖顺序**: `Story-1` -> `Story-2` -> `Story-3` / `Story-4` -> `Story-5`
-- **引用**: `REQ-ENTRY-1`, `REQ-LAWYER-1`, `REQ-LAWYER-2`, `REQ-LAWYER-3`, `REQ-ADMIN-1`, `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3`, `REQ-EVENT-1`, `REQ-AUDIT-1`, `ADR-0001`, `ADR-0002`
+- **引用**: `REQ-ENTRY-1`, `REQ-POSITION-1`, `REQ-LAWYER-1`, `REQ-LAWYER-2`, `REQ-LAWYER-3`, `REQ-ADMIN-1`, `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3`, `REQ-EVENT-1`, `REQ-AUDIT-1`, `ADR-0001`, `ADR-0002`, `ADR-0003`
 
 ## 1. 契约冻结 (TypeScript Interfaces & Invariants)
 
@@ -185,12 +185,13 @@ export type ApiResult<T> =
 16. **INV-16 RLS 默认拒绝**：PostgreSQL 表启用 RLS；未配置明确 Policy 的角色不得访问业务表。service role、数据库密码和后端 API Key 不得进入小程序。
 17. **INV-17 SQL 安全**：云函数通过环境变量配置 `PGHOST`、`PGPORT`、`PGDATABASE`、`PGUSER`、`PGPASSWORD`；所有 SQL 使用参数占位符，连接池上限从 3～5 起步。
 18. **INV-18 写操作边界**：律师资料发布、认证审核、渠道状态、事件和审计等关键写操作必须经过云函数；客户端只允许在 RLS 保护下执行明确的只读查询。
+19. **INV-19 工具定位边界**：小程序按工具类定位，优先评估“工具-办公”；页面不得以平台名义提供法律意见，不得建设公开律师市场、搜索、排名、推荐或撮合服务。
 
 ## 2. AC 矩阵
 
 | AC | Story | 覆盖 REQ / ADR | 验收断言 |
 |---|---|---|---|
-| **AC-1** | `Story-1` | `REQ-ENTRY-1`, `REQ-LAWYER-1`, `ADR-0002` | 一个原生微信小程序可通过 `wx.login` 建立会话；律师分包只在律师角色下可进入；服务端拒绝跨账号读取和修改律师资料 |
+| **AC-1** | `Story-1` | `REQ-ENTRY-1`, `REQ-POSITION-1`, `REQ-LAWYER-1`, `ADR-0002` | 一个原生微信小程序可通过 `wx.login` 建立会话；律师分包只在律师角色下可进入；服务端拒绝跨账号读取和修改律师资料 |
 | **AC-2** | `Story-2` | `REQ-LAWYER-1`, `REQ-LAWYER-2`, `ADR-0001` | 注册律师资料完整时可自行发布；认证状态为 `not_submitted/pending/rejected` 时仍可发布；缺必填字段时返回 `PROFILE_INCOMPLETE` |
 | **AC-3** | `Story-3` | `REQ-LAWYER-3`, `REQ-ADMIN-1` | 管理员可通过或驳回认证；通过后公开页返回 `verified=true`；驳回或未认证时返回 `verified=false` 且不展示认证标识；审核不改变主页状态 |
 | **AC-4** | `Story-4` | `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3` | 律师可创建唯一渠道并生成分享路径和二维码；分享卡片与二维码使用同一短码解析到同一律师和渠道；分享路径、场景参数和重复打开均不改变归属 |
@@ -198,6 +199,7 @@ export type ApiResult<T> =
 | **AC-6** | `Story-2`, `Story-3` | `REQ-LAWYER-2`, `REQ-LAWYER-3`, `ADR-0001` | 未认证主页显示透明的未认证/待核验状态；只有 `verificationStatus=verified` 的页面才显示“已认证律师”；管理员禁用后主页不可访问 |
 | **AC-7** | `Story-4`, `Story-5` | `REQ-SHARE-2`, `REQ-SHARE-3` | 篡改 `lawyerId/channelId`、使用他人入口、停用渠道、下线主页和禁用账号均不能绕过服务端解析与校验 |
 | **AC-8** | `Story-3`, `Story-5` | `REQ-AUDIT-1` | 每条关键审计记录包含操作者类型、操作者 ID、动作、目标、前后状态、结果和请求 ID；审计不包含敏感正文且不能由客户端修改 |
+| **AC-9** | `Story-1` | `REQ-POSITION-1`, `ADR-0003` | 小程序按工具类报审，优先“工具-办公”；页面文案和导航不表现为法律服务平台或公开律师市场，不提供平台法律意见、律师排名、推荐或撮合 |
 
 ### Negative Invariants
 
@@ -266,7 +268,7 @@ npm run test
 - 管理员测试账号；
 - CloudBase PostgreSQL 连接参数，仅保存在云函数环境变量；
 - 小程序码生成所需 AppSecret，仅保存在云函数环境变量；
-- 小程序主体认证、备案和法律服务类目资质。
+- 小程序主体认证、备案和“工具-办公”类目；不要求法律服务类目资质。
 
 ### 6.2 主要风险
 

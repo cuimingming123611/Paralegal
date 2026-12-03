@@ -73,19 +73,19 @@
 
 - 腾讯云账号实名认证；
 - 微信小程序主体认证和备案；
-- 法律服务类目资质；
-- 平台经营通常需要经营范围含法律咨询的营业执照或仲裁委员会登记证；
-- 律所主体通常需要律师事务所执业许可证；
-- 执业律师个人通常需要律师执业资格证；
+- 小程序类目为工具类，优先评估“工具-办公”；
+- 不按法律服务平台报审，不要求经营范围含法律咨询的营业执照；
+- 不要求律所执业许可证作为小程序类目资质；
+- 不要求律师执业资格证作为小程序类目资质；律师材料仅用于产品内部核验；
 - 用户隐私保护指引、授权和删除机制。
 
-详细依据见 [CloudBase 运行与费用基线](../../../docs/design/cloudbase-operating-baseline.md)。
+详细依据见 [CloudBase 运行与费用基线](../../../docs/design/cloudbase-operating-baseline.md) 和 [工具类产品边界](../../../docs/adr/0003-tools-category-and-product-boundary.md)。
 
 ## 5. 需要重点评审的问题
 
 1. 使用 CloudBase PostgreSQL 模式是否接受供应商绑定。
 2. 免费环境只用于开发、正式试点升级标准版的预算是否接受。
-3. 法律服务类目和经营主体资质是否已经具备。
+3. 工具类产品定位和页面文案边界是否清晰。
 4. “未认证可接单但显示待核验”的风险是否可接受。
 5. 分享短码和云函数解析是否满足渠道统计与防篡改要求。
 6. RLS 与云函数权限边界是否足够清晰。
@@ -96,7 +96,7 @@
 1. [01-decisions.md](01-decisions.md) — CloudBase PostgreSQL、认证解耦、入口短码和审计决策
 2. [02-prd.md](02-prd.md) — 本切片需求、用户旅程、范围和承重假设
 3. [03-stories.md](03-stories.md) — 5 个可独立验证的 Story
-4. [04-contract.md](04-contract.md) — TypeScript 契约、18 条不变量、AC 矩阵和 Verification Plan
+4. [04-contract.md](04-contract.md) — TypeScript 契约、19 条不变量、AC 矩阵和 Verification Plan
 5. [05-evidence.md](05-evidence.md) — 待执行验证清单
 6. [PR_DESCRIPTION.md](PR_DESCRIPTION.md) — 待创建 GitHub PR 时使用的四段式说明
 
@@ -105,6 +105,7 @@
 - [x] 产品需求基线已建立
 - [x] 认证与发布解耦决策已形成 ADR
 - [x] CloudBase PostgreSQL 决策已形成 ADR
+- [x] 工具类产品边界已形成 ADR
 - [x] 费用与资质基线已建立
 - [x] Story 与 AC 已映射
 - [x] TypeScript 契约已形成

@@ -24,6 +24,8 @@
 
 未认证律师可以进入业务闭环，但页面必须明确显示未认证/待核验状态，不能展示“已认证律师”。管理员可以异步审核、禁用账号、下线主页或暂停接单。
 
+小程序按工具类报审，优先评估“工具-办公”，产品定位为律师个人主页、案情信息整理和咨询线索承接工具，不以平台名义提供法律意见或律师撮合服务。
+
 ### English
 
 This PR decouples certification from self-service publishing. A lawyer can publish and share a profile without waiting for manual review, while an unverified profile is explicitly labeled and never represented as verified.
@@ -108,6 +110,7 @@ not_submitted → pending → verified
 | 产品需求基线 | `docs/prd/paralegal-mvp.md` |
 | 认证解耦决策 | `docs/adr/0001-self-service-publishing-before-certification.md` |
 | CloudBase PostgreSQL 决策 | `docs/adr/0002-cloudbase-postgresql-mvp.md` |
+| 工具类产品边界 | `docs/adr/0003-tools-category-and-product-boundary.md` |
 | 费用与资质基线 | `docs/design/cloudbase-operating-baseline.md` |
 | 实现取舍 | `specs/features/miniprogram-lawyer-entry/01-decisions.md` |
 | Story 与 AC | `specs/features/miniprogram-lawyer-entry/03-stories.md` |
@@ -125,7 +128,7 @@ not_submitted → pending → verified
 
 - [ ] 是否接受 CloudBase PostgreSQL 模式和供应商绑定？
 - [ ] 免费环境只用于开发，正式试点升级标准版，是否接受？
-- [ ] 法律服务类目和经营主体资质是否已经具备？
+- [ ] 工具类产品定位和页面文案边界是否清晰？
 - [ ] 未认证律师允许通过本人入口接单，是否接受？
 - [ ] “资料待核验”提示是否符合业务和合规要求？
 - [ ] Web 后台本期只做认证审核，是否足够？
@@ -149,10 +152,10 @@ not_submitted → pending → verified
 
 - 腾讯云账号实名认证；
 - 微信小程序主体认证和备案；
-- 法律服务类目资质；
-- 平台主体通常需要经营范围含法律咨询的营业执照或仲裁委员会登记证；
-- 律所主体通常需要律师事务所执业许可证；
-- 执业律师个人通常需要律师执业资格证；
+- 小程序类目为工具类，优先评估“工具-办公”；
+- 不按法律服务平台报审，不要求经营范围含法律咨询的营业执照；
+- 不要求律所执业许可证作为小程序类目资质；
+- 不要求律师执业资格证作为小程序类目资质；律师材料仅用于产品内部核验；
 - 隐私保护指引、用户授权和删除机制。
 
 ### 主要风险
@@ -160,6 +163,7 @@ not_submitted → pending → verified
 | 风险 | 缓解 |
 |---|---|
 | 未认证身份风险 | 待核验标识、仅本人入口、管理员禁用、后续线索上限 |
+| 工具类定位被认为偏法律服务 | 页面文案保持工具属性；不设公开律师市场、平台问答、排名或撮合 |
 | 入口参数篡改 | 云函数解析随机短码，客户端不能指定归属 |
 | RLS 配置错误 | 默认拒绝、权限反例测试、service role 隔离 |
 | 免费环境到期 | 正式试点前升级标准版并验证备份 |
@@ -172,6 +176,7 @@ not_submitted → pending → verified
 - [ ] Story 与 AC 矩阵完整。
 - [ ] `ADR-0001` 与产品规则一致。
 - [ ] `ADR-0002` 明确 PostgreSQL 模式和访问边界。
+- [ ] `ADR-0003` 明确工具类定位和产品边界。
 - [ ] 入口短码不超过小程序码 `scene` 32 字符限制。
 - [ ] 所有公开接口不返回手机号、OpenID、认证材料或内部备注。
 - [ ] 所有关键写操作包含审计记录。

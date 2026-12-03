@@ -1,7 +1,7 @@
 # Lean PRD: miniprogram-lawyer-entry
 
-- **Covered Requirements**: `REQ-ENTRY-1`, `REQ-LAWYER-1`, `REQ-LAWYER-2`, `REQ-LAWYER-3`, `REQ-ADMIN-1`, `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3`, `REQ-EVENT-1`, `REQ-AUDIT-1`
-- **Linked ADRs**: `ADR-0001`, `ADR-0002`
+- **Covered Requirements**: `REQ-ENTRY-1`, `REQ-POSITION-1`, `REQ-LAWYER-1`, `REQ-LAWYER-2`, `REQ-LAWYER-3`, `REQ-ADMIN-1`, `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3`, `REQ-EVENT-1`, `REQ-AUDIT-1`
+- **Linked ADRs**: `ADR-0001`, `ADR-0002`, `ADR-0003`
 - **Product Baseline**: [paralegal-mvp.md](../../../docs/prd/paralegal-mvp.md)
 
 ## 1. 核心用户旅程
@@ -38,7 +38,8 @@
 - 公开主页、待核验状态和认证标识；
 - 访问、案型点击等基础事件；
 - 关键操作结构化审计；
-- 账号禁用、主页下线、接单暂停的服务端规则。
+- 账号禁用、主页下线、接单暂停的服务端规则；
+- 工具类产品定位和页面文案边界。
 
 ### Out of Scope
 

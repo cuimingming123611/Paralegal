@@ -5,6 +5,7 @@
 - **Linked ADRs**:
   - [ADR-0001 认证不阻塞自助发布与咨询承接](../../../docs/adr/0001-self-service-publishing-before-certification.md)
   - [ADR-0002 MVP 使用 CloudBase PostgreSQL 模式](../../../docs/adr/0002-cloudbase-postgresql-mvp.md)
+  - [ADR-0003 小程序按工具类报审](../../../docs/adr/0003-tools-category-and-product-boundary.md)
 - **Product Baseline**: [paralegal-mvp.md](../../../docs/prd/paralegal-mvp.md)
 - **Operating Baseline**: [cloudbase-operating-baseline.md](../../../docs/design/cloudbase-operating-baseline.md)
 
@@ -101,6 +102,19 @@ Web 管理后台
 
 费用和资质细节见 [CloudBase 运行与费用基线](../../../docs/design/cloudbase-operating-baseline.md)。
 
+### 决策 9：小程序按工具类报审
+
+采纳 [ADR-0003](../../../docs/adr/0003-tools-category-and-product-boundary.md)。
+
+小程序按工具类报审，优先评估“工具-办公”，不走法律服务类目。
+
+产品定位为律师个人主页、案情信息整理和咨询线索承接工具：
+
+- 不以平台名义提供法律意见；
+- 不做公开律师市场、搜索、排名或撮合；
+- 不承诺委托或诉讼结果；
+- 页面文案避免“法律服务平台”“在线法律咨询平台”等表述；
+- 律师认证材料只作为产品内部风控数据，不作为法律服务类目资质。
 ## 3. 数据边界
 
 - 公开页只返回公开资料、认证标识和接单状态。
