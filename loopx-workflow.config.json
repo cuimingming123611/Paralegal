@@ -1,4 +1,8 @@
 {
-  "schema_version": "loopx_workflow_config_v0",
-  "authorization_mode": "independent"
+  "authorization_mode": "single_owner",
+  "single_owner_risk_acceptance": {
+    "accepted_at": "2026-12-03T05:12:04Z",
+    "accepted_by": "cuimingming123611"
+  },
+  "schema_version": "loopx_workflow_config_v0"
 }
