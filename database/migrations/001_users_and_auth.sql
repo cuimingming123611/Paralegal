@@ -29,4 +29,29 @@ using (
   )
 );
 
+create or replace function public.upsert_user(
+  p_openid text,
+  p_unionid text default null
+)
+returns table(id uuid, role text, lawyer_id uuid)
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  insert into public.users (openid, unionid, role)
+  values (p_openid, p_unionid, 'client')
+  on conflict (openid) do update
+    set unionid = coalesce(excluded.unionid, public.users.unionid),
+        updated_at = now()
+  returning public.users.id, public.users.role, public.users.lawyer_id
+  into id, role, lawyer_id;
+
+  return next;
+end;
+$$;
+
+revoke all on function public.upsert_user(text, text) from public;
+grant execute on function public.upsert_user(text, text) to service_role;
+
 comment on table public.users is '小程序用户与平台角色；关键写操作只能通过受信云函数完成。';

@@ -1,18 +1,8 @@
 const cloud = require('wx-server-sdk');
-const { Pool } = require('pg');
 
 cloud.init({ env: cloud.DYNAMIC_CURRENT_ENV });
 
-const pool = new Pool({
-  host: process.env.PGHOST,
-  port: Number(process.env.PGPORT || 5432),
-  database: process.env.PGDATABASE || 'postgres',
-  user: process.env.PGUSER,
-  password: process.env.PGPASSWORD,
-  ssl: process.env.PGSSL === 'false' ? false : { rejectUnauthorized: false },
-  max: Number(process.env.PGPOOL_MAX || 5),
-  idleTimeoutMillis: 30000,
-});
+const DEFAULT_ENV_ID = 'related-locust-d3gmlhtu4538143ea';
 
 function failure(code, message) {
   return { ok: false, error: { code, message } };
@@ -25,27 +15,42 @@ exports.main = async () => {
     return failure('UNAUTHENTICATED', '无法获取当前微信身份');
   }
 
-  if (!process.env.PGHOST || !process.env.PGUSER || !process.env.PGPASSWORD) {
-    return failure('CONFIGURATION_ERROR', '数据库连接尚未配置');
+  const envId = process.env.CLOUDBASE_ENV_ID || DEFAULT_ENV_ID;
+  const apiKey = process.env.CLOUDBASE_API_KEY;
+
+  if (!apiKey) {
+    return failure('CONFIGURATION_ERROR', 'CloudBase API Key 尚未配置');
   }
 
-  const client = await pool.connect();
-
   try {
-    await client.query('begin');
-
-    const result = await client.query(
-      `insert into public.users (openid, unionid, role)
-       values ($1, $2, 'client')
-       on conflict (openid) do update
-       set unionid = coalesce(excluded.unionid, public.users.unionid),
-           updated_at = now()
-       returning id, role, lawyer_id`,
-      [OPENID, UNIONID || null],
+    const response = await fetch(
+      `https://${envId}.api.tcloudbasegateway.com/v1/rdb/rest/rpc/upsert_user`,
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          p_openid: OPENID,
+          p_unionid: UNIONID || null,
+        }),
+      },
     );
 
-    await client.query('commit');
-    const row = result.rows[0];
+    const payload = await response.json();
+
+    if (!response.ok) {
+      console.error('[auth] database rpc failed', response.status, payload && payload.code);
+      return failure('INTERNAL_ERROR', '登录服务暂不可用');
+    }
+
+    const row = Array.isArray(payload) ? payload[0] : payload;
+    if (!row || !row.id || !row.role) {
+      console.error('[auth] unexpected database response');
+      return failure('INTERNAL_ERROR', '登录响应格式不正确');
+    }
 
     return {
       ok: true,
@@ -56,10 +61,7 @@ exports.main = async () => {
       },
     };
   } catch (error) {
-    await client.query('rollback');
-    console.error('[auth] login failed', error && error.code ? error.code : 'unknown');
+    console.error('[auth] request failed', error && error.name ? error.name : 'unknown');
     return failure('INTERNAL_ERROR', '登录服务暂不可用');
-  } finally {
-    client.release();
   }
 };
