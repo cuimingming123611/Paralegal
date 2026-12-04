@@ -44,7 +44,7 @@
     <view class="info-card">
       <view class="section-heading">可咨询案型</view>
       <view class="feature-grid">
-        <view wx:for="{{lawyer.enabledCaseTypes}}" wx:key="*this" class="feature-item teal">
+        <view wx:for="{{lawyer.enabledCaseTypes}}" wx:key="*this" class="feature-item teal" data-case-type="{{item}}" bindtap="startIntake">
           <view class="feature-icon check">✓</view>
           <text>{{item}}</text>
         </view>

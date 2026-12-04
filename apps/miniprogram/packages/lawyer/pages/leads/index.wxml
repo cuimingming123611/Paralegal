@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="page-title">咨询线索</view>
+  <view class="muted intro">客户提交的案情整理会显示在这里。</view>
+  <view wx:if="{{error}}" class="notice error-notice">{{error}}</view>
+  <view wx:if="{{loading}}" class="card state-card">正在读取线索…</view>
+  <view wx:elif="{{leads.length === 0}}" class="card state-card"><view class="section-title">暂无咨询线索</view><view class="muted">客户通过你的分享入口提交后会出现在这里。</view></view>
+  <view wx:else class="lead-list">
+    <view wx:for="{{leads}}" wx:key="leadId" class="card lead-card">
+      <view class="lead-head"><view class="lead-name">{{item.clientName}}</view><view class="status">{{item.status === 'new' ? '待跟进' : item.status}}</view></view>
+      <view class="muted meta">{{item.caseType}} · {{item.contactPhone}}</view>
+      <view class="summary">{{item.summary.brief || '未填写一句话说明'}}</view>
+      <view wx:if="{{item.summary.keyFacts}}" class="detail">{{item.summary.keyFacts}}</view>
+    </view>
+  </view>
+</view>

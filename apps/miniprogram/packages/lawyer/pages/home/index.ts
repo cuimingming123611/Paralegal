@@ -107,6 +107,10 @@ Page({
     wx.navigateTo({ url: '/packages/lawyer/pages/profile/index' });
   },
 
+  openLeads() {
+    wx.navigateTo({ url: '/packages/lawyer/pages/leads/index' });
+  },
+
   openChannels() {
     wx.navigateTo({ url: '/packages/lawyer/pages/channels/index' });
   },

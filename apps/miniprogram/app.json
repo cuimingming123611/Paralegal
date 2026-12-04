@@ -1,6 +1,9 @@
 {
   "pages": [
-    "pages/public/lawyer-home/index"
+    [
+      "pages/public/lawyer-home/index"
+    ],
+    "pages/intake/index"
   ],
   "subPackages": [
     {
@@ -9,7 +12,8 @@
         "pages/home/index",
         "pages/profile/index",
         "pages/verification/index",
-        "pages/channels/index"
+        "pages/channels/index",
+        "pages/leads/index"
       ]
     }
   ],
