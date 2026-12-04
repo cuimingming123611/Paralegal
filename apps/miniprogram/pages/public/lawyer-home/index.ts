@@ -15,6 +15,7 @@ Page({
     entryCode: '',
     showTimelineGuide: false,
     avatarInitial: '律',
+    primaryCaseType: '',
   },
 
   onLoad(options: Record<string, string | undefined>) {
@@ -26,6 +27,14 @@ Page({
       return;
     }
     void this.loadEntry(entryCode);
+  },
+
+  startIntake(event: WechatMiniprogram.TouchEvent) {
+    const caseType = event.currentTarget.dataset.caseType as string;
+    if (!caseType || !this.data.entryCode) return;
+    wx.navigateTo({
+      url: `/pages/intake/index?entryCode=${encodeURIComponent(this.data.entryCode)}&caseType=${encodeURIComponent(caseType)}`,
+    });
   },
 
   async loadEntry(entryCode: string) {
@@ -43,6 +52,7 @@ Page({
       this.setData({
         lawyer: resolution.lawyer,
         avatarInitial: resolution.lawyer.displayName.slice(0, 1) || '律',
+        primaryCaseType: resolution.lawyer.enabledCaseTypes[0] || '',
         channelName: resolution.channel.name,
         verificationText,
       });

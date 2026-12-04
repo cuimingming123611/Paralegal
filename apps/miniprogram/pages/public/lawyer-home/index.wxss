@@ -31,4 +31,4 @@
 .disclaimer-title { display: flex; align-items: center; gap: 20rpx; color: #344054; font-size: 30rpx; text-align: center; }
 .disclaimer-title .line { flex: 1; height: 1rpx; background: #d0d5dd; }
 .disclaimer-text { margin-top: 22rpx; color: #344054; font-size: 27rpx; line-height: 1.8; }
-.bottom-action { margin-top: 10rpx; }
+.bottom-action { margin-top: 10rpx; }.intake-link{display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none}.feature-item{box-sizing:border-box;text-decoration:none}

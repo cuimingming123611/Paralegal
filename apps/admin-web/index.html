@@ -11,10 +11,10 @@
       <header class="hero">
         <div>
           <p class="eyebrow">律师助手 · MVP</p>
-          <h1>认证审核</h1>
-          <p class="muted">仅处理律师认证状态，不改变主页发布状态。</p>
+          <h1>业务管理后台</h1>
+          <p class="muted">认证审核、AI 配置与线索数据管理。</p>
         </div>
-        <button id="refreshButton" class="ghost" type="button">刷新</button>
+        <button id="refreshButton" class="ghost hidden" type="button">刷新当前页</button>
       </header>
 
       <section id="loginPanel" class="panel">
@@ -26,8 +26,56 @@
       </section>
 
       <section id="contentPanel" class="hidden">
+        <nav class="tabs">
+          <button class="tab active" data-tab="reviews" type="button">认证审核</button>
+          <button class="tab" data-tab="ai" type="button">AI 配置</button>
+          <button class="tab" data-tab="leads" type="button">线索数据</button>
+          <button class="tab" data-tab="lawyers" type="button">律师账号</button>
+        </nav>
         <div id="statusBar" class="status-bar"></div>
-        <div id="reviewList" class="review-list"></div>
+
+        <section id="reviewsSection">
+          <div id="reviewList" class="review-list"></div>
+        </section>
+
+        <section id="aiSection" class="hidden">
+          <form id="aiForm" class="panel form-grid">
+            <label class="field inline-field">
+              <span>启用 AI</span>
+              <input id="aiEnabled" type="checkbox" />
+            </label>
+            <label class="field"><span>Base URL</span><input id="aiBaseUrl" placeholder="https://api.deepseek.com" /></label>
+            <label class="field"><span>模型名称</span><input id="aiModel" placeholder="deepseek-v4-pro" /></label>
+            <label class="field"><span>API Key</span><input id="aiApiKey" placeholder="留空表示不修改，仅显示掩码" autocomplete="off" /></label>
+            <label class="field"><span>超时时间（毫秒）</span><input id="aiTimeout" type="number" min="1000" max="60000" /></label>
+            <label class="field full"><span>AI 追问提示词</span><textarea id="followUpPrompt" rows="5"></textarea></label>
+            <label class="field full"><span>AI 摘要提示词</span><textarea id="summaryPrompt" rows="6"></textarea></label>
+            <div class="form-actions full"><button id="resetPromptsButton" class="ghost" type="button">恢复默认提示词</button><button class="primary" type="submit">保存 AI 配置</button></div>
+          </form>
+                  <form id="promptTestForm" class="panel form-grid">
+            <div class="full"><h2>提示词测试</h2><p class="muted">测试只使用示例信息，不会创建线索。</p></div>
+            <label class="field full"><span>测试提示词</span><textarea id="testPrompt" rows="5" placeholder="粘贴要测试的追问或摘要提示词"></textarea></label>
+            <label class="field full"><span>示例案情</span><textarea id="testSample" rows="4">姓名：王女士；案型：婚姻家事；问题：婚后房产分割，双方无法协商。</textarea></label>
+            <div class="form-actions full"><button class="primary" type="submit">运行测试</button></div>
+            <pre id="testResult" class="test-result full"></pre>
+          </form>
+          <div class="panel">
+            <h2>最近 AI 调用</h2>
+            <div id="aiRunsList" class="review-list"></div>
+          </div>
+        </section>
+
+        <section id="leadsSection" class="hidden">
+          <div class="panel filter-row">
+            <select id="leadStatusFilter"><option value="">全部状态</option><option value="new">待跟进</option><option value="following">跟进中</option><option value="closed">已结束</option></select>
+            <select id="leadCaseFilter"><option value="">全部案型</option><option value="婚姻家事">婚姻家事</option><option value="劳动纠纷">劳动纠纷</option><option value="合同纠纷">合同纠纷</option></select>
+            <input id="leadLawyerFilter" placeholder="按律师姓名筛选" />
+            <button id="leadFilterButton" class="primary" type="button">筛选</button>
+          </div>
+          <div id="leadDetailPanel" class="panel hidden"></div>
+          <div id="leadsList" class="review-list"></div>
+        </section>
+        <section id="lawyersSection" class="hidden"><div id="lawyersList" class="review-list"></div></section>
       </section>
     </main>
     <script src="./config.js"></script>

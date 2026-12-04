@@ -44,7 +44,7 @@
     <view class="info-card">
       <view class="section-heading">可咨询案型</view>
       <view class="feature-grid">
-        <view wx:for="{{lawyer.enabledCaseTypes}}" wx:key="*this" class="feature-item teal">
+        <view wx:for="{{lawyer.enabledCaseTypes}}" wx:key="*this" class="feature-item teal" data-case-type="{{item}}" bindtap="startIntake">
           <view class="feature-icon check">✓</view>
           <text>{{item}}</text>
         </view>
@@ -58,9 +58,8 @@
     </view>
 
     <view class="bottom-action">
-      <button class="primary-button" disabled="{{lawyer.intakeStatus !== 'open'}}">
-        {{lawyer.intakeStatus === 'open' ? '开始整理咨询信息' : '当前暂停接收咨询'}}
-      </button>
+      <button wx:if="{{lawyer.intakeStatus === 'open' && primaryCaseType}}" class="primary-button" data-case-type="{{primaryCaseType}}" bindtap="startIntake">开始整理咨询信息</button>
+      <button wx:else class="primary-button" disabled>当前暂停接收咨询</button>
     </view>
   </block>
 </view>

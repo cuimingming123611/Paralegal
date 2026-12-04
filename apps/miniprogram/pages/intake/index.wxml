@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="page-title">整理咨询信息</view>
+  <view class="muted intro">信息仅用于律师了解情况，AI 不提供法律意见。</view>
+  <view wx:if="{{loading}}" class="card state-card">正在准备案型…</view>
+  <block wx:else>
+    <view wx:if="{{error}}" class="notice error-notice">{{error}}</view>
+    <view wx:if="{{draft}}" class="card form-card">
+      <label class="field"><text class="label">你的称呼 *</text><input value="{{clientName}}" data-field="clientName" bindinput="onField" placeholder="例如：王女士" /></label>
+      <label class="field"><text class="label">联系电话 *</text><input type="number" maxlength="30" value="{{contactPhone}}" data-field="contactPhone" bindinput="onField" placeholder="仅用于律师联系你" /></label>
+      <label wx:for="{{draft.fields}}" wx:key="id" class="field">
+        <text class="label">{{item.label}}{{item.required ? ' *' : ''}}</text>
+        <textarea class="answer" maxlength="2000" value="{{answers[item.id]}}" data-field="{{item.id}}" bindinput="onAnswer" placeholder="请尽量按时间顺序填写事实" />
+      </label>
+      <view class="field ai-block">
+        <text class="label">AI 补充问题</text>
+        <view wx:if="{{aiQuestion}}" class="ai-question">{{aiQuestion}}</view>
+        <textarea wx:if="{{aiQuestion}}" class="answer" value="{{aiAnswer}}" bindinput="onAiAnswer" placeholder="补充回答，可跳过" />
+        <button class="secondary-button ai-button" bindtap="askAi">获取补充问题</button>
+      </view>
+      <view wx:if="{{summary}}" class="summary-card">
+        <view class="summary-title">案情摘要</view>
+        <view>事实：{{summary.facts}}</view>
+        <view>经过：{{summary.timeline}}</view>
+        <view>诉求：{{summary.disputedPoints}}</view>
+      </view>    </view>
+    <view class="bottom-action"><button class="primary-button" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">提交给律师</button></view>
+  </block>
+</view>
