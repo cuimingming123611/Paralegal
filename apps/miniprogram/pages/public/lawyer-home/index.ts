@@ -29,6 +29,14 @@ Page({
     void this.loadEntry(entryCode);
   },
 
+  startIntake(event: WechatMiniprogram.TouchEvent) {
+    const caseType = event.currentTarget.dataset.caseType as string;
+    if (!caseType || !this.data.entryCode) return;
+    wx.navigateTo({
+      url: `/pages/intake/index?entryCode=${encodeURIComponent(this.data.entryCode)}&caseType=${encodeURIComponent(caseType)}`,
+    });
+  },
+
   async loadEntry(entryCode: string) {
     this.setData({ loading: true, error: '' });
     try {
