@@ -1,0 +1,26 @@
+{
+  "pages": [
+    "pages/public/lawyer-home/index"
+  ],
+  "subPackages": [
+    {
+      "root": "packages/lawyer",
+      "pages": [
+        "pages/home/index",
+        "pages/profile/index",
+        "pages/verification/index",
+        "pages/channels/index"
+      ]
+    }
+  ],
+  "window": {
+    "navigationBarTitleText": "律师助手",
+    "navigationBarBackgroundColor": "#F7F5F1",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F7F5F1",
+    "backgroundTextStyle": "dark"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

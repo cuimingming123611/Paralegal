@@ -1,0 +1,66 @@
+<view class="page">
+  <view wx:if="{{loading}}" class="card state-card">
+    <view class="section-title">正在打开律师主页</view>
+    <view class="muted">正在识别分享入口，请稍候。</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="card state-card">
+    <view class="section-title">入口暂时不可用</view>
+    <view class="error-text">{{error}}</view>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{showTimelineGuide}}" class="timeline-guide">
+      点击右上角“…”并选择“分享到朋友圈”，即可分享当前律师主页。
+    </view>
+
+    <view class="hero-card" style="height: 335rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx">
+      <view class="hero-orb orb-one" style="width: 224rpx; height: 247rpx; display: block; box-sizing: border-box; left: 554rpx; top: 222rpx"></view>
+      <view class="hero-orb orb-two" style="position: absolute; left: 466rpx; top: 283rpx; width: 245rpx; height: 212rpx; display: block; box-sizing: border-box"></view>
+      <view class="verification-pill {{lawyer.verified ? 'verified' : 'pending'}}" style="position: absolute; left: 516rpx; top: 54rpx">{{verificationText}}</view>
+      <view class="hero-content">
+        <view class="avatar-shell">
+          <image wx:if="{{lawyer.avatarUrl}}" class="avatar" src="{{lawyer.avatarUrl}}" mode="aspectFill" />
+          <view wx:else class="avatar avatar-placeholder">{{avatarInitial}}</view>
+        </view>
+        <view class="hero-copy">
+          <view class="lawyer-name">{{lawyer.displayName}}</view>
+          <view class="firm-line">{{lawyer.firmName}} · {{lawyer.city}}</view>
+          <view class="hero-bio">{{lawyer.bio}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-card">
+      <view class="section-heading">擅长领域</view>
+      <view class="feature-grid">
+        <view wx:for="{{lawyer.practiceAreas}}" wx:key="*this" class="feature-item blue">
+          <view class="feature-icon">⌁</view>
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-card">
+      <view class="section-heading">可咨询案型</view>
+      <view class="feature-grid">
+        <view wx:for="{{lawyer.enabledCaseTypes}}" wx:key="*this" class="feature-item teal">
+          <view class="feature-icon check">✓</view>
+          <text>{{item}}</text>
+        </view>
+      </view>
+      <view class="source">来源渠道：{{channelName}}</view>
+    </view>
+
+    <view class="disclaimer-card">
+      <view class="disclaimer-title"><text class="line"></text>免责说明<text class="line"></text></view>
+      <view class="disclaimer-text">本工具用于整理咨询事实和信息，不构成法律意见。律师资料以最终发布内容为准。</view>
+    </view>
+
+    <view class="bottom-action">
+      <button class="primary-button" disabled="{{lawyer.intakeStatus !== 'open'}}">
+        {{lawyer.intakeStatus === 'open' ? '开始整理咨询信息' : '当前暂停接收咨询'}}
+      </button>
+    </view>
+  </block>
+</view>

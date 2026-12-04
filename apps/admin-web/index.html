@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>律师助手管理后台</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">律师助手 · MVP</p>
+          <h1>认证审核</h1>
+          <p class="muted">仅处理律师认证状态，不改变主页发布状态。</p>
+        </div>
+        <button id="refreshButton" class="ghost" type="button">刷新</button>
+      </header>
+
+      <section id="loginPanel" class="panel">
+        <label class="field">
+          <span>管理员令牌</span>
+          <input id="adminToken" type="password" autocomplete="off" placeholder="输入管理员令牌" />
+        </label>
+        <button id="loginButton" class="primary" type="button">进入后台</button>
+      </section>
+
+      <section id="contentPanel" class="hidden">
+        <div id="statusBar" class="status-bar"></div>
+        <div id="reviewList" class="review-list"></div>
+      </section>
+    </main>
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

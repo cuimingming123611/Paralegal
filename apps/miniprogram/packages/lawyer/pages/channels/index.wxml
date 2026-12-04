@@ -1,0 +1,34 @@
+<view class="page">
+  <view class="page-title">分享渠道</view>
+  <view class="muted intro">创建渠道后，可以分享给微信好友、微信群，或引导用户主动分享到朋友圈。</view>
+
+  <view class="card create-card">
+    <view class="section-title">新建渠道</view>
+    <input class="name-input" maxlength="40" value="{{name}}" bindinput="onNameInput" placeholder="例如：视频号-婚姻家事" />
+    <picker range="{{kindOptions}}" range-key="label" bindchange="onKindChange">
+      <view class="picker-row">选择渠道类型</view>
+    </picker>
+    <button class="primary-button" loading="{{creating}}" disabled="{{creating}}" bindtap="create">创建渠道</button>
+  </view>
+
+  <view wx:if="{{error}}" class="notice error-notice">{{error}}</view>
+  <view wx:if="{{loading}}" class="card state-card">正在读取渠道…</view>
+
+  <view wx:elif="{{channels.length === 0}}" class="card state-card">
+    <view class="section-title">还没有渠道</view>
+    <view class="muted">创建第一个渠道后，可以分享给好友或微信群。</view>
+  </view>
+
+  <view wx:else class="channel-list">
+    <view wx:for="{{channels}}" wx:key="channelId" class="card channel-card">
+      <view>
+        <view class="channel-name">{{item.name}}</view>
+        <view class="muted channel-code">入口码：{{item.shareCode}}</view>
+      </view>
+      <view class="channel-actions">
+        <button class="share-button" open-type="share" data-channel-id="{{item.channelId}}">分享给好友</button>
+        <button class="timeline-button" data-channel-id="{{item.channelId}}" bindtap="openTimelineShare">分享到朋友圈</button>
+      </view>
+    </view>
+  </view>
+</view>

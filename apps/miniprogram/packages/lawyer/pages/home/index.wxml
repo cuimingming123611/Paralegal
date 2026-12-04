@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="title">律师工作台</view>
+
+  <view wx:if="{{authStatus === 'loading'}}" class="card auth-state">
+    <view class="section-title">正在安全登录</view>
+    <view class="muted">正在确认当前微信身份，请稍候。</view>
+  </view>
+
+  <view wx:elif="{{authStatus === 'failed'}}" class="card auth-state">
+    <view class="section-title">登录未完成</view>
+    <view class="auth-error">{{authError}}</view>
+    <button class="retry-button" bindtap="onRetryLogin">重新登录</button>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{authError}}" class="card error-card">{{authError}}</view>
+
+    <view class="card section">
+      <view class="row">
+        <text>当前身份</text>
+        <text class="muted">{{roleLabel}}</text>
+      </view>
+      <view class="row">
+        <text>主页状态</text>
+        <text class="{{profileStatus === '已发布' ? 'status-success' : 'muted'}}">{{profileStatus}}</text>
+      </view>
+      <view class="row">
+        <text>认证状态</text>
+        <text class="status-warning">{{verificationStatus}}</text>
+      </view>
+    </view>
+
+    <view class="card section">
+      <view class="section-title">{{hasProfile ? displayName : '开始建立个人主页'}}</view>
+      <view class="muted hint">{{publishedHint}}</view>
+      <button class="primary-button profile-button" bindtap="openProfile">
+        {{hasProfile ? '编辑律师资料' : '完善律师资料'}}
+      </button>
+      <button wx:if="{{hasProfile}}" class="secondary-button verification-button" bindtap="openVerification">
+        提交或查看认证
+      </button>
+      <button wx:if="{{profileStatus === '已发布'}}" class="secondary-button verification-button" bindtap="openChannels">
+        管理分享渠道
+      </button>
+    </view>
+  </block>
+</view>

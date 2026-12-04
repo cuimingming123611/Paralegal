@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.loopx/
+.DS_Store
+
+miniprogram_npm/
+project.private.config.json
+cloudfunctions/**/node_modules/
+.cloudbase/
