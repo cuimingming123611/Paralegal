@@ -2,6 +2,10 @@ import { createIntakeDraft, getFollowUp, saveIntakeDraft, submitIntake, summariz
 import type { IntakeDraft } from '../../services/intake-contract';
 
 function msg(e: unknown) { return e instanceof Error ? e.message : '操作失败，请稍后重试'; }
+function decodeRouteParam(value?: string): string {
+  const input = value || '';
+  try { return decodeURIComponent(input); } catch { return input; }
+}
 
 Page({
   data: {
@@ -20,8 +24,8 @@ Page({
     aiStatus: '',
   },
   onLoad(options: Record<string, string | undefined>) {
-    const entryCode = options.entryCode || '';
-    const caseType = options.caseType || '';
+    const entryCode = decodeRouteParam(options.entryCode);
+    const caseType = decodeRouteParam(options.caseType);
     this.setData({ entryCode, caseType });
     if (!entryCode || !caseType) { this.setData({ loading: false, error: '咨询入口参数不完整' }); return; }
     void this.init(entryCode, caseType);
