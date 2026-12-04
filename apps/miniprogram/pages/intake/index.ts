@@ -1,5 +1,5 @@
 import { createIntakeDraft, getFollowUp, saveIntakeDraft, submitIntake, summarizeIntake } from '../../services/intake';
-import { decodeRouteParam } from '../../services/intake-contract';
+import { decodeRouteParam, missingRequiredFieldLabels } from '../../services/intake-contract';
 import type { IntakeDraft } from '../../services/intake-contract';
 
 function msg(e: unknown) { return e instanceof Error ? e.message : '操作失败，请稍后重试'; }
@@ -53,6 +53,8 @@ Page({
   async submit() {
     if (!this.data.draft || this.data.submitting) return;
     if (!this.data.clientName.trim() || !this.data.contactPhone.trim()) { this.setData({ error: '请填写称呼和联系电话' }); return; }
+    const missingFields = missingRequiredFieldLabels(this.data.draft.fields, this.data.answers);
+    if (missingFields.length) { this.setData({ error: `请填写：${missingFields.join('、')}` }); return; }
     this.setData({ submitting: true, error: '' });
     try {
       const answers = { ...this.data.answers, ...(this.data.aiAnswer.trim() ? { aiFollowUpAnswer: this.data.aiAnswer.trim() } : {}) };

@@ -8,3 +8,11 @@ export function decodeRouteParam(value?: string): string {
   const input = value || '';
   try { return decodeURIComponent(input); } catch { return input; }
 }
+export function missingRequiredFieldLabels(
+  fields: CaseTemplateField[],
+  answers: Record<string, string>,
+): string[] {
+  return fields
+    .filter((field) => field.required && !(answers[field.id] || '').trim())
+    .map((field) => field.label);
+}
