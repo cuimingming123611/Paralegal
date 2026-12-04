@@ -15,6 +15,7 @@ Page({
     entryCode: '',
     showTimelineGuide: false,
     avatarInitial: '律',
+    primaryCaseType: '',
   },
 
   onLoad(options: Record<string, string | undefined>) {
@@ -43,6 +44,7 @@ Page({
       this.setData({
         lawyer: resolution.lawyer,
         avatarInitial: resolution.lawyer.displayName.slice(0, 1) || '律',
+        primaryCaseType: resolution.lawyer.enabledCaseTypes[0] || '',
         channelName: resolution.channel.name,
         verificationText,
       });

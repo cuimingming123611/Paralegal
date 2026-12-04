@@ -58,7 +58,7 @@
     </view>
 
     <view class="bottom-action">
-      <button class="primary-button" disabled="{{lawyer.intakeStatus !== 'open'}}">
+      <button class="primary-button" data-case-type="{{primaryCaseType}}" bindtap="startIntake" disabled="{{lawyer.intakeStatus !== 'open' || !primaryCaseType}}">
         {{lawyer.intakeStatus === 'open' ? '开始整理咨询信息' : '当前暂停接收咨询'}}
       </button>
     </view>
