@@ -75,7 +75,7 @@ async function saveAiSettings(event) {
 async function loadLeads() {
   statusBar.textContent = '正在读取线索…';
   try {
-    const leads = await api('listLeads');
+    const leads = await api('listLeads', { status: document.getElementById('leadStatusFilter').value, caseType: document.getElementById('leadCaseFilter').value, lawyerName: document.getElementById('leadLawyerFilter').value.trim() });
     statusBar.textContent = `线索 ${leads.length} 条`;
     leadsList.innerHTML = leads.length ? leads.map((item) => `
       <article class="review-card">
@@ -93,7 +93,16 @@ async function loadActiveTab() {
   return loadReviews();
 }
 document.querySelectorAll('.tab').forEach((button) => button.addEventListener('click', () => { activeTab = button.dataset.tab; document.querySelectorAll('.tab').forEach((tab) => tab.classList.toggle('active', tab === button)); Object.entries(sections).forEach(([key, section]) => section.classList.toggle('hidden', key !== activeTab)); void loadActiveTab(); }));
-document.getElementById('aiForm').addEventListener('submit', saveAiSettings);
+document.getElementById('promptTestForm').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const resultBox = document.getElementById('testResult');
+  resultBox.textContent = '正在调用 AI…';
+  try {
+    const result = await api('testAiPrompt', { prompt: document.getElementById('testPrompt').value.trim(), sample: document.getElementById('testSample').value.trim() });
+    resultBox.textContent = `${result.content}\n\nTokens: ${result.totalTokens ?? '—'}`;
+  } catch (error) { resultBox.textContent = error.message; }
+});
+document.getElementById('leadFilterButton').addEventListener('click', () => { if (token) void loadLeads(); });document.getElementById('aiForm').addEventListener('submit', saveAiSettings);
 document.getElementById('loginButton').addEventListener('click', async () => { token = adminToken.value.trim(); if (!token) return; sessionStorage.setItem('paralegalAdminToken', token); await loadActiveTab(); });
 refreshButton.addEventListener('click', () => { if (token) void loadActiveTab(); });
 if (token) { adminToken.value = token; void loadActiveTab(); } else { showLogin(); }

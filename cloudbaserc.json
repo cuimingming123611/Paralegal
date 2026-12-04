@@ -49,7 +49,7 @@
       "runtime": "Nodejs24.11",
       "handler": "index.main",
       "memorySize": 1024,
-      "timeout": 3,
+      "timeout": 30,
       "public": false,
       "gatewayPath": "/admin-api",
       "envVariables": {

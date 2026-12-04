@@ -122,8 +122,25 @@ exports.main = async (event) => {
     }
 
     if (payload.action === 'listLeads') {
-      const result = await callRpc('list_admin_leads', {});
+      const result = await callRpc('list_admin_leads_filtered', { p_status: payload.status || null, p_case_type: payload.caseType || null, p_lawyer_name: payload.lawyerName || null, p_limit: 100 });
       const ok = { ok: true, data: result || [] };
+      return isHttp ? httpResponse(ok) : ok;
+    }
+    if (payload.action === 'getLead') {
+      const result = await callRpc('get_admin_lead', { p_lead_id: payload.leadId || '' });
+      const ok = { ok: true, data: result || null };
+      return isHttp ? httpResponse(ok) : ok;
+    }
+    if (payload.action === 'testAiPrompt') {
+      const settings = await callRpc('get_ai_runtime_settings', {});
+      if (!settings || !settings.enabled || !settings.apiKey || !settings.baseUrl || !settings.model) { const failed = failure('CONFIGURATION_ERROR', 'AI 尚未完成配置'); return isHttp ? httpResponse(failed, 400) : failed; }
+      const prompt = typeof payload.prompt === 'string' ? payload.prompt.slice(0, 6000) : '';
+      const sample = typeof payload.sample === 'string' ? payload.sample.slice(0, 3000) : '';
+      if (!prompt) { const failed = failure('INVALID_INPUT', '请输入测试提示词'); return isHttp ? httpResponse(failed, 400) : failed; }
+      const response = await fetch(`${settings.baseUrl.replace(/\/$/, '')}/chat/completions`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${settings.apiKey}` }, body: JSON.stringify({ model: settings.model, messages: [{ role: 'system', content: prompt }, { role: 'user', content: sample || '姓名：王女士；案型：婚姻家事；问题：婚后房产分割。' }], temperature: 0.2 }), signal: AbortSignal.timeout(Number(settings.timeoutMs || 15000)) });
+      if (!response.ok) { const failed = failure('INTERNAL_ERROR', 'AI 测试调用失败'); return isHttp ? httpResponse(failed, 500) : failed; }
+      const body = await response.json(); const content = body && body.choices && body.choices[0] && body.choices[0].message && body.choices[0].message.content;
+      const ok = { ok: true, data: { content: content || '', totalTokens: body && body.usage ? body.usage.total_tokens : null } };
       return isHttp ? httpResponse(ok) : ok;
     }
     const failed = failure('INVALID_INPUT', '不支持的管理员操作');

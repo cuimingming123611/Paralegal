@@ -51,10 +51,22 @@
             <label class="field full"><span>AI 摘要提示词</span><textarea id="summaryPrompt" rows="6"></textarea></label>
             <div class="form-actions full"><button class="primary" type="submit">保存 AI 配置</button></div>
           </form>
+                  <form id="promptTestForm" class="panel form-grid">
+            <div class="full"><h2>提示词测试</h2><p class="muted">测试只使用示例信息，不会创建线索。</p></div>
+            <label class="field full"><span>测试提示词</span><textarea id="testPrompt" rows="5" placeholder="粘贴要测试的追问或摘要提示词"></textarea></label>
+            <label class="field full"><span>示例案情</span><textarea id="testSample" rows="4">姓名：王女士；案型：婚姻家事；问题：婚后房产分割，双方无法协商。</textarea></label>
+            <div class="form-actions full"><button class="primary" type="submit">运行测试</button></div>
+            <pre id="testResult" class="test-result full"></pre>
+          </form>
         </section>
 
         <section id="leadsSection" class="hidden">
-          <div id="leadsList" class="review-list"></div>
+          <div class="panel filter-row">
+            <select id="leadStatusFilter"><option value="">全部状态</option><option value="new">待跟进</option><option value="following">跟进中</option><option value="closed">已结束</option></select>
+            <select id="leadCaseFilter"><option value="">全部案型</option><option value="婚姻家事">婚姻家事</option><option value="劳动纠纷">劳动纠纷</option><option value="合同纠纷">合同纠纷</option></select>
+            <input id="leadLawyerFilter" placeholder="按律师姓名筛选" />
+            <button id="leadFilterButton" class="primary" type="button">筛选</button>
+          </div>          <div id="leadsList" class="review-list"></div>
         </section>
       </section>
     </main>
