@@ -30,6 +30,7 @@
           <button class="tab active" data-tab="reviews" type="button">认证审核</button>
           <button class="tab" data-tab="ai" type="button">AI 配置</button>
           <button class="tab" data-tab="leads" type="button">线索数据</button>
+          <button class="tab" data-tab="lawyers" type="button">律师账号</button>
         </nav>
         <div id="statusBar" class="status-bar"></div>
 
@@ -49,7 +50,7 @@
             <label class="field"><span>超时时间（毫秒）</span><input id="aiTimeout" type="number" min="1000" max="60000" /></label>
             <label class="field full"><span>AI 追问提示词</span><textarea id="followUpPrompt" rows="5"></textarea></label>
             <label class="field full"><span>AI 摘要提示词</span><textarea id="summaryPrompt" rows="6"></textarea></label>
-            <div class="form-actions full"><button class="primary" type="submit">保存 AI 配置</button></div>
+            <div class="form-actions full"><button id="resetPromptsButton" class="ghost" type="button">恢复默认提示词</button><button class="primary" type="submit">保存 AI 配置</button></div>
           </form>
                   <form id="promptTestForm" class="panel form-grid">
             <div class="full"><h2>提示词测试</h2><p class="muted">测试只使用示例信息，不会创建线索。</p></div>
@@ -74,6 +75,7 @@
           <div id="leadDetailPanel" class="panel hidden"></div>
           <div id="leadsList" class="review-list"></div>
         </section>
+        <section id="lawyersSection" class="hidden"><div id="lawyersList" class="review-list"></div></section>
       </section>
     </main>
     <script src="./config.js"></script>

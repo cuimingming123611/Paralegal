@@ -6,11 +6,13 @@ const reviewList = document.getElementById('reviewList');
 const leadsList = document.getElementById('leadsList');
 const aiRunsList = document.getElementById('aiRunsList');
 const leadDetailPanel = document.getElementById('leadDetailPanel');
+const lawyersList = document.getElementById('lawyersList');
 const refreshButton = document.getElementById('refreshButton');
 const sections = {
   reviews: document.getElementById('reviewsSection'),
   ai: document.getElementById('aiSection'),
   leads: document.getElementById('leadsSection'),
+  lawyers: document.getElementById('lawyersSection'),
 };
 let token = sessionStorage.getItem('paralegalAdminToken') || '';
 let activeTab = 'reviews';
@@ -119,9 +121,21 @@ async function showLeadDetail(leadId) {
   } catch (error) { statusBar.textContent = error.message; }
 }
 
+async function loadLawyers() {
+  statusBar.textContent = '正在读取律师账号…';
+  try {
+    const items = await api('listLawyers');
+    lawyersList.innerHTML = items.length ? items.map((item) => `<article class="review-card"><div class="review-head"><div><div class="review-name">${escapeHtml(item.displayName)}</div><div class="review-meta">${escapeHtml(item.firmName)} · 认证：${escapeHtml(item.verificationStatus)}</div></div><div class="review-meta">账号：${escapeHtml(item.accountStatus)} · 主页：${escapeHtml(item.profileStatus)}</div></div><div class="lead-status-actions"><button data-lawyer-id="${item.lawyerId}" data-account-status="${item.accountStatus === 'active' ? 'disabled' : 'active'}">${item.accountStatus === 'active' ? '禁用账号' : '恢复账号'}</button><button data-lawyer-id="${item.lawyerId}" data-profile-status="${item.profileStatus === 'offline' ? 'published' : 'offline'}">${item.profileStatus === 'offline' ? '恢复主页' : '下线主页'}</button></div></article>`).join('') : '<div class="empty">暂无律师账号</div>';
+    lawyersList.querySelectorAll('button[data-account-status]').forEach((button) => button.addEventListener('click', async () => { try { await api('setLawyerAccountStatus', { lawyerId: button.dataset.lawyerId, status: button.dataset.accountStatus }); await loadLawyers(); } catch (error) { statusBar.textContent = error.message; } }));
+    lawyersList.querySelectorAll('button[data-profile-status]').forEach((button) => button.addEventListener('click', async () => { try { await api('setLawyerProfileStatus', { lawyerId: button.dataset.lawyerId, status: button.dataset.profileStatus }); await loadLawyers(); } catch (error) { statusBar.textContent = error.message; } }));
+    statusBar.textContent = `律师账号 ${items.length} 条`;
+    showContent();
+  } catch (error) { statusBar.textContent = error.message; showLogin(); }
+}
 async function loadActiveTab() {
   if (activeTab === 'ai') { await loadAiSettings(); await loadAiRuns(); return; }
   if (activeTab === 'leads') return loadLeads();
+  if (activeTab === 'lawyers') return loadLawyers();
   return loadReviews();
 }
 document.querySelectorAll('.tab').forEach((button) => button.addEventListener('click', () => {
@@ -140,7 +154,11 @@ document.getElementById('promptTestForm').addEventListener('submit', async (even
   } catch (error) { resultBox.textContent = error.message; }
 });
 document.getElementById('leadFilterButton').addEventListener('click', () => { if (token) void loadLeads(); });
-document.getElementById('aiForm').addEventListener('submit', saveAiSettings);
+document.getElementById('resetPromptsButton').addEventListener('click', async () => {
+  statusBar.textContent = '正在恢复默认提示词…';
+  try { await api('resetAiPrompts'); statusBar.textContent = '已恢复默认提示词'; await loadAiSettings(); }
+  catch (error) { statusBar.textContent = error.message; }
+});document.getElementById('aiForm').addEventListener('submit', saveAiSettings);
 document.getElementById('loginButton').addEventListener('click', async () => { token = adminToken.value.trim(); if (!token) return; sessionStorage.setItem('paralegalAdminToken', token); await loadActiveTab(); });
 refreshButton.addEventListener('click', () => { if (token) void loadActiveTab(); });
 if (token) { adminToken.value = token; void loadActiveTab(); } else { showLogin(); }
