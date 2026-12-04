@@ -1,6 +1,6 @@
 <view class="page">
   <view class="page-title">分享渠道</view>
-  <view class="muted intro">为不同推广渠道生成独立入口，客户打开后自动识别来源。</view>
+  <view class="muted intro">创建渠道后，直接分享到微信好友或微信群，客户打开后自动识别来源。</view>
 
   <view class="card create-card">
     <view class="section-title">新建渠道</view>
@@ -16,7 +16,7 @@
 
   <view wx:elif="{{channels.length === 0}}" class="card state-card">
     <view class="section-title">还没有渠道</view>
-    <view class="muted">创建第一个渠道后，可以分享主页入口。</view>
+    <view class="muted">创建第一个渠道后，可以分享给好友或微信群。</view>
   </view>
 
   <view wx:else class="channel-list">
@@ -25,11 +25,7 @@
         <view class="channel-name">{{item.name}}</view>
         <view class="muted channel-code">入口码：{{item.shareCode}}</view>
       </view>
-      <view class="channel-actions">
-        <button class="share-button" open-type="share" data-channel-id="{{item.channelId}}">分享</button>
-        <button class="share-button qr-button" data-channel-id="{{item.channelId}}" bindtap="generateQrCode">二维码</button>
-      </view>
-      <image wx:if="{{item.qrCodeUrl}}" class="qr-image" src="{{item.qrCodeUrl}}" mode="aspectFit" />
+      <button class="share-button" open-type="share" data-channel-id="{{item.channelId}}">分享给好友</button>
     </view>
   </view>
 </view>

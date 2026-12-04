@@ -7,6 +7,7 @@
   - [ADR-0002 MVP 使用 CloudBase PostgreSQL 模式](../../../docs/adr/0002-cloudbase-postgresql-mvp.md)
   - [ADR-0003 小程序按工具类报审](../../../docs/adr/0003-tools-category-and-product-boundary.md)
   - [ADR-0004 AI 配置采用不可变发布包](../../../docs/adr/0004-versioned-ai-configuration.md)
+  - [ADR-0005 MVP 以直接分享卡片作为主流程](../../../docs/adr/0005-direct-share-card-primary.md)
 - **Product Baseline**: [paralegal-mvp.md](../../../docs/prd/paralegal-mvp.md)
 - **Operating Baseline**: [cloudbase-operating-baseline.md](../../../docs/design/cloudbase-operating-baseline.md)
 
@@ -139,6 +140,10 @@ Web 管理后台
 - AI 发布包绑定模板、提示词、模型参数和输出 Schema；
 - 草稿创建后绑定 `ai_release_id`，不因后台发布新版本而变化；
 - AI 配置（含 API Key）直接保存到 PostgreSQL 的 `ai_settings` 表；Web 后台可配置和修改，云函数调用时直接读取；读取接口只返回掩码，完整 Key 不进入小程序和日志。
+### 决策 12：MVP 以直接分享卡片作为主流程
+
+采纳 [ADR-0005](../../../docs/adr/0005-direct-share-card-primary.md)。律师通过微信原生分享卡片发送给好友或微信群，分享路径携带渠道短码。小程序码不作为 MVP 上线前置条件，主体认证通过后再作为线下补充入口。
+
 ## 3. 数据边界
 
 - 公开页只返回公开资料、认证标识和接单状态。

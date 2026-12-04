@@ -48,8 +48,3 @@ export async function trackEntryEvent(
     '访问事件记录失败',
   );
 }
-export function createChannelQrCode(
-  channelId: string,
-): Promise<{ qrCodeAvailable: boolean; qrCodeUrl: string }> {
-  return callEntry({ action: 'createQrCode', channelId }, '小程序码生成失败');
-}
