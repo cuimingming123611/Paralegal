@@ -65,7 +65,7 @@
       "runtime": "Nodejs24.11",
       "handler": "index.main",
       "memorySize": 1024,
-      "timeout": 3,
+      "timeout": 30,
       "envVariables": {
         "PARALEGAL_CLOUDBASE_ENV_ID": "fragile-skink-d8g4wbcf62c03c03d",
         "PARALEGAL_CLOUDBASE_API_KEY": "{{env.PARALEGAL_CLOUDBASE_API_KEY}}"
