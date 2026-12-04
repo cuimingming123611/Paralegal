@@ -4,3 +4,7 @@ export interface IntakeDraft { draftId: string; caseType: string; templateId: st
 export interface LeadSummary { leadId: string; status: 'new' | 'following' | 'closed'; caseType: string; }
 export interface LawyerLead { leadId: string; clientName: string; contactPhone: string; caseType: string; status: 'new' | 'following' | 'closed'; summary: Record<string, string>; createdAt: string; }
 export type IntakeApiResult<T> = { ok: true; data: T } | { ok: false; error: { code: string; message: string; requestId: string } };
+export function decodeRouteParam(value?: string): string {
+  const input = value || '';
+  try { return decodeURIComponent(input); } catch { return input; }
+}

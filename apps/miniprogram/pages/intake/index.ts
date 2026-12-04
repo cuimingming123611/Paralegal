@@ -1,12 +1,8 @@
 import { createIntakeDraft, getFollowUp, saveIntakeDraft, submitIntake, summarizeIntake } from '../../services/intake';
+import { decodeRouteParam } from '../../services/intake-contract';
 import type { IntakeDraft } from '../../services/intake-contract';
 
 function msg(e: unknown) { return e instanceof Error ? e.message : '操作失败，请稍后重试'; }
-function decodeRouteParam(value?: string): string {
-  const input = value || '';
-  try { return decodeURIComponent(input); } catch { return input; }
-}
-
 Page({
   data: {
     loading: true,
