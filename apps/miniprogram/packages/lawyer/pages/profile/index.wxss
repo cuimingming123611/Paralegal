@@ -40,6 +40,62 @@
   border: 1rpx solid #cce5d8;
 }
 
+.avatar-card {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  margin-top: 24rpx;
+}
+
+.avatar-preview,
+.avatar-placeholder {
+  width: 140rpx;
+  height: 140rpx;
+  flex: 0 0 140rpx;
+  border-radius: 50%;
+}
+
+.avatar-preview {
+  background: #e9eef3;
+}
+
+.avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, #244b78, #0f315b);
+  font-size: 48rpx;
+  font-weight: 700;
+}
+
+.avatar-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.avatar-title {
+  font-size: 30rpx;
+  font-weight: 650;
+}
+
+.avatar-hint {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  line-height: 1.5;
+}
+
+.avatar-button {
+  width: 180rpx;
+  height: 58rpx;
+  margin: 14rpx 0 0;
+  border: 1rpx solid var(--color-primary);
+  border-radius: 999rpx;
+  color: var(--color-primary);
+  background: #fff;
+  font-size: 24rpx;
+  line-height: 58rpx;
+}
 .form-card {
   margin-top: 24rpx;
   padding: 10rpx 24rpx;

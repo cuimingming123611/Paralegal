@@ -11,6 +11,17 @@
     <view wx:if="{{error}}" class="notice error-notice">{{error}}</view>
     <view wx:if="{{success}}" class="notice success-notice">{{success}}</view>
 
+    <view class="card avatar-card">
+      <image wx:if="{{avatarUrl}}" class="avatar-preview" src="{{avatarUrl}}" mode="aspectFill" />
+      <view wx:else class="avatar-placeholder">律</view>
+      <view class="avatar-copy">
+        <view class="avatar-title">律师头像</view>
+        <view class="muted avatar-hint">建议使用正面职业照，展示在公开主页的人物卡片中。</view>
+        <button class="avatar-button" loading="{{uploadingAvatar}}" disabled="{{uploadingAvatar}}" bindtap="chooseAvatar">
+          {{avatarUrl ? '更换头像' : '上传头像'}}
+        </button>
+      </view>
+    </view>
     <view class="card form-card">
       <label class="field">
         <text class="field-label">姓名 *</text>

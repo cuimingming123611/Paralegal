@@ -11,6 +11,7 @@ const profile = {
   city: '上海',
   practiceAreas: ['婚姻家事'],
   bio: '示例简介',
+  avatarUrl: null,
   contactPhone: null,
   accountStatus: 'active',
   verificationStatus: 'not_submitted',

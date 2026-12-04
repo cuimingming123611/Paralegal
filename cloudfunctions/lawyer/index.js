@@ -154,6 +154,15 @@ exports.main = async (event, context) => {
       const mapped = mapDatabaseResult(result, requestId);
       return mapped || { ok: true, data: result };
     }
+    if (action === 'updateAvatar') {
+      const avatarUrl = typeof event.avatarUrl === 'string' ? event.avatarUrl.trim().slice(0, 500) : '';
+      const result = await callRpc('update_lawyer_avatar', {
+        p_openid: OPENID,
+        p_avatar_url: avatarUrl,
+      });
+      const mapped = mapDatabaseResult(result, requestId);
+      return mapped || { ok: true, data: { avatarUrl: result.avatarUrl || null } };
+    }
     return failure('INVALID_INPUT', '不支持的律师操作', requestId);
   } catch (error) {
     console.error('[lawyer] request failed', error && error.name ? error.name : 'unknown');

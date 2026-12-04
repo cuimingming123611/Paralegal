@@ -10,6 +10,7 @@ export interface LawyerProfile {
   city: string;
   practiceAreas: string[];
   bio: string;
+  avatarUrl: string | null;
   contactPhone: string | null;
   accountStatus: AccountStatus;
   verificationStatus: VerificationStatus;
@@ -25,6 +26,7 @@ export interface LawyerProfileInput {
   city: string;
   practiceAreas: string[];
   bio: string;
+  avatarUrl: string | null;
   contactPhone: string | null;
   enabledCaseTypes: string[];
 }
@@ -74,6 +76,7 @@ export function isLawyerProfile(value: unknown): value is LawyerProfile {
     typeof profile.city === 'string' &&
     Array.isArray(profile.practiceAreas) &&
     typeof profile.bio === 'string' &&
+    (profile.avatarUrl === null || typeof profile.avatarUrl === 'string') &&
     (profile.contactPhone === null || typeof profile.contactPhone === 'string') &&
     typeof profile.accountStatus === 'string' &&
     typeof profile.verificationStatus === 'string' &&

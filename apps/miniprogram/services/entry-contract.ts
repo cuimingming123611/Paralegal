@@ -30,6 +30,7 @@ export interface PublicLawyerProfile {
   city: string;
   practiceAreas: string[];
   bio: string;
+  avatarUrl: string | null;
   verified: boolean;
   verificationLabel: 'verified' | 'pending_verification' | 'unverified';
   intakeStatus: 'open' | 'paused';

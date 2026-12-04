@@ -4,6 +4,7 @@ import {
   getLawyerProfile,
   publishLawyerProfile,
   saveLawyerProfile,
+  updateLawyerAvatar,
 } from '../../../../services/lawyer';
 import type { LawyerProfile, LawyerProfileInput } from '../../../../services/lawyer-contract';
 
@@ -45,6 +46,8 @@ Page({
     publishing: false,
     error: '',
     success: '',
+    avatarUrl: '',
+    uploadingAvatar: false,
     displayName: '',
     firmName: '',
     city: '',
@@ -74,6 +77,7 @@ Page({
 
   applyProfile(profile: LawyerProfile) {
     this.setData({
+      avatarUrl: profile.avatarUrl || '',
       displayName: profile.displayName,
       firmName: profile.firmName,
       city: profile.city,
@@ -87,6 +91,29 @@ Page({
     });
   },
 
+  async chooseAvatar() {
+    if (this.data.uploadingAvatar) return;
+    try {
+      const media = await wx.chooseMedia({
+        count: 1,
+        mediaType: ['image'],
+        sourceType: ['album', 'camera'],
+        sizeType: ['compressed'],
+      });
+      const tempFilePath = media.tempFiles[0] && media.tempFiles[0].tempFilePath;
+      if (!tempFilePath) return;
+      this.setData({ uploadingAvatar: true, error: '', success: '' });
+      const extension = tempFilePath.split('.').pop() || 'jpg';
+      const cloudPath = `lawyer-avatars/${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
+      const uploaded = await wx.cloud.uploadFile({ cloudPath, filePath: tempFilePath });
+      const avatarUrl = await updateLawyerAvatar(uploaded.fileID);
+      this.setData({ avatarUrl: avatarUrl || uploaded.fileID, success: '头像已更新' });
+    } catch (error) {
+      this.setData({ error: errorMessage(error) });
+    } finally {
+      this.setData({ uploadingAvatar: false });
+    }
+  },
   onFieldInput(event: WechatMiniprogram.Input) {
     const field = event.currentTarget.dataset.field as string;
     if (!field) {

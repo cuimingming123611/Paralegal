@@ -94,3 +94,14 @@ export async function submitLawyerVerification(
   }
   return result.data;
 }
+export async function updateLawyerAvatar(avatarUrl: string): Promise<string | null> {
+  const response = await wx.cloud.callFunction({
+    name: 'lawyer',
+    data: { action: 'updateAvatar', avatarUrl },
+  });
+  const result = response.result as LawyerApiResult<{ avatarUrl: string | null }> | undefined;
+  if (!result || !result.ok) {
+    resultError(result, '头像保存失败');
+  }
+  return result.data.avatarUrl;
+}
