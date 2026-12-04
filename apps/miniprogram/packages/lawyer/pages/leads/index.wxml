@@ -10,6 +10,10 @@
       <view class="muted meta">{{item.caseType}} · {{item.contactPhone}}</view>
       <view class="summary">{{item.summary.brief || '未填写一句话说明'}}</view>
       <view wx:if="{{item.summary.keyFacts}}" class="detail">{{item.summary.keyFacts}}</view>
+      <view class="status-actions">
+        <button size="mini" data-lead-id="{{item.leadId}}" data-status="following" bindtap="changeStatus">跟进中</button>
+        <button size="mini" data-lead-id="{{item.leadId}}" data-status="closed" bindtap="changeStatus">已结束</button>
+      </view>
     </view>
   </view>
 </view>

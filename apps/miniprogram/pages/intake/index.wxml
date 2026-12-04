@@ -11,7 +11,18 @@
         <text class="label">{{item.label}}{{item.required ? ' *' : ''}}</text>
         <textarea class="answer" maxlength="2000" value="{{answers[item.id]}}" data-field="{{item.id}}" bindinput="onAnswer" placeholder="请尽量按时间顺序填写事实" />
       </label>
-    </view>
+      <view class="field ai-block">
+        <text class="label">AI 补充问题</text>
+        <view wx:if="{{aiQuestion}}" class="ai-question">{{aiQuestion}}</view>
+        <textarea wx:if="{{aiQuestion}}" class="answer" value="{{aiAnswer}}" bindinput="onAiAnswer" placeholder="补充回答，可跳过" />
+        <button class="secondary-button ai-button" bindtap="askAi">获取补充问题</button>
+      </view>
+      <view wx:if="{{summary}}" class="summary-card">
+        <view class="summary-title">案情摘要</view>
+        <view>事实：{{summary.facts}}</view>
+        <view>经过：{{summary.timeline}}</view>
+        <view>诉求：{{summary.disputedPoints}}</view>
+      </view>    </view>
     <view class="bottom-action"><button class="primary-button" loading="{{submitting}}" disabled="{{submitting}}" bindtap="submit">提交给律师</button></view>
   </block>
 </view>
