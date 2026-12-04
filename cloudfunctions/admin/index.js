@@ -155,6 +155,24 @@ exports.main = async (event) => {
       if (!result || !result.ok) { const failed = failure(result && result.errorCode ? result.errorCode : 'INTERNAL_ERROR', '线索状态更新失败'); return isHttp ? httpResponse(failed, 400) : failed; }
       const ok = { ok: true, data: result };
       return isHttp ? httpResponse(ok) : ok;
+    }    if (payload.action === 'listLawyers') {
+      const result = await callRpc('list_admin_lawyers', {});
+      const ok = { ok: true, data: result || [] };
+      return isHttp ? httpResponse(ok) : ok;
+    }
+    if (payload.action === 'setLawyerAccountStatus') {
+      const result = await callRpc('set_admin_lawyer_account_status', { p_lawyer_id: payload.lawyerId || '', p_status: payload.status || '' });
+      if (!result || !result.ok) { const failed = failure('INVALID_INPUT', '账号状态更新失败'); return isHttp ? httpResponse(failed, 400) : failed; }
+      return isHttp ? httpResponse({ ok: true, data: result }) : { ok: true, data: result };
+    }
+    if (payload.action === 'setLawyerProfileStatus') {
+      const result = await callRpc('set_admin_lawyer_profile_status', { p_lawyer_id: payload.lawyerId || '', p_status: payload.status || '' });
+      if (!result || !result.ok) { const failed = failure('INVALID_INPUT', '主页状态更新失败'); return isHttp ? httpResponse(failed, 400) : failed; }
+      return isHttp ? httpResponse({ ok: true, data: result }) : { ok: true, data: result };
+    }
+    if (payload.action === 'resetAiPrompts') {
+      const result = await callRpc('reset_ai_prompts_admin', {});
+      return isHttp ? httpResponse({ ok: true, data: result || {} }) : { ok: true, data: result || {} };
     }    const failed = failure('INVALID_INPUT', '不支持的管理员操作');
     return isHttp ? httpResponse(failed, 400) : failed;
   } catch (error) {
