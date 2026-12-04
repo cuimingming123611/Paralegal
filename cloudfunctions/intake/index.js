@@ -26,7 +26,7 @@ async function callModel(settings, messages) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${settings.apiKey}` },
     body: JSON.stringify({ model: settings.model, messages, temperature: 0.2 }),
-    signal: AbortSignal.timeout(Number(settings.timeoutMs || 15000)),
+    signal: AbortSignal.timeout(Math.min(25000, Math.max(1000, Number(settings.timeoutMs || 15000)))),
   });
   if (!response.ok) throw new Error('MODEL_REQUEST_FAILED');
   const body = await response.json();
