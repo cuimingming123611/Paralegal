@@ -101,6 +101,31 @@ exports.main = async (event) => {
       return isHttp ? httpResponse(ok) : ok;
     }
 
+    if (payload.action === 'getAiSettings') {
+      const result = await callRpc('get_ai_settings_masked', {});
+      const ok = { ok: true, data: result || {} };
+      return isHttp ? httpResponse(ok) : ok;
+    }
+
+    if (payload.action === 'saveAiSettings') {
+      const result = await callRpc('save_ai_settings_admin', {
+        p_enabled: Boolean(payload.enabled),
+        p_base_url: payload.baseUrl || '',
+        p_model: payload.model || '',
+        p_api_key: payload.apiKey || '',
+        p_timeout_ms: Number(payload.timeoutMs || 15000),
+        p_follow_up_prompt: payload.followUpPrompt || '',
+        p_summary_prompt: payload.summaryPrompt || '',
+      });
+      const ok = { ok: true, data: result || {} };
+      return isHttp ? httpResponse(ok) : ok;
+    }
+
+    if (payload.action === 'listLeads') {
+      const result = await callRpc('list_admin_leads', {});
+      const ok = { ok: true, data: result || [] };
+      return isHttp ? httpResponse(ok) : ok;
+    }
     const failed = failure('INVALID_INPUT', '不支持的管理员操作');
     return isHttp ? httpResponse(failed, 400) : failed;
   } catch (error) {
