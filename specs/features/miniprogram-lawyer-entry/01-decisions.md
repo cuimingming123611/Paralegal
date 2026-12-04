@@ -8,6 +8,7 @@
   - [ADR-0003 小程序按工具类报审](../../../docs/adr/0003-tools-category-and-product-boundary.md)
   - [ADR-0004 AI 配置采用不可变发布包](../../../docs/adr/0004-versioned-ai-configuration.md)
   - [ADR-0005 MVP 以直接分享卡片作为主流程](../../../docs/adr/0005-direct-share-card-primary.md)
+  - [ADR-0006 支持用户主动分享到朋友圈](../../../docs/adr/0006-user-initiated-timeline-sharing.md)
 - **Product Baseline**: [paralegal-mvp.md](../../../docs/prd/paralegal-mvp.md)
 - **Operating Baseline**: [cloudbase-operating-baseline.md](../../../docs/design/cloudbase-operating-baseline.md)
 
@@ -143,6 +144,10 @@ Web 管理后台
 ### 决策 12：MVP 以直接分享卡片作为主流程
 
 采纳 [ADR-0005](../../../docs/adr/0005-direct-share-card-primary.md)。律师通过微信原生分享卡片发送给好友或微信群，分享路径携带渠道短码。小程序码不作为 MVP 上线前置条件，主体认证通过后再作为线下补充入口。
+
+### 决策 13：支持用户主动分享到朋友圈
+
+采纳 [ADR-0006](../../../docs/adr/0006-user-initiated-timeline-sharing.md)。渠道页引导律师进入公开主页，由用户通过微信右上角菜单主动分享到朋友圈。小程序不尝试自动发布朋友圈，分享查询参数继续携带 ntryCode。
 
 ## 3. 数据边界
 

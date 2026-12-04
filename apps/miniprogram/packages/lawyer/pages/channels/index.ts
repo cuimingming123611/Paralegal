@@ -70,6 +70,14 @@ Page({
   },
 
 
+  openTimelineShare(event: WechatMiniprogram.TouchEvent) {
+    const channelId = event.currentTarget.dataset.channelId as string;
+    const channel = this.data.channels.find((item) => item.channelId === channelId);
+    if (!channel) return;
+    wx.navigateTo({
+      url: `/pages/public/lawyer-home/index?entryCode=${channel.shareCode}&share=timeline`,
+    });
+  },
   onShareAppMessage(options: WechatMiniprogram.Page.ICustomShareContent) {
     const channelId = options.target && options.target.dataset.channelId;
     const channel = this.data.channels.find((item) => item.channelId === channelId);

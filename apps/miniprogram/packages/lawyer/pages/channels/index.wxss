@@ -12,4 +12,4 @@
 .channel-card { display: flex; align-items: center; justify-content: space-between; gap: 18rpx; margin-bottom: 18rpx; }
 .channel-name { font-size: 31rpx; font-weight: 650; }
 .channel-code { margin-top: 6rpx; font-size: 24rpx; }
-.share-button { flex: 0 0 auto; margin: 0; padding: 0 28rpx; border-radius: 10rpx; background: var(--color-primary); color: #fff; font-size: 26rpx; }
+.channel-actions { display: flex; flex: 0 0 auto; flex-direction: column; gap: 10rpx; }`n.share-button, .timeline-button { margin: 0; padding: 0 24rpx; border-radius: 10rpx; font-size: 24rpx; }`n.share-button { background: var(--color-primary); color: #fff; }`n.timeline-button { background: var(--color-primary-soft); color: var(--color-primary); }

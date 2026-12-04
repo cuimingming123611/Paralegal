@@ -1,7 +1,7 @@
 # Lean PRD: miniprogram-lawyer-entry
 
 - **Covered Requirements**: `REQ-ENTRY-1`, `REQ-POSITION-1`, `REQ-DESIGN-1`, `REQ-LAWYER-1`, `REQ-LAWYER-2`, `REQ-LAWYER-3`, `REQ-ADMIN-1`, `REQ-SHARE-1`, `REQ-SHARE-2`, `REQ-SHARE-3`, `REQ-EVENT-1`, `REQ-AUDIT-1`
-- **Linked ADRs**: `ADR-0001`, `ADR-0002`, `ADR-0003`, `ADR-0004`, `ADR-0005`
+- **Linked ADRs**: `ADR-0001`, `ADR-0002`, `ADR-0003`, `ADR-0004`, `ADR-0005`, `ADR-0006`
 - **Product Baseline**: [paralegal-mvp.md](../../../docs/prd/paralegal-mvp.md)
 
 ## 1. 核心用户旅程
@@ -77,7 +77,7 @@
 2. 律师资料页支持保存草稿和发布。
 3. 未认证公开页显示“资料待核验”，已认证页面显示认证标识。
 4. 管理员审核后，公开页下一次读取即返回新的认证状态。
-5. 渠道页以分享按钮为主，支持分享到微信好友和微信群；二维码不在 MVP 主流程中展示。
+5. 渠道页支持分享给微信好友、微信群，并引导用户从公开主页主动分享到朋友圈；二维码不在 MVP 主流程中展示。
 6. 入口失效、主页下线或账号禁用时，客户看到明确不可用提示。
 
 ## 5. 成功标准

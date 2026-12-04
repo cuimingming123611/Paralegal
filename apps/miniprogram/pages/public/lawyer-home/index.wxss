@@ -15,3 +15,4 @@
 .case-tag { color: var(--color-secondary); background: #eaf4f3; }
 .bio { margin-top: 24rpx; color: var(--color-text-secondary); font-size: 27rpx; line-height: 1.8; }
 .source { margin-top: 22rpx; font-size: 24rpx; }
+.timeline-guide { margin-top: 18rpx; padding: 18rpx 22rpx; border-radius: var(--radius-md); color: var(--color-primary); background: var(--color-primary-soft); font-size: 25rpx; line-height: 1.6; }

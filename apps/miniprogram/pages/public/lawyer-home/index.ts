@@ -12,10 +12,14 @@ Page({
     lawyer: null as EntryResolution['lawyer'] | null,
     channelName: '',
     verificationText: '',
+    entryCode: '',
+    showTimelineGuide: false,
   },
 
   onLoad(options: Record<string, string | undefined>) {
+    wx.showShareMenu({ menus: ['shareAppMessage', 'shareTimeline'] });
     const entryCode = options.entryCode;
+    this.setData({ entryCode, showTimelineGuide: options.share === 'timeline' });
     if (!entryCode) {
       this.setData({ loading: false, error: '请从律师分享的入口进入' });
       return;

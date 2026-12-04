@@ -10,6 +10,9 @@
   </view>
 
   <block wx:else>
+    <view wx:if="{{showTimelineGuide}}" class="timeline-guide">
+      点击右上角“…”并选择“分享到朋友圈”，即可分享当前律师主页。
+    </view>
     <view class="card hero-card">
       <view class="eyebrow">律师个人咨询信息整理工具</view>
       <view class="lawyer-name">{{lawyer.displayName}}</view>

@@ -25,7 +25,7 @@
         <view class="channel-name">{{item.name}}</view>
         <view class="muted channel-code">入口码：{{item.shareCode}}</view>
       </view>
-      <button class="share-button" open-type="share" data-channel-id="{{item.channelId}}">分享给好友</button>
+      <view class="channel-actions">`n        <button class="share-button" open-type="share" data-channel-id="{{item.channelId}}">分享给好友</button>`n        <button class="timeline-button" data-channel-id="{{item.channelId}}" bindtap="openTimelineShare">分享到朋友圈</button>`n      </view>
     </view>
   </view>
 </view>
