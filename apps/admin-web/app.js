@@ -87,8 +87,15 @@ async function loadLeads() {
   } catch (error) { statusBar.textContent = error.message; showLogin(); }
 }
 
-async function loadActiveTab() {
-  if (activeTab === 'ai') return loadAiSettings();
+async function loadAiRuns() {
+  const box = document.getElementById('aiRunsList');
+  if (!box) return;
+  try {
+    const runs = await api('listAiRuns');
+    box.innerHTML = runs.length ? runs.map((run) => `<div class="review-card"><div class="review-head"><div class="review-name">${escapeHtml(run.action)}</div><div class="review-meta">${escapeHtml(run.model || '')}</div></div><div class="review-meta">状态：${escapeHtml(run.status)} · Tokens：${run.totalTokens ?? '—'} · 耗时：${run.latencyMs ?? '—'}ms</div></div>`).join('') : '<div class="empty">暂无 AI 调用记录</div>';
+  } catch (error) { box.innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`; }
+}async function loadActiveTab() {
+  if (activeTab === 'ai') { await loadAiSettings(); await loadAiRuns(); return; }
   if (activeTab === 'leads') return loadLeads();
   return loadReviews();
 }

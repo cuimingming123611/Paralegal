@@ -58,6 +58,10 @@
             <div class="form-actions full"><button class="primary" type="submit">运行测试</button></div>
             <pre id="testResult" class="test-result full"></pre>
           </form>
+          <div class="panel">
+            <h2>最近 AI 调用</h2>
+            <div id="aiRunsList" class="review-list"></div>
+          </div>
         </section>
 
         <section id="leadsSection" class="hidden">
@@ -66,7 +70,9 @@
             <select id="leadCaseFilter"><option value="">全部案型</option><option value="婚姻家事">婚姻家事</option><option value="劳动纠纷">劳动纠纷</option><option value="合同纠纷">合同纠纷</option></select>
             <input id="leadLawyerFilter" placeholder="按律师姓名筛选" />
             <button id="leadFilterButton" class="primary" type="button">筛选</button>
-          </div>          <div id="leadsList" class="review-list"></div>
+          </div>
+          <div id="leadDetailPanel" class="panel hidden"></div>
+          <div id="leadsList" class="review-list"></div>
         </section>
       </section>
     </main>
