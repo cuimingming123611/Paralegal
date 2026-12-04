@@ -140,10 +140,22 @@ exports.main = async (event) => {
       const response = await fetch(`${settings.baseUrl.replace(/\/$/, '')}/chat/completions`, { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${settings.apiKey}` }, body: JSON.stringify({ model: settings.model, messages: [{ role: 'system', content: prompt }, { role: 'user', content: sample || '姓名：王女士；案型：婚姻家事；问题：婚后房产分割。' }], temperature: 0.2 }), signal: AbortSignal.timeout(Number(settings.timeoutMs || 15000)) });
       if (!response.ok) { const failed = failure('INTERNAL_ERROR', 'AI 测试调用失败'); return isHttp ? httpResponse(failed, 500) : failed; }
       const body = await response.json(); const content = body && body.choices && body.choices[0] && body.choices[0].message && body.choices[0].message.content;
-      const ok = { ok: true, data: { content: content || '', totalTokens: body && body.usage ? body.usage.total_tokens : null } };
+      const totalTokens = body && body.usage ? body.usage.total_tokens : null;
+      await callRpc('log_ai_run', { p_action: 'prompt_test', p_status: 'success', p_model: settings.model, p_latency_ms: 0, p_total_tokens: totalTokens });
+      const ok = { ok: true, data: { content: content || '', totalTokens } };
       return isHttp ? httpResponse(ok) : ok;
     }
-    const failed = failure('INVALID_INPUT', '不支持的管理员操作');
+    if (payload.action === 'listAiRuns') {
+      const result = await callRpc('list_ai_runs', { p_limit: 50 });
+      const ok = { ok: true, data: result || [] };
+      return isHttp ? httpResponse(ok) : ok;
+    }
+    if (payload.action === 'updateLeadStatus') {
+      const result = await callRpc('update_admin_lead_status', { p_lead_id: payload.leadId || '', p_status: payload.status || '' });
+      if (!result || !result.ok) { const failed = failure(result && result.errorCode ? result.errorCode : 'INTERNAL_ERROR', '线索状态更新失败'); return isHttp ? httpResponse(failed, 400) : failed; }
+      const ok = { ok: true, data: result };
+      return isHttp ? httpResponse(ok) : ok;
+    }    const failed = failure('INVALID_INPUT', '不支持的管理员操作');
     return isHttp ? httpResponse(failed, 400) : failed;
   } catch (error) {
     console.error('[admin] request failed', error && error.name ? error.name : 'unknown');
