@@ -38,7 +38,8 @@
       "timeout": 3,
       "envVariables": {
         "PARALEGAL_CLOUDBASE_ENV_ID": "fragile-skink-d8g4wbcf62c03c03d",
-        "PARALEGAL_CLOUDBASE_API_KEY": "{{env.PARALEGAL_CLOUDBASE_API_KEY}}"
+        "PARALEGAL_CLOUDBASE_API_KEY": "{{env.PARALEGAL_CLOUDBASE_API_KEY}}",
+        "PARALEGAL_WX_APP_SECRET": "{{env.PARALEGAL_WX_APP_SECRET}}"
       }
     },
     {

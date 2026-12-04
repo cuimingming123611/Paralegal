@@ -15,6 +15,55 @@ const ALLOWED_KINDS = new Set([
   'custom',
 ]);
 
+const WX_APPID = 'wxecec8a33d04aef3a';
+let accessTokenCache = { token: '', expiresAt: 0 };
+
+async function getWechatAccessToken() {
+  if (accessTokenCache.token && accessTokenCache.expiresAt > Date.now() + 60_000) {
+    return accessTokenCache.token;
+  }
+
+  const secret = process.env.PARALEGAL_WX_APP_SECRET;
+  if (!secret) throw new Error('MISSING_WX_APP_SECRET');
+  const url = new URL('https://api.weixin.qq.com/cgi-bin/token');
+  url.searchParams.set('grant_type', 'client_credential');
+  url.searchParams.set('appid', WX_APPID);
+  url.searchParams.set('secret', secret);
+  const response = await fetch(url);
+  const body = await response.json();
+  if (!response.ok || body.errcode || !body.access_token) {
+    throw new Error(`WX_TOKEN_${body.errcode || response.status}`);
+  }
+  accessTokenCache = {
+    token: body.access_token,
+    expiresAt: Date.now() + Math.max(60, Number(body.expires_in || 7200) - 300) * 1000,
+  };
+  return accessTokenCache.token;
+}
+
+async function getWxacodeBuffer(scene) {
+  const accessToken = await getWechatAccessToken();
+  const url = new URL('https://api.weixin.qq.com/wxa/getwxacodeunlimit');
+  url.searchParams.set('access_token', accessToken);
+  const response = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      scene,
+      page: 'pages/public/lawyer-home/index',
+      check_path: false,
+      env_version: 'trial',
+      width: 430,
+    }),
+  });
+  const contentType = response.headers.get('content-type') || '';
+  if (!response.ok || contentType.includes('application/json')) {
+    const body = await response.json().catch(() => ({}));
+    throw new Error(`WX_QR_${body.errcode || response.status}`);
+  }
+  return Buffer.from(await response.arrayBuffer());
+}
+
 let database = null;
 
 function requestIdOf(context) {
@@ -132,14 +181,7 @@ exports.main = async (event, context) => {
       }
 
       try {
-        const qr = await cloud.openapi.wxacode.getUnlimited({
-          scene,
-          page: 'pages/public/lawyer-home/index',
-          checkPath: false,
-          envVersion: 'trial',
-          width: 430,
-        });
-        const fileContent = qr && qr.buffer ? qr.buffer : qr;
+        const fileContent = await getWxacodeBuffer(scene);
         const uploaded = await cloud.uploadFile({
           cloudPath: `channel-qrcodes/${channelId}.png`,
           fileContent,
@@ -154,7 +196,10 @@ exports.main = async (event, context) => {
           },
         };
       } catch (qrError) {
-        const detail = qrError && (qrError.errCode || qrError.code || qrError.name);
+        const rawMessage = qrError && typeof qrError.message === 'string' ? qrError.message : '';
+        const detail = /^WX_/.test(rawMessage)
+          ? rawMessage
+          : qrError && (qrError.errCode || qrError.code || qrError.name);
         return failure('QR_UNAVAILABLE', `小程序码生成失败${detail ? `（${detail}）` : ''}`, requestId);
       }
     }
