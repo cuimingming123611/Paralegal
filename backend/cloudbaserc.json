@@ -1,0 +1,7 @@
+{
+  "envId": "fragile-skink-d8g4wbcf62c03c03d",
+  "$schema": "https://static.cloudbase.net/cli/cloudbaserc.schema.json",
+  "cloudrun": {
+    "name": "lvshutong"
+  }
+}

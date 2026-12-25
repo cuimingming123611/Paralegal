@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "线索管理",
+  "usingComponents": { "tab-bar": "/components/tabbar/index" }
+}

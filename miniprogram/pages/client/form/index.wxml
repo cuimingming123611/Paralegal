@@ -1,0 +1,46 @@
+<view class="page with-dock">
+  <view class="progress-wrap">
+    <view class="progress-bar"><view class="i" style="width:20%"></view></view>
+    <view class="progress-txt">1/5 基本问题</view>
+  </view>
+  <view class="card" wx:if="{{!fields.length}}">
+    <view class="muted">这一类没有需要预先填写的问题，可以直接描述情况。</view>
+  </view>
+  <view class="card" wx:else>
+    <view class="form-item" wx:for="{{fields}}" wx:key="id">
+      <view class="label">{{item.label}}<text class="req" wx:if="{{item.required}}">*</text></view>
+      <view wx:if="{{item.type === 'attachment'}}" class="att-field">
+        <view class="att-grid">
+          <view class="att-item" wx:for="{{answers[item.id]}}" wx:for-item="f" wx:key="id">
+            <image wx:if="{{f.isImage}}" class="att-img" src="{{f.localPath || f.url}}" mode="aspectFill" data-id="{{item.id}}" data-aid="{{f.id}}" bindtap="previewAttachment" />
+            <view wx:else class="att-doc"><text class="att-ext">{{f.ext}}</text></view>
+            <view class="att-name">{{f.name}}</view>
+            <view class="att-del" data-id="{{item.id}}" data-aid="{{f.id}}" catchtap="removeAttachment">×</view>
+          </view>
+          <view
+            wx:if="{{meta[item.id].maxCount > (answers[item.id] ? answers[item.id].length : 0)}}"
+            class="att-add"
+            data-id="{{item.id}}"
+            bindtap="addAttachment"
+          >
+            <view class="att-plus">+</view>
+            <view class="att-tip">{{uploading[item.id] ? progress[item.id] + '%' : (meta[item.id].image && meta[item.id].file ? '添加图片/文件' : (meta[item.id].image ? '添加图片' : '添加文件'))}}</view>
+          </view>
+        </view>
+        <view class="att-hint">最多 {{meta[item.id].maxCount}} 个 · {{meta[item.id].tip}} · 单个不超过 10MB</view>
+        <view class="att-hint" wx:if="{{meta[item.id].file}}">PDF / Word / Excel 请先发到微信聊天，再从聊天中选取</view>
+      </view>
+      <input wx:elif="{{item.type === 'text' || item.type === 'money'}}" class="input" placeholder="{{item.placeholder || (item.type === 'money' ? '请输入金额' : '请填写')}}" data-id="{{item.id}}" value="{{answers[item.id]}}" bindinput="onText" />
+      <textarea wx:elif="{{item.type === 'area'}}" class="textarea" placeholder="{{item.placeholder || '请填写'}}" data-id="{{item.id}}" value="{{answers[item.id]}}" bindinput="onText" />
+      <picker wx:elif="{{item.type === 'date'}}" mode="date" data-id="{{item.id}}" value="{{answers[item.id]}}" bindchange="onDate">
+        <view class="picker">{{answers[item.id] || '请选择日期'}}</view>
+      </picker>
+      <view wx:else class="opt-row">
+        <view class="opt {{onMap[item.id + '::' + opt] ? 'sel' : ''}}" wx:for="{{item.options}}" wx:for-item="opt" wx:key="*this" data-id="{{item.id}}" data-type="{{item.type}}" data-opt="{{opt}}" bindtap="onChip">{{opt}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="dock">
+    <view class="btn {{done ? 'btn-primary' : 'btn-disabled'}}" bindtap="next">{{done ? '下一步 · 描述情况' : '请填写必答项'}}</view>
+  </view>
+</view>

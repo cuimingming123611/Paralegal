@@ -1,0 +1,250 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AdminRole {
+  superadmin
+  operator
+  finance
+}
+
+enum AccountStatus {
+  active
+  disabled
+}
+
+enum LawyerStatus {
+  pending
+  approved
+  disabled
+}
+
+enum LeadStatus {
+  submitted
+  processed
+}
+
+enum LeadSource {
+  miniprogram
+  manual
+}
+
+model AdminAccount {
+  id           String        @id @default(cuid())
+  username     String        @unique
+  nickname     String        @default("")
+  role         AdminRole     @default(operator)
+  phone        String        @default("")
+  email        String        @default("")
+  status       AccountStatus @default(active)
+  passwordHash String        @map("password_hash")
+  lastLoginAt  DateTime?     @map("last_login_at")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  @@map("admin_account")
+}
+
+model Lawyer {
+  id           String       @id @default(cuid())
+  openid       String?      @unique
+  name         String
+  phone        String
+  firm         String       @default("")
+  city         String       @default("")
+  years        String       @default("")
+  field        String       @default("")
+  intro        String       @default("")
+  photoUrl     String       @default("") @map("photo_url")
+  /// 图片内容 data URL。云托管实例会缩容，不能只把文件写在容器磁盘上。
+  photoData    String       @default("") @map("photo_data")
+  /// 可接案型，存 case_type.id
+  accept       String[]     @default([])
+  verified     Boolean      @default(false)
+  status       LawyerStatus @default(pending)
+  caseCount    Int          @default(0) @map("case_count")
+  consultCount Int          @default(0) @map("consult_count")
+  createdAt    DateTime     @default(now()) @map("created_at")
+  updatedAt    DateTime     @updatedAt @map("updated_at")
+
+  leads Lead[]
+
+  @@index([status])
+  @@map("lawyer")
+}
+
+model CaseType {
+  /// 业务标识，如 labor / marriage
+  id        String   @id
+  name      String
+  icon      String   @default("")
+  color     String   @default("#1d3a6e")
+  desc      String   @default("")
+  guide     String   @default("")
+  enabled   Boolean  @default(true)
+  sort      Int      @default(0)
+  /// [{ id, label, type, source, required, placeholder, options[] }]
+  fields    Json     @default("[]")
+  /// string[]
+  followups Json     @default("[]")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  agent Agent?
+  leads Lead[]
+
+  @@map("case_type")
+}
+
+model LlmModel {
+  id          String   @id @default(cuid())
+  vendor      String
+  modelName   String   @map("model_name")
+  baseUrl     String   @map("base_url")
+  /// AES-256-GCM 密文，明文只在服务端调用模型时解密
+  apiKeyEnc   String   @default("") @map("api_key_enc")
+  apiKeyMask  String   @default("") @map("api_key_mask")
+  enabled     Boolean  @default(true)
+  /// 是否先输出思考过程。DeepSeek 默认会思考，关闭后直接生成正文。
+  thinking    Boolean  @default(true)
+  temperature Float    @default(0.7)
+  maxTokens   Int      @default(2048) @map("max_tokens")
+  usage       String   @default("")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  followupAgents Agent[] @relation("FollowupModel")
+  summaryAgents  Agent[] @relation("SummaryModel")
+  analysisAgents Agent[] @relation("AnalysisModel")
+  adviceAgents   Agent[] @relation("AdviceModel")
+
+  @@map("llm_model")
+}
+
+model Agent {
+  caseTypeId String   @id @map("case_type_id")
+  caseType   CaseType @relation(fields: [caseTypeId], references: [id], onDelete: Cascade)
+
+  /// 四个场景各自绑定模型，删除模型后对应场景自动解绑
+  followupModelId String?   @map("followup_model_id")
+  summaryModelId  String?   @map("summary_model_id")
+  analysisModelId String?   @map("analysis_model_id")
+  adviceModelId   String?   @map("advice_model_id")
+  followupModel   LlmModel? @relation("FollowupModel", fields: [followupModelId], references: [id], onDelete: SetNull)
+  summaryModel    LlmModel? @relation("SummaryModel", fields: [summaryModelId], references: [id], onDelete: SetNull)
+  analysisModel   LlmModel? @relation("AnalysisModel", fields: [analysisModelId], references: [id], onDelete: SetNull)
+  adviceModel     LlmModel? @relation("AdviceModel", fields: [adviceModelId], references: [id], onDelete: SetNull)
+
+  /// { followup, summary, analysis, advice }
+  prompts   Json     @default("{}")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("agent")
+}
+
+model ClientUser {
+  id        String   @id @default(cuid())
+  openid    String   @unique
+  name      String   @default("")
+  phone     String   @default("")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  leads Lead[]
+
+  @@map("client_user")
+}
+
+model Lead {
+  id          String     @id @default(cuid())
+  leadNo      String     @unique @map("lead_no")
+  lawyerId    String?    @map("lawyer_id")
+  lawyer      Lawyer?    @relation(fields: [lawyerId], references: [id], onDelete: SetNull)
+  clientId    String?    @map("client_id")
+  client      ClientUser? @relation(fields: [clientId], references: [id], onDelete: SetNull)
+  caseTypeId  String?    @map("case_type_id")
+  caseType    CaseType?  @relation(fields: [caseTypeId], references: [id], onDelete: SetNull)
+  /// 案型名称快照，案型删除后仍可展示
+  caseName    String     @default("") @map("case_name")
+  name        String
+  /// 完整手机号，接口层按角色脱敏
+  phone       String
+  channel     String     @default("")
+  source      LeadSource @default(miniprogram)
+  status      LeadStatus @default(submitted)
+  unread      Boolean    @default(true)
+  description String     @default("")
+  /// { one_line, timeline[], dispute, demand, evidence[], missing, follow_questions[], conclusion, advice }
+  summary     Json?
+  /// [{ label, value }]
+  formAnswers Json       @default("[]") @map("form_answers")
+  /// [{ question, answer }]
+  followupQA  Json       @default("[]") @map("followup_qa")
+  /// [{ role, text }]
+  transcript  Json       @default("[]")
+  /// pending / running / ready / failed。提交后另起请求生成，避免接口返回后任务被停掉。
+  analysisStatus    String    @default("") @map("analysis_status")
+  analysisError     String    @default("") @map("analysis_error")
+  analysisStartedAt DateTime? @map("analysis_started_at")
+  submittedAt DateTime   @default(now()) @map("submitted_at")
+  processedAt DateTime?  @map("processed_at")
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+
+  attachments Attachment[]
+
+  @@index([lawyerId, status])
+  @@index([status, submittedAt])
+  @@map("lead")
+}
+
+/// 线索附件元数据。文件本体存放在七牛云对象存储，这里只保存 key 与展示信息。
+model Attachment {
+  id          String   @id @default(cuid())
+  /// 上传者 openid，用于限制只有本人能补全/提交
+  ownerOpenid String   @map("owner_openid")
+  leadId      String?  @map("lead_id")
+  lead        Lead?    @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  caseTypeId  String   @map("case_type_id")
+  fieldId     String   @map("field_id")
+  name        String
+  ext         String
+  mime        String
+  size        Int
+  /// 七牛对象 key，唯一
+  storageKey  String   @unique @map("storage_key")
+  /// 七牛返回的 etag，用于核对上传内容
+  hash        String   @default("")
+  /// pending 待确认上传 / uploaded 已确认上传但未绑定线索 / bound 已绑定线索
+  status      String   @default("pending")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([leadId])
+  @@index([ownerOpenid, status])
+  @@index([status, createdAt])
+  @@map("attachment")
+}
+
+model AiCallLog {
+  id               String   @id @default(cuid())
+  /// followup / summary / analysis / advice / test
+  scene            String
+  caseTypeId       String?  @map("case_type_id")
+  modelId          String?  @map("model_id")
+  leadId           String?  @map("lead_id")
+  promptTokens     Int      @default(0) @map("prompt_tokens")
+  completionTokens Int      @default(0) @map("completion_tokens")
+  latencyMs        Int      @default(0) @map("latency_ms")
+  success          Boolean  @default(true)
+  error            String   @default("")
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  @@index([createdAt])
+  @@map("ai_call_log")
+}

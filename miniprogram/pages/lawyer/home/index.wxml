@@ -1,0 +1,47 @@
+<view class="page has-tab" wx:if="{{home}}">
+  <view style="padding:32rpx 32rpx 8rpx">
+    <view style="font-size:36rpx;font-weight:700">{{hello}}，{{home.lawyer.name}}</view>
+    <view class="muted">今天有 <text style="color:#b3382c;font-weight:700">{{home.pending}}</text> 条待处理线索</view>
+  </view>
+  <view class="card">
+    <view class="stat-cards">
+      <view class="stat-card stat-soft" bindtap="leads" data-status="submitted">
+        <view class="v">{{home.pending}}</view>
+        <view class="k">待处理线索</view>
+      </view>
+      <view class="stat-card stat-gold" bindtap="leads" data-status="">
+        <view class="v">{{home.total}}</view>
+        <view class="k">全部线索</view>
+      </view>
+    </view>
+  </view>
+  <view class="section-head">
+    <view class="t">最近线索</view>
+    <view class="more" bindtap="leads" data-status="">全部 <image src="/assets/icons/arrow-m.svg" /></view>
+  </view>
+  <view class="card list" wx:if="{{home.recent.length}}">
+    <view class="lead-item" wx:for="{{home.recent}}" wx:key="id" data-id="{{item.id}}" bindtap="open">
+      <view class="{{item.unread ? 'unread-dot' : 'dot-slot'}}"></view>
+      <view class="info">
+        <view class="tt">{{item.name}} · {{item.caseName}}</view>
+        <view class="sub">{{item.oneLine}}</view>
+      </view>
+      <view class="right">
+        <view class="time">{{item.time}}</view>
+        <text class="tag {{item.status === 'processed' ? 'tag-green' : 'tag-red'}}">{{item.status === 'processed' ? '已处理' : '待处理'}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="card" wx:else><view class="empty" style="padding:48rpx"><view class="muted">暂无线索。分享名片后，客户提交的咨询会出现在这里。</view></view></view>
+  <view class="section-head"><view class="t">快捷操作</view></view>
+  <view class="card list">
+    <view class="lead-item" bindtap="card">
+      <view class="info">
+        <view class="tt">分享我的主页</view>
+        <view class="sub">分享小程序 · 客户直接看到主页</view>
+      </view>
+      <image class="arrow" src="/assets/icons/qr-b.svg" />
+    </view>
+  </view>
+  <tab-bar role="lawyer" active="home" />
+</view>

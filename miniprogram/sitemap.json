@@ -1,0 +1,4 @@
+{
+  "desc": "律述通",
+  "rules": [{ "action": "allow", "page": "*" }]
+}

@@ -1,0 +1,7 @@
+.poster-canvas {
+  position: fixed;
+  left: -2400px;
+  top: 0;
+  width: 600px;
+  height: 920px;
+}

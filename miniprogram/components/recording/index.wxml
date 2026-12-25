@@ -1,0 +1,13 @@
+<view class="rec-mask" wx:if="{{show}}">
+  <view class="rec-panel">
+    <view class="rec-bars">
+      <view class="rec-bar"></view>
+      <view class="rec-bar"></view>
+      <view class="rec-bar"></view>
+      <view class="rec-bar"></view>
+      <view class="rec-bar"></view>
+    </view>
+    <view class="rec-title">正在语音收录中</view>
+    <view class="rec-sub">松手结束</view>
+  </view>
+</view>

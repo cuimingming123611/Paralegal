@@ -1,0 +1,16 @@
+<view class="page">
+  <view class="section-head"><view class="t">您想咨询哪类问题？</view></view>
+  <view class="muted" style="padding:0 32rpx 16rpx">选择后补充相关情况，便于沟通，全程约 2 分钟。只显示对方接受的咨询类型。</view>
+  <view style="padding:8rpx 32rpx">
+    <view class="case-grid">
+      <view class="case-item" wx:for="{{types}}" wx:key="id" data-id="{{item.id}}" bindtap="pick">
+        <view class="case-ico tone-{{item.icon || 'contract'}}"><image src="/assets/icons/{{item.icon || 'contract'}}.svg" /></view>
+        <view class="nm">{{item.name}}</view>
+        <view class="ds">{{item.desc}}</view>
+        <image class="go" src="/assets/icons/arrow.svg" />
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{!types.length}}">暂无可选类型</view>
+  <view class="disclaimer">此处仅帮助整理沟通所需的信息。</view>
+</view>

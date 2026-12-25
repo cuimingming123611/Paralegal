@@ -1,0 +1,100 @@
+<view class="page" wx:if="{{lead}}">
+  <view class="card list">
+    <view style="padding:32rpx">
+      <view class="row gap">
+        <text class="tag {{lead.status === 'processed' ? 'tag-green' : 'tag-red'}}">{{lead.status === 'processed' ? '已处理' : '待处理'}}</text>
+        <text class="tag tag-brand">{{lead.caseName}}</text>
+        <text class="tag tag-gray">{{lead.channel || '个人主页'}}</text>
+      </view>
+      <view style="font-size:36rpx;font-weight:700;margin-top:20rpx">{{lead.name}}</view>
+      <view class="muted">{{lead.phone}} · 提交于 {{time}}</view>
+      <view class="actions" style="margin-top:20rpx">
+        <view class="btn btn-ghost btn-sm" bindtap="call"><image class="btn-ic" src="/assets/icons/phone.svg" />联系</view>
+        <view class="btn btn-ghost btn-sm" bindtap="copy">复制电话</view>
+      </view>
+    </view>
+  </view>
+  <view class="detail-tabs">
+    <view class="detail-tab {{tab === 'summary' ? 'active' : ''}}" data-tab="summary" bindtap="setTab">信息摘要</view>
+    <view class="detail-tab {{tab === 'main' ? 'active' : ''}}" data-tab="main" bindtap="setTab">主要信息</view>
+    <view class="detail-tab {{tab === 'extra' ? 'active' : ''}}" data-tab="extra" bindtap="setTab">补充信息</view>
+  </view>
+  <block wx:if="{{tab === 'summary'}}">
+    <view class="card">
+      <view class="section-title">事项概述</view>
+      <view class="summary-block"><view class="sb-title"><text class="bar"></text>一句话概述</view><view class="sb-body">{{s.one_line || '整理中，请稍后刷新'}}</view></view>
+      <view class="summary-block">
+        <view class="sb-title"><text class="bar"></text>关键时间线</view>
+        <view class="timeline"><view class="timeline-item" wx:for="{{s.timeline}}" wx:key="*this">{{item}}</view></view>
+      </view>
+      <view class="summary-block"><view class="sb-title"><text class="bar"></text>主要争议</view><view class="sb-body">{{s.dispute || '—'}}</view></view>
+      <view class="summary-block"><view class="sb-title"><text class="bar"></text>客户诉求</view><view class="sb-body">{{s.demand || '—'}}</view></view>
+      <view class="summary-block">
+        <view class="sb-title"><text class="bar"></text>已有证据</view>
+        <view class="sb-body" wx:for="{{s.evidence}}" wx:key="*this">· {{item}}</view>
+        <view class="muted" wx:if="{{!s.evidence.length}}">—</view>
+      </view>
+      <view class="summary-block" style="margin-bottom:0">
+        <view class="sb-title amber"><text class="bar"></text>待核实</view>
+        <view class="sb-body">{{s.missing || '—'}}</view>
+      </view>
+    </view>
+    <view class="card conclusion-card">
+      <view class="sb-title"><text class="bar"></text>信息要点</view>
+      <view class="sb-body" style="white-space:pre-wrap">{{analyzing ? '正在整理，请稍候' : (waiting ? '正在整理，完成后自动显示' : (s.conclusion || '暂无要点'))}}</view>
+    </view>
+    <view class="card advice-card">
+      <view class="sb-title green"><text class="bar"></text>沟通备忘</view>
+      <view class="sb-body" style="white-space:pre-wrap">{{analyzing ? '正在整理，请稍候' : (waiting ? '正在整理，完成后自动显示' : (s.advice || '暂无备忘'))}}</view>
+      <view class="muted" style="margin-top:16rpx" wx:if="{{analysisError && canRetry}}">{{analysisError}}</view>
+      <view class="btn btn-ghost btn-sm" style="margin-top:20rpx" wx:if="{{canRetry && !analyzing}}" bindtap="fillAnalysis">重新整理</view>
+    </view>
+  </block>
+  <view class="card" wx:elif="{{tab === 'main'}}">
+    <view class="section-title">用户填写的主要信息</view>
+    <view class="kv-row" wx:for="{{lead.answers}}" wx:for-item="ans" wx:for-index="aidx" wx:key="label">
+      <view class="kv-k">{{ans.label}}</view>
+      <view class="kv-v">
+        <block wx:if="{{ans.hasFiles}}">
+          <view class="att-imgs" wx:if="{{ans.images.length}}">
+            <image
+              wx:for="{{ans.images}}"
+              wx:for-item="img"
+              wx:for-index="ii"
+              wx:key="id"
+              class="att-thumb"
+              src="{{img.src}}"
+              mode="aspectFill"
+              data-aidx="{{aidx}}"
+              data-fidx="{{img.fi}}"
+              bindtap="openAnswerFile"
+            />
+          </view>
+          <view class="att-file" wx:for="{{ans.docs}}" wx:for-item="doc" wx:for-index="di" wx:key="id">
+            <text class="att-badge">{{doc.extText || 'FILE'}}</text>
+            <view class="att-meta">
+              <view class="att-fname">{{doc.name}}</view>
+              <view class="muted">{{doc.sizeText}}</view>
+            </view>
+            <view class="att-open" data-aidx="{{aidx}}" data-fidx="{{doc.fi}}" bindtap="openAnswerFile">查看</view>
+          </view>
+        </block>
+        <block wx:else>{{ans.value}}</block>
+      </view>
+    </view>
+    <view class="section-title" wx:if="{{lead.description}}">情况描述</view>
+    <view class="sb-body" wx:if="{{lead.description}}">{{lead.description}}</view>
+  </view>
+  <view class="card" wx:else>
+    <view class="section-title">对话记录</view>
+    <view class="fu-item" wx:for="{{lead.followupQA}}" wx:key="index">
+      <view class="fu-q"><text class="fu-tag">补充提问</text><text>{{item.question}}</text></view>
+      <view class="fu-a"><text class="fu-tag fu-tag-a">回答</text><text>{{item.answer}}</text></view>
+    </view>
+    <view class="muted" wx:if="{{!lead.followupQA.length}}">暂无</view>
+  </view>
+  <view class="pad">
+    <view class="btn btn-primary" wx:if="{{lead.status === 'submitted'}}" bindtap="mark">标记为「已处理」</view>
+    <view class="btn btn-ghost" wx:else bindtap="reopen">重新打开</view>
+  </view>
+</view>

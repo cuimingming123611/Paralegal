@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>律诉通 · 律师个人 IP 智能转化工具 — 入驻招募</title>
+<style>
+  :root {
+    --brand: #1d3a6e;
+    --brand-2: #2a52a0;
+    --brand-soft: #eef3fb;
+    --accent: #c9a45c;
+    --accent-soft: #f7f0df;
+    --ink: #1f2a3d;
+    --ink-2: #5b6577;
+    --ink-3: #98a2b3;
+    --line: #e8ecf2;
+    --green: #1d7a4f;
+    --green-bg: #e2f4ea;
+    --red: #b3382c;
+    --amber: #b7791f;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    color: var(--ink);
+    background: #dfe4ec;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 420px; margin: 0 auto; background: #f4f6f9; min-height: 100vh;
+    box-shadow: 0 0 40px rgba(0,0,0,.12); overflow: hidden;
+  }
+
+  /* ===== 顶部 Hero ===== */
+  .hero {
+    background: linear-gradient(160deg, #16294f 0%, var(--brand) 55%, var(--brand-2) 100%);
+    color: #fff; padding: 40px 24px 44px; position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ''; position: absolute; right: -40px; top: -40px; width: 180px; height: 180px;
+    border-radius: 50%; background: rgba(201,164,92,.16);
+  }
+  .hero::before {
+    content: ''; position: absolute; left: -60px; bottom: -70px; width: 160px; height: 160px;
+    border-radius: 50%; background: rgba(255,255,255,.05);
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2); padding: 4px 12px; border-radius: 999px;
+    font-size: 12px; color: #f3e8cf; letter-spacing: 1px;
+  }
+  .hero h1 { font-size: 26px; line-height: 1.35; margin: 16px 0 10px; font-weight: 700; }
+  .hero h1 .gold { color: var(--accent); }
+  .hero-sub { font-size: 14px; color: rgba(255,255,255,.82); line-height: 1.7; }
+  /* ===== 底部悬浮操作栏 ===== */
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    max-width: 420px; margin: 0 auto;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(to top, #fff 70%, rgba(255,255,255,0));
+  }
+  .bottom-btn {
+    width: 100%; text-align: center; padding: 14px 0; border-radius: 12px;
+    font-size: 16px; font-weight: 600; cursor: pointer; border: none;
+    background: var(--accent); color: #3a2e12; box-shadow: 0 6px 18px rgba(201,164,92,.4);
+  }
+  .bottom-btn:active { transform: translateY(1px); }
+
+  /* ===== 数字背书 ===== */
+  .stats {
+    display: flex; background: #fff; margin: -24px 16px 0; position: relative; z-index: 2;
+    border-radius: 16px; box-shadow: 0 6px 20px rgba(31,42,61,.08); padding: 18px 8px;
+  }
+  .stat { flex: 1; text-align: center; }
+  .stat .v { font-size: 22px; font-weight: 700; color: var(--brand); }
+  .stat .v small { font-size: 13px; font-weight: 600; }
+  .stat .k { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  .stat + .stat { border-left: 1px solid var(--line); }
+
+  /* ===== 通用区块 ===== */
+  .section { padding: 26px 16px 0; }
+  .section-head { margin-bottom: 14px; }
+  .section-head .t { font-size: 18px; font-weight: 700; color: var(--ink); }
+  .section-head .s { font-size: 13px; color: var(--ink-3); margin-top: 4px; }
+
+  /* ===== 痛点 ===== */
+  .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pain-card {
+    background: #fff; border-radius: 12px; padding: 14px; box-shadow: 0 2px 10px rgba(31,42,61,.05);
+  }
+  .pain-card .ic { font-size: 20px; margin-bottom: 6px; }
+  .pain-card .tt { font-size: 14px; font-weight: 600; color: var(--ink); }
+  .pain-card .ds { font-size: 12px; color: var(--ink-3); margin-top: 3px; line-height: 1.5; }
+
+  /* ===== 亮点 ===== */
+  .feature-list { display: flex; flex-direction: column; gap: 12px; }
+  .feature {
+    background: #fff; border-radius: 14px; padding: 16px; display: flex; gap: 14px;
+    box-shadow: 0 2px 10px rgba(31,42,61,.05);
+  }
+  .feature .fic {
+    width: 48px; height: 48px; border-radius: 12px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 22px;
+  }
+  .feature .fb .ft { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .feature .fb .fd { font-size: 13px; color: var(--ink-2); margin-top: 4px; line-height: 1.6; }
+
+  /* ===== 底部 ===== */
+  .footer {
+    text-align: center; padding: 28px 16px 90px; font-size: 12px; color: var(--ink-3); line-height: 1.8;
+  }
+  .footer .brand { color: var(--ink-2); font-weight: 600; }
+
+  .toast {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%,-50%); background: rgba(20,30,45,.9);
+    color: #fff; padding: 12px 22px; border-radius: 10px; font-size: 14px; opacity: 0; pointer-events: none;
+    transition: opacity .2s; z-index: 99; max-width: 80%; text-align: center;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== Hero ===== -->
+  <div class="hero">
+    <span class="hero-badge">律师个人 IP · 智能获客</span>
+    <h1>让每一位律师，<br>拥有自己的<span class="gold">数字化获客名片</span></h1>
+    <div class="hero-sub">律诉通小程序，帮你把主页变成获客入口：客户扫码即见你的专业主页，AI 自动整理案情、沉淀线索，让每一次咨询都更高效。</div>
+  </div>
+
+  <!-- ===== 数字背书 ===== -->
+  <div class="stats">
+    <div class="stat"><div class="v">800<small>+</small></div><div class="k">执业律师已入驻</div></div>
+    <div class="stat"><div class="v">3.2<small>万</small></div><div class="k">累计咨询当事人</div></div>
+    <div class="stat"><div class="v">2<small>倍</small></div><div class="k">线索转化提升</div></div>
+  </div>
+
+  <!-- ===== 痛点 ===== -->
+  <div class="section" id="pain">
+    <div class="section-head">
+      <div class="t">执业获客，你是否有这些困扰？</div>
+      <div class="s">传统口碑获客慢、渠道分散难沉淀</div>
+    </div>
+    <div class="pain-grid">
+      <div class="pain-card"><div class="ic">📇</div><div class="tt">名片难传播</div><div class="ds">纸质名片易丢，微信名片信息单一，客户难记住你</div></div>
+      <div class="pain-card"><div class="ic">💬</div><div class="tt">咨询前信息散乱</div><div class="ds">客户描述不清，反复沟通才能搞清案情</div></div>
+      <div class="pain-card"><div class="ic">📋</div><div class="tt">线索难管理</div><div class="ds">各渠道线索分散在微信里，容易遗漏、跟进无序</div></div>
+      <div class="pain-card"><div class="ic">⏳</div><div class="tt">时间成本高</div><div class="ds">大量时间花在重复沟通与基础信息整理上</div></div>
+    </div>
+  </div>
+
+  <!-- ===== 产品亮点 ===== -->
+  <div class="section" id="features">
+    <div class="section-head">
+      <div class="t">律诉通，为你解决这一切</div>
+      <div class="s">一款面向律师的个人 IP 智能转化工具小程序</div>
+    </div>
+    <div class="feature-list">
+      <div class="feature">
+        <div class="fic" style="background:#eef3fb">📱</div>
+        <div class="fb"><div class="ft">专属名片主页</div><div class="fd">展示照片、履历、擅长领域，客户扫码即见你的专业形象，像宣传海报一样传播。</div></div>
+      </div>
+      <div class="feature">
+        <div class="fic" style="background:#e2f4ea">🤖</div>
+        <div class="fb"><div class="ft">AI 案情整理</div><div class="fd">AI 引导客户结构化描述案情并追问关键信息，自动生成案情摘要、分析结论与处理建议。</div></div>
+      </div>
+      <div class="feature">
+        <div class="fic" style="background:#f7f0df">🗂️</div>
+        <div class="fb"><div class="ft">线索统一管理</div><div class="fd">所有咨询线索汇总一处，待处理/已处理一目了然，跟进状态清晰可追踪。</div></div>
+      </div>
+      <div class="feature">
+        <div class="fic" style="background:#fdf1dc">📤</div>
+        <div class="fb"><div class="ft">一键分享获客</div><div class="fd">把主页装进名片一键分享，客户直接看到你的信息，支持一键致电与在线咨询。</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 底部悬浮操作栏 ===== -->
+  <div class="bottom-bar">
+    <div class="bottom-btn" onclick="goApp()">立即制作专属名片</div>
+  </div>
+
+  <!-- ===== 底部 ===== -->
+  <div class="footer">
+    <div class="brand">律诉通 · 律师个人 IP 智能转化工具</div>
+    <div>让专业被更多人看见 · 让获客更简单</div>
+    <div style="margin-top:6px">本页面为产品 Demo，仅供演示，不构成任何入驻承诺</div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  // 进入小程序 demo，跳转到「我的主页」编辑/填写页
+  function goApp() { window.location.href = 'index.html#lawyer-profile-edit'; }
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+</script>
+</body>
+</html>

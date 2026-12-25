@@ -1,0 +1,57 @@
+<view class="page {{phase === 'loading' ? 'organize-page' : ''}}">
+  <view class="organize" wx:if="{{phase === 'loading'}}">
+    <view class="organize-stage">
+      <view class="organize-ring"></view>
+      <view class="organize-doc">
+        <view class="organize-line"></view>
+        <view class="organize-line mid"></view>
+        <view class="organize-line short"></view>
+      </view>
+    </view>
+    <view class="organize-title">正在整理信息</view>
+    <view class="organize-sub">正在整理您填写的信息，请稍候。</view>
+  </view>
+  <view class="card" wx:elif="{{phase === 'error'}}">
+    <view>{{error}}</view>
+    <view class="btn btn-primary" style="margin-top:20rpx" bindtap="start">重试</view>
+  </view>
+  <block wx:else>
+    <view class="card">
+      <view class="summary-block"><view class="sb-title"><text class="bar"></text>一句话概述</view><view class="sb-body">{{summary.one_line || '—'}}</view></view>
+      <view class="summary-block">
+        <view class="sb-title"><text class="bar"></text>关键时间线</view>
+        <view class="timeline">
+          <view class="timeline-item" wx:for="{{summary.timeline}}" wx:key="*this">{{item}}</view>
+          <view class="muted" wx:if="{{!summary.timeline.length}}">—</view>
+        </view>
+      </view>
+      <view class="summary-block"><view class="sb-title"><text class="bar"></text>主要争议</view><view class="sb-body">{{summary.dispute || '—'}}</view></view>
+      <view class="summary-block"><view class="sb-title"><text class="bar"></text>您的诉求</view><view class="sb-body">{{summary.demand || '—'}}</view></view>
+      <view class="summary-block">
+        <view class="sb-title"><text class="bar"></text>已有证据</view>
+        <view class="sb-body" wx:for="{{summary.evidence}}" wx:key="*this">· {{item}}</view>
+        <view class="muted" wx:if="{{!summary.evidence.length}}">—</view>
+      </view>
+      <view class="summary-block" style="margin-bottom:0">
+        <view class="sb-title amber"><text class="bar"></text>待核实信息</view>
+        <view class="sb-body">{{summary.missing || '—'}}</view>
+      </view>
+    </view>
+    <view class="card flat">
+      <view class="note">以上根据您填写的内容整理，便于对方了解情况。填写联系方式后即可提交。</view>
+    </view>
+    <view class="card">
+      <view class="form-item">
+        <view class="label">您的称呼 <text class="req">*</text></view>
+        <input class="input" placeholder="例如：王先生" maxlength="20" value="{{name}}" bindinput="onName" />
+      </view>
+      <view class="form-item" style="margin-bottom:0">
+        <view class="label">联系电话 <text class="req">*</text></view>
+        <input class="input" type="number" placeholder="用于与您联系" maxlength="11" value="{{phone}}" bindinput="onPhone" />
+      </view>
+    </view>
+    <view class="pad">
+      <view class="btn {{canSubmit && !submitting && !submitted ? 'btn-accent' : 'btn-disabled'}}" bindtap="submit">{{submitted ? '已提交' : (submitting ? '提交中' : (canSubmit ? '提交给对方' : '请填写称呼与手机号'))}}</view>
+    </view>
+  </block>
+</view>

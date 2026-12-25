@@ -1,0 +1,48 @@
+<view class="page has-tab" wx:if="{{error}}">
+  <view class="card empty">{{error}}<view class="btn btn-accent" style="margin-top:24rpx" bindtap="load">重试</view></view>
+  <tab-bar role="lawyer" active="mine" />
+</view>
+
+<view class="page has-tab" wx:elif="{{ready && form}}">
+  <view class="card list">
+    <view class="lead-item">
+      <image wx:if="{{photo}}" class="avatar-img" src="{{photo}}" mode="aspectFill" />
+      <view wx:else class="avatar">{{initial}}</view>
+      <view class="info">
+        <view class="tt">{{form.name}}</view>
+        <view class="sub">{{form.firm || '单位待补充'}}{{form.city ? ' · ' + form.city : ''}}</view>
+      </view>
+      <text class="tag {{form.verified ? 'tag-green' : 'tag-amber'}}">{{form.verified ? '已核验' : '核验审核中'}}</text>
+    </view>
+  </view>
+  <view class="card list">
+    <view class="lead-item" bindtap="openEdit">
+      <view class="info">
+        <view class="tt">我的主页</view>
+        <view class="sub">照片 · 资料 · 履历 · 咨询类型</view>
+      </view>
+      <image class="arrow" src="/assets/icons/arrow-m.svg" />
+    </view>
+    <view class="lead-item" bindtap="card">
+      <view class="info">
+        <view class="tt">名片分享</view>
+        <view class="sub">分享小程序 · 对方直接看到主页</view>
+      </view>
+      <image class="arrow" src="/assets/icons/arrow-m.svg" />
+    </view>
+  </view>
+  <tab-bar role="lawyer" active="mine" />
+</view>
+
+<view class="page has-tab" wx:elif="{{ready}}">
+  <view class="card empty">
+    <view>还没有填写个人资料</view>
+    <view class="btn btn-accent" style="margin-top:24rpx" bindtap="openEdit">去填写主页</view>
+  </view>
+  <tab-bar role="lawyer" active="mine" />
+</view>
+
+<view class="page has-tab" wx:else>
+  <view class="empty">正在进入…</view>
+  <tab-bar role="lawyer" active="mine" />
+</view>
