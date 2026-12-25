@@ -41,7 +41,7 @@
   </view>
   <view class="card" wx:elif="{{tab === 'main'}}">
     <view class="section-title">我填写的主要信息</view>
-    <view class="kv-row" wx:for="{{answers}}" wx:for-item="ans" wx:for-index="aidx" wx:key="label">
+    <view class="kv-row {{ans.hasFiles ? 'att-row' : ''}}" wx:for="{{answers}}" wx:for-item="ans" wx:for-index="aidx" wx:key="label">
       <view class="kv-k">{{ans.label}}</view>
       <view class="kv-v">
         <block wx:if="{{ans.hasFiles}}">

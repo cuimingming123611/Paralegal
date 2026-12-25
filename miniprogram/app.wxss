@@ -257,6 +257,15 @@ button.btn::after { border: none; }
 .kv-row:last-child { border-bottom: none; }
 .kv-k { flex-shrink: 0; width: 220rpx; color: var(--ink-3); }
 .kv-v { flex: 1; color: var(--ink); line-height: 1.6; }
+
+/* 附件字段：标题单独一行，图片与文件在下方占满整行，避免挤在右侧窄列 */
+.kv-row.att-row { flex-direction: column; align-items: stretch; gap: 16rpx; }
+.kv-row.att-row .kv-k { width: auto; flex-shrink: 1; }
+.kv-row.att-row .kv-v { width: 100%; flex: none; }
+.att-row .att-imgs { gap: 16rpx; }
+.att-row .att-thumb { width: 190rpx; height: 190rpx; }
+.att-row .att-file { margin-bottom: 12rpx; }
+.att-row .att-file:last-child { margin-bottom: 0; }
 .fu-item { padding: 24rpx 0; border-bottom: 1rpx solid var(--line); }
 .fu-item:last-child { border-bottom: none; }
 .fu-q, .fu-a { font-size: 26rpx; line-height: 1.6; display: flex; align-items: flex-start; gap: 16rpx; }
