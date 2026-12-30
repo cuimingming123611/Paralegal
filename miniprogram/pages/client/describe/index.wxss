@@ -1,0 +1,16 @@
+.voice-btn {
+  margin-top: 20rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12rpx;
+  border-radius: 999rpx;
+  background: var(--bg);
+  color: var(--brand);
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.voice-ic { width: 36rpx; height: 36rpx; }
+.voice-btn.on { background: var(--brand); color: #fff; }
+.voice-btn.wait { background: #eef3fb; color: var(--ink-2); }

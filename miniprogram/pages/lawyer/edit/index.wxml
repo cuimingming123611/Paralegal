@@ -1,0 +1,56 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
+<view class="page" wx:if="{{error}}">
+  <view class="card empty">{{error}}<view class="btn btn-accent" style="margin-top:24rpx" bindtap="load">重试</view></view>
+</view>
+
+<view class="page" wx:elif="{{ready}}">
+  <view class="card">
+    <view class="form-item center" bindtap="choosePhoto">
+      <view class="label" style="justify-content:center">个人照片</view>
+      <image wx:if="{{photo}}" class="photo-preview" src="{{photo}}" mode="aspectFill" />
+      <view wx:else class="photo-placeholder">
+        <image class="photo-ph-ic" src="/assets/icons/mine.svg" />
+      </view>
+      <view class="photo-tip">点击上传照片</view>
+    </view>
+    <view class="form-item">
+      <view class="label">姓名 <text class="req">*</text></view>
+      <input class="input" maxlength="20" placeholder="例如：林先生" value="{{form.name}}" data-k="name" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <view class="label">联系电话 <text class="req">*</text></view>
+      <input class="input" type="number" maxlength="11" placeholder="展示在主页，便于对方联系" value="{{form.phone}}" data-k="phone" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <view class="label">单位名称</view>
+      <input class="input" maxlength="60" placeholder="例如：某某公司" value="{{form.firm}}" data-k="firm" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <view class="label">个人履历介绍</view>
+      <textarea class="textarea" maxlength="2000" placeholder="介绍您的经验和擅长方向…" value="{{form.intro}}" data-k="intro" bindinput="onInput" />
+    </view>
+    <view class="form-item" style="margin-bottom:0">
+      <view class="label">可接受的咨询类型</view>
+      <view class="opt-row">
+        <view class="opt {{onMap[item.id] ? 'sel' : ''}}" wx:for="{{types}}" wx:key="id" data-id="{{item.id}}" bindtap="toggle">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="agree">
+    <view class="agree-check {{agreed ? 'on' : ''}}" bindtap="toggleAgree">{{agreed ? '✓' : ''}}</view>
+    <view class="agree-txt">
+      <text bindtap="toggleAgree">我已阅读并同意</text>
+      <text class="agree-link" catchtap="openDoc" data-kind="terms">《用户服务协议》</text>
+      <text bindtap="toggleAgree">和</text>
+      <text class="agree-link" catchtap="openDoc" data-kind="privacy">《隐私政策》</text>
+    </view>
+  </view>
+  <view class="edit-actions">
+    <view class="btn btn-ghost preview-btn" bindtap="preview">预览主页</view>
+    <view class="btn btn-accent save-btn" bindtap="save">保存</view>
+  </view>
+</view>
+
+<view class="page" wx:else>
+  <view class="empty">正在进入…</view>
+</view>

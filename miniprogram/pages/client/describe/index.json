@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "描述情况",
+  "usingComponents": {
+    "recording": "/components/recording/index"
+  }
+}

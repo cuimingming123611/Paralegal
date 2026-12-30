@@ -1,0 +1,39 @@
+{
+  "pages": [
+    "pages/boot/index",
+    "pages/client/home/index",
+    "pages/client/records/index",
+    "pages/client/record/index",
+    "pages/client/case/index",
+    "pages/client/form/index",
+    "pages/client/describe/index",
+    "pages/client/chat/index",
+    "pages/client/summary/index",
+    "pages/client/success/index",
+    "pages/lawyer/register/index",
+    "pages/lawyer/home/index",
+    "pages/lawyer/leads/index",
+    "pages/lawyer/lead/index",
+    "pages/lawyer/profile/index",
+    "pages/lawyer/edit/index",
+    "pages/lawyer/legal/index",
+    "pages/lawyer/card/index",
+    "pages/lawyer/poster/index"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#1d3a6e",
+    "navigationBarTitleText": "律述通",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f4f6f9"
+  },
+  "usingComponents": {
+    "single-page-tip": "/components/single-page-tip/index"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "permission": {
+    "scope.record": {
+      "desc": "用于把语音转换成文字，填入输入框"
+    }
+  }
+}

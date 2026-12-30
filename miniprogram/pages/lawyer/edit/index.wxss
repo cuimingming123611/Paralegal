@@ -1,0 +1,52 @@
+.photo-ph-ic { width: 68rpx; height: 68rpx; }
+
+.agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin: 8rpx 32rpx 28rpx;
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.agree-check {
+  width: 36rpx;
+  height: 36rpx;
+  margin-top: 4rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid #c6cdd8;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  color: #fff;
+  background: #fff;
+}
+
+.agree-check.on {
+  border-color: var(--brand);
+  background: var(--brand);
+}
+
+.agree-txt { flex: 1; }
+.agree-link { color: var(--brand); }
+
+.edit-actions {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  padding: 0 32rpx 48rpx;
+}
+
+.edit-actions .preview-btn {
+  flex: 0 0 220rpx;
+  width: 220rpx;
+}
+
+.edit-actions .save-btn {
+  flex: 1;
+  width: auto;
+}

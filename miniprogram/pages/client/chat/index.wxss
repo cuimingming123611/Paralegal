@@ -1,0 +1,37 @@
+.chat-screen {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: var(--bg);
+}
+.chat-note { flex-shrink: 0; }
+.chat-scroll { flex: 1; height: 0; min-height: 0; }
+.chat-end { height: 8rpx; }
+.chat-dock {
+  flex-shrink: 0;
+  background: #fff;
+  border-top: 1rpx solid var(--line);
+  padding: 20rpx 32rpx calc(20rpx + env(safe-area-inset-bottom));
+  display: flex;
+  gap: 20rpx;
+  align-items: center;
+}
+.chat-dock.keyboard-on { padding-bottom: 20rpx; }
+.chat-dock .input { flex: 1; border-radius: 40rpx; background: var(--bg); border: none; height: 80rpx; min-height: 80rpx; }
+.mic {
+  flex-shrink: 0;
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 40rpx;
+  background: var(--bg);
+  color: var(--brand);
+  font-size: 22rpx;
+  font-weight: 600;
+}
+.mic image { width: 40rpx; height: 40rpx; }
+.mic.on { background: var(--brand); color: #fff; }
+.mic.wait { color: var(--ink-2); }

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "补充信息",
+  "disableScroll": true,
+  "usingComponents": {
+    "recording": "/components/recording/index"
+  }
+}

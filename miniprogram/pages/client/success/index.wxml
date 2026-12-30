@@ -1,0 +1,15 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
+<view class="page">
+  <view style="text-align:center;padding:96rpx 48rpx 24rpx">
+    <view class="success-mark"><image src="/assets/icons/check-w.svg" /></view>
+    <view style="font-size:40rpx;font-weight:700">已成功提交</view>
+    <view class="muted" style="margin-top:20rpx">记录编号 {{no}}。对方将在 1 个工作日内与您联系，请保持电话畅通。</view>
+  </view>
+  <view class="card">
+    <view class="muted center">接下来您可以</view>
+    <view class="actions" style="margin-top:28rpx">
+      <view class="btn btn-ghost" bindtap="records">查看提交记录</view>
+      <view class="btn btn-primary" bindtap="home">返回个人主页</view>
+    </view>
+  </view>
+</view>

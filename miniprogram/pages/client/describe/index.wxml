@@ -1,0 +1,18 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
+<view class="page with-dock">
+  <view class="progress-wrap">
+    <view class="progress-bar"><view class="i" style="width:40%"></view></view>
+    <view class="progress-txt">2/5 描述情况</view>
+  </view>
+  <view class="card">
+    <view class="label">请用几句话描述您的情况</view>
+    <view class="muted" style="margin-bottom:20rpx">{{guide || '从时间、经过和你现在最希望解决的问题说起即可。'}}</view>
+    <textarea class="textarea" maxlength="2000" placeholder="例如：我们上个月开始合作，约定的事项还没完成，对方一直没有回复……" value="{{description}}" bindinput="onInput" />
+    <view class="voice-btn {{speech === 'recording' ? 'on' : ''}} {{speech === 'recognizing' ? 'wait' : ''}}" catchtouchstart="onVoiceStart" catchtouchend="onVoiceEnd" catchtouchcancel="onVoiceEnd">
+      <image class="voice-ic" src="{{speech === 'recording' ? '/assets/icons/mic-w.svg' : '/assets/icons/mic.svg'}}" />
+      <text>{{speech === 'recording' ? '松手结束' : speech === 'recognizing' ? '正在识别' : '按住说话'}}</text>
+    </view>
+  </view>
+  <view class="dock"><view class="btn btn-primary" bindtap="next">下一步 · 补充信息</view></view>
+  <recording show="{{speech === 'recording'}}" />
+</view>

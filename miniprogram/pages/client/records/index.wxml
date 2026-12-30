@@ -1,0 +1,27 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
+<view class="page has-tab">
+  <view class="section-head">
+    <view class="t">我的咨询记录</view>
+  </view>
+  <view class="hint" style="padding:0 32rpx 8rpx">您提交过的咨询与信息整理记录</view>
+  <view class="card list" wx:if="{{list.length}}">
+    <view class="lead-item" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="open">
+      <view class="info">
+        <view class="tt">{{item.caseName}}咨询</view>
+        <view class="sub">{{item.oneLine}}</view>
+      </view>
+      <view class="right">
+        <view class="time">{{item.time}}</view>
+        <text class="tag {{item.status === 'processed' ? 'tag-green' : 'tag-red'}}">{{item.status === 'processed' ? '已处理' : '待处理'}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="card" wx:else>
+    <view class="empty" style="padding:80rpx 40rpx">
+      <view class="big">📋</view>
+      <view class="muted">暂无咨询记录</view>
+      <view class="btn btn-primary" style="margin-top:24rpx" bindtap="home">去咨询</view>
+    </view>
+  </view>
+  <tab-bar role="client" active="records" />
+</view>

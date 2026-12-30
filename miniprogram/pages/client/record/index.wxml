@@ -1,0 +1,86 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
+<view class="page" wx:if="{{lead}}">
+  <view class="card list">
+    <view style="padding:32rpx">
+      <view class="row gap">
+        <text class="tag tag-brand">{{lead.caseName}}</text>
+        <text class="tag {{lead.status === 'processed' ? 'tag-green' : 'tag-red'}}">{{lead.status === 'processed' ? '已处理' : '待处理'}}</text>
+      </view>
+      <view style="font-size:34rpx;font-weight:700;margin-top:20rpx">{{lead.caseName}}咨询</view>
+      <view class="muted">提交于 {{time}}<text wx:if="{{lead.lawyer && lead.lawyer.name}}"> · {{lead.lawyer.name}}</text></view>
+    </view>
+  </view>
+  <view class="detail-tabs">
+    <view class="detail-tab {{tab === 'summary' ? 'active' : ''}}" data-tab="summary" bindtap="setTab">信息摘要</view>
+    <view class="detail-tab {{tab === 'main' ? 'active' : ''}}" data-tab="main" bindtap="setTab">主要信息</view>
+    <view class="detail-tab {{tab === 'extra' ? 'active' : ''}}" data-tab="extra" bindtap="setTab">补充信息</view>
+  </view>
+  <view class="card" wx:if="{{tab === 'summary'}}">
+    <view class="section-title">事项概述</view>
+    <view class="summary-block">
+      <view class="sb-title"><text class="bar"></text>一句话概述</view>
+      <view class="sb-body">{{s.one_line || lead.oneLine || '—'}}</view>
+    </view>
+    <view class="summary-block">
+      <view class="sb-title"><text class="bar"></text>关键时间线</view>
+      <view class="timeline">
+        <view class="timeline-item" wx:for="{{s.timeline}}" wx:key="*this">{{item}}</view>
+        <view class="muted" wx:if="{{!s.timeline.length}}">—</view>
+      </view>
+    </view>
+    <view class="summary-block"><view class="sb-title"><text class="bar"></text>主要争议</view><view class="sb-body">{{s.dispute || '—'}}</view></view>
+    <view class="summary-block"><view class="sb-title"><text class="bar"></text>您的诉求</view><view class="sb-body">{{s.demand || '—'}}</view></view>
+    <view class="summary-block">
+      <view class="sb-title"><text class="bar"></text>已有证据</view>
+      <view class="sb-body" wx:for="{{s.evidence}}" wx:key="*this">· {{item}}</view>
+      <view class="muted" wx:if="{{!s.evidence.length}}">—</view>
+    </view>
+    <view class="summary-block" style="margin-bottom:0">
+      <view class="sb-title amber"><text class="bar"></text>待核实信息</view>
+      <view class="sb-body">{{s.missing || '—'}}</view>
+    </view>
+  </view>
+  <view class="card" wx:elif="{{tab === 'main'}}">
+    <view class="section-title">我填写的主要信息</view>
+    <view class="kv-row {{ans.hasFiles ? 'att-row' : ''}}" wx:for="{{answers}}" wx:for-item="ans" wx:for-index="aidx" wx:key="label">
+      <view class="kv-k">{{ans.label}}</view>
+      <view class="kv-v">
+        <block wx:if="{{ans.hasFiles}}">
+          <view class="att-imgs" wx:if="{{ans.images.length}}">
+            <image
+              wx:for="{{ans.images}}"
+              wx:for-item="img"
+              wx:key="id"
+              class="att-thumb"
+              src="{{img.src}}"
+              mode="aspectFill"
+              data-aidx="{{aidx}}"
+              data-fidx="{{img.fi}}"
+              bindtap="openAnswerFile"
+            />
+          </view>
+          <view class="att-file" wx:for="{{ans.docs}}" wx:for-item="doc" wx:key="id">
+            <text class="att-badge">{{doc.extText || 'FILE'}}</text>
+            <view class="att-meta">
+              <view class="att-fname">{{doc.name}}</view>
+              <view class="muted">{{doc.sizeText}}</view>
+            </view>
+            <view class="att-open" data-aidx="{{aidx}}" data-fidx="{{doc.fi}}" bindtap="openAnswerFile">查看</view>
+          </view>
+        </block>
+        <block wx:else>{{ans.value}}</block>
+      </view>
+    </view>
+    <view class="muted" wx:if="{{!answers.length}}">暂无</view>
+    <view class="section-title" wx:if="{{lead.description}}">情况描述</view>
+    <view class="sb-body" wx:if="{{lead.description}}">{{lead.description}}</view>
+  </view>
+  <view class="card" wx:else>
+    <view class="section-title">对话记录</view>
+    <view class="fu-item" wx:for="{{lead.followupQA}}" wx:key="index">
+      <view class="fu-q"><text class="fu-tag">补充提问</text><text>{{item.question}}</text></view>
+      <view class="fu-a"><text class="fu-tag fu-tag-a">回答</text><text>{{item.answer}}</text></view>
+    </view>
+    <view class="muted" wx:if="{{!lead.followupQA.length}}">暂无补充对话</view>
+  </view>
+</view>

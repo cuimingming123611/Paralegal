@@ -1,0 +1,102 @@
+<view wx:if="{{show}}" class="sp">
+  <block wx:if="{{lawyerId}}">
+    <block wx:if="{{lawyer}}">
+      <view class="hero">
+        <view class="hero-inner">
+          <image wx:if="{{photo}}" class="photo" src="{{photo}}" mode="aspectFill" />
+          <view wx:else class="photo photo-fallback">{{initial}}</view>
+          <view class="id">
+            <view class="name">{{lawyer.name}}</view>
+            <view class="firm"><image src="/assets/icons/company-w.svg" /><text>{{lawyer.firm || '单位待补充'}}</text></view>
+            <view class="phone"><image src="/assets/icons/tel-w.svg" /><text>{{lawyer.phone || '待补充'}}</text></view>
+          </view>
+        </view>
+      </view>
+      <view class="card overlap">
+        <view class="section-title">擅长方向</view>
+        <view class="section-sub">可选择以下咨询类型，点击即可开始咨询</view>
+        <view class="field-chips">
+          <view class="field-chip" wx:for="{{lawyer.caseTypes}}" wx:key="id">
+            <view class="fc-ic tone-{{item.icon || 'contract'}}"><image src="/assets/icons/{{item.icon || 'contract'}}.svg" /></view>
+            <text>{{item.name}}</text>
+          </view>
+        </view>
+        <view class="muted" wx:if="{{!lawyer.caseTypes.length}}">还没有设置咨询类型</view>
+      </view>
+      <view class="card" wx:if="{{lawyer.intro}}">
+        <view class="section-title">个人履历</view>
+        <view class="intro">{{lawyer.intro}}</view>
+      </view>
+      <view class="disclaimer">本页信息仅供了解个人背景。如需进一步沟通，请点击底部前往小程序整理情况。</view>
+      <view class="bottom-hint">点击底部「前往小程序」查看完整主页并在线咨询</view>
+    </block>
+    <view wx:else class="spt">
+      <view class="spt-card">
+        <view class="spt-logo">律述通</view>
+        <view class="spt-title">{{loading ? '正在加载个人主页…' : (error || '主页加载失败')}}</view>
+        <view class="spt-desc">点击底部「前往小程序」查看完整内容</view>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="promo">
+    <view class="promo-hero">
+      <view class="promo-badge">个人名片 · 高效沟通</view>
+      <view class="promo-h1">
+        <view>让每一次沟通，</view>
+        <view>都从一张<text class="gold">个人名片</text>开始</view>
+      </view>
+      <view class="promo-sub">分享个人名片：扫码即可看到照片、履历和联系方式，并按要点补充咨询信息，让沟通更高效。</view>
+    </view>
+
+    <view class="promo-stats">
+      <view class="promo-stat"><view class="v">800<text class="u">+</text></view><view class="k">已制作名片</view></view>
+      <view class="promo-stat"><view class="v">3.2<text class="u">万</text></view><view class="k">累计咨询沟通</view></view>
+      <view class="promo-stat"><view class="v">2<text class="u">倍</text></view><view class="k">线索转化提升</view></view>
+    </view>
+
+    <view class="promo-section">
+      <view class="promo-head">
+        <view class="t">个人介绍，你是否有这些困扰？</view>
+        <view class="s">传统口碑获客慢、渠道分散难沉淀</view>
+      </view>
+      <view class="pain-grid">
+        <view class="pain-card"><view class="ic">📇</view><view class="tt">名片难传播</view><view class="ds">纸质名片易丢，微信名片信息单一，客户难记住你</view></view>
+        <view class="pain-card"><view class="ic">💬</view><view class="tt">咨询前信息散乱</view><view class="ds">对方描述不清，反复沟通才能把事情说清楚</view></view>
+        <view class="pain-card"><view class="ic">📋</view><view class="tt">线索难管理</view><view class="ds">各渠道线索分散在微信里，容易遗漏、跟进无序</view></view>
+        <view class="pain-card"><view class="ic">⏳</view><view class="tt">时间成本高</view><view class="ds">大量时间花在重复沟通与基础信息整理上</view></view>
+      </view>
+    </view>
+
+    <view class="promo-section">
+      <view class="promo-head">
+        <view class="t">为你解决这一切</view>
+        <view class="s">用于分享个人名片，并辅助整理咨询信息</view>
+      </view>
+      <view class="feature-list">
+        <view class="feature">
+          <view class="fic" style="background:#eef3fb">📱</view>
+          <view class="fb"><view class="ft">专属名片主页</view><view class="fd">展示照片、履历、擅长领域，扫码即见你的专业形象，像宣传海报一样传播。</view></view>
+        </view>
+        <view class="feature">
+          <view class="fic" style="background:#e2f4ea">📝</view>
+          <view class="fb"><view class="ft">咨询信息整理</view><view class="fd">引导用户按要点补充情况，整理成便于查看的记录，减少反复沟通。</view></view>
+        </view>
+        <view class="feature">
+          <view class="fic" style="background:#f7f0df">🗂️</view>
+          <view class="fb"><view class="ft">线索统一管理</view><view class="fd">所有咨询线索汇总一处，待处理/已处理一目了然，跟进状态清晰可追踪。</view></view>
+        </view>
+        <view class="feature">
+          <view class="fic" style="background:#fdf1dc">📤</view>
+          <view class="fb"><view class="ft">一键分享</view><view class="fd">把主页装进名片一键分享，客户直接看到你的信息，支持一键致电。</view></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="promo-footer">
+      <view class="brand">律述通 · 个人名片与咨询整理</view>
+      <view>让专业被更多人看见 · 让获客更简单</view>
+    </view>
+
+    <view class="promo-hint">点击底部「前往小程序」制作专属名片</view>
+  </view>
+</view>

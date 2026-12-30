@@ -1,0 +1,53 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
+<view class="page has-tab" wx:if="{{lawyer}}">
+  <view class="hero-poster">
+    <view class="poster-inner" style="position: relative; left: 0rpx; top: -37rpx">
+      <image wx:if="{{photo}}" class="poster-photo" src="{{photo}}" mode="aspectFill" />
+      <view wx:else class="poster-photo poster-photo-fallback">{{initial}}</view>
+      <view class="poster-id">
+        <view class="poster-name">{{lawyer.name}}</view>
+        <view class="poster-firm">
+          <image src="/assets/icons/company-w.svg" />
+          <text>{{lawyer.firm || '单位待补充'}}</text>
+        </view>
+        <view class="hero-phone" bindtap="call">
+          <image src="/assets/icons/tel-w.svg" />
+          <text>{{lawyer.phone || '待补充'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="card overlap-card" style="position: relative; left: 0rpx; top: -63rpx">
+    <view class="section-title" style="margin-top:0">擅长方向</view>
+    <view class="section-sub">可选择以下咨询类型，点击即可开始咨询</view>
+    <view class="field-chips">
+      <view class="field-chip" wx:for="{{lawyer.caseTypes}}" wx:key="id" data-id="{{item.id}}" bindtap="pickCase">
+        <view class="fc-ic tone-{{item.icon || 'contract'}}"><image src="/assets/icons/{{item.icon || 'contract'}}.svg" /></view>
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+    <view class="muted" wx:if="{{!lawyer.caseTypes.length}}">还没有设置咨询类型</view>
+  </view>
+  <view class="card" wx:if="{{lawyer.intro}}" style="position: relative; left: 0rpx; top: -62rpx">
+    <view class="section-title">个人履历</view>
+    <view class="intro-body">{{lawyer.intro}}</view>
+  </view>
+  <view class="disclaimer" style="position: relative; left: 0rpx; top: -62rpx">本页信息仅供了解个人背景。如需进一步沟通，请点击下方按钮整理情况。</view>
+  <view class="pad" wx:if="{{singlePage}}">
+    <view class="hint" style="text-align:center">点击底部「前往小程序」查看完整主页并在线咨询</view>
+  </view>
+  <view class="pad" wx:else style="position: relative; left: 0rpx; top: -62rpx">
+    <view wx:if="{{authorized}}" class="btn btn-accent" bindtap="consult">立即咨询 · 免费整理情况</view>
+    <view wx:else class="btn btn-accent" bindtap="goAuthorize">前往授权</view>
+    <view class="link" style="margin-top:28rpx" bindtap="makeCard">制作同款名片</view>
+  </view>
+  
+  <tab-bar wx:if="{{!singlePage}}" role="client" active="info" />
+</view>
+<view class="page" wx:elif="{{error}}">
+  <view class="card empty">{{error}}<view class="btn btn-accent" style="margin-top:24rpx" bindtap="load">重试</view></view>
+</view>
+<view class="page" wx:else>
+  <view class="empty">正在加载…</view>
+</view>
+

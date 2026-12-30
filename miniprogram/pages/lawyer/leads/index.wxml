@@ -1,0 +1,25 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
+<view class="page has-tab">
+  <view class="chips">
+    <view class="chip {{status === '' ? 'sel' : ''}}" data-status="" bindtap="setStatus">全部</view>
+    <view class="chip {{status === 'submitted' ? 'sel' : ''}}" data-status="submitted" bindtap="setStatus">待处理</view>
+    <view class="chip {{status === 'processed' ? 'sel' : ''}}" data-status="processed" bindtap="setStatus">已处理</view>
+  </view>
+  <view class="card list" wx:if="{{items.length}}">
+    <view class="lead-item" wx:for="{{items}}" wx:key="id" data-id="{{item.id}}" bindtap="open">
+      <view class="{{item.unread ? 'unread-dot' : 'dot-slot'}}"></view>
+      <view class="info">
+        <view class="tt">{{item.name}} · {{item.caseName}}</view>
+        <view class="sub">{{item.channel || '个人主页'}} · {{item.oneLine}}</view>
+      </view>
+      <view class="right">
+        <view class="time">{{item.time}}</view>
+        <text class="tag {{item.status === 'processed' ? 'tag-green' : 'tag-red'}}">{{item.status === 'processed' ? '已处理' : '待处理'}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="card" wx:else>
+    <view class="empty" style="padding:64rpx"><view class="big">📋</view><view class="muted">该状态下暂无线索</view></view>
+  </view>
+  <tab-bar role="lawyer" active="leads" />
+</view>

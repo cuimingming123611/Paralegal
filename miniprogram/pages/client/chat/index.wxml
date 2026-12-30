@@ -1,0 +1,43 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
+<view class="chat-screen" style="height: calc(100vh - {{keyboardHeight}}px);">
+  <view class="progress-wrap">
+    <view class="progress-bar"><view class="i" style="width:60%"></view></view>
+    <view class="progress-txt">3/5 补充信息 · 第 {{round || 1}} / {{maxRounds || 3}} 轮</view>
+  </view>
+  <view class="disclaimer chat-note">围绕当前事项补充关键信息，一次确认一个问题；回答「不知道」或跳过均可。</view>
+  <scroll-view class="chat-scroll" scroll-y scroll-into-view="{{anchor}}" scroll-with-animation>
+    <view class="chat-area">
+      <block wx:for="{{history}}" wx:key="index">
+        <view class="msg ai">
+          <view class="ai-ico">问</view>
+          <view class="bubble">{{item.question}}</view>
+        </view>
+        <view class="msg user">
+          <view class="bubble">{{item.answer}}</view>
+        </view>
+      </block>
+      <view class="msg ai" wx:if="{{question || thinking}}">
+        <view class="ai-ico">问</view>
+        <view class="bubble">
+          <text wx:if="{{question}}">{{question}}</text>
+          <view class="typing" wx:else><view class="d"></view><view class="d"></view><view class="d"></view></view>
+        </view>
+      </view>
+      <view class="muted" wx:if="{{error}}">{{error}}</view>
+      <view id="chat-end" class="chat-end"></view>
+    </view>
+  </scroll-view>
+  <view class="chat-actions" wx:if="{{question && !thinking}}">
+    <view class="btn btn-ghost btn-sm" bindtap="skip">跳过本题</view>
+    <view class="btn btn-primary btn-sm" bindtap="finish">信息已充分，完成整理</view>
+  </view>
+  <view class="chat-dock {{keyboardHeight ? 'keyboard-on' : ''}}" wx:if="{{question && !thinking}}">
+    <view class="mic {{speech === 'recording' ? 'on' : ''}} {{speech === 'recognizing' ? 'wait' : ''}}" catchtouchstart="onVoiceStart" catchtouchend="onVoiceEnd" catchtouchcancel="onVoiceEnd">
+      <text wx:if="{{speech === 'recognizing'}}">识别中</text>
+      <image wx:else src="{{speech === 'recording' ? '/assets/icons/mic-w.svg' : '/assets/icons/mic.svg'}}" />
+    </view>
+    <input class="input" placeholder="输入您的回答，或点「跳过」" value="{{draft}}" bindinput="onDraft" confirm-type="send" bindconfirm="send" adjust-position="{{false}}" hold-keyboard cursor-spacing="24" bindkeyboardheightchange="onKeyboard" bindfocus="onFocus" bindblur="onInputBlur" />
+    <view class="send" bindtap="send"><image src="/assets/icons/send-w.svg" /></view>
+  </view>
+  <recording show="{{speech === 'recording'}}" />
+</view>

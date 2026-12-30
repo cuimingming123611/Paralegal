@@ -1,0 +1,38 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
+<view class="page has-tab" wx:if="{{lawyer}}">
+  <view class="share-intro">
+    <view class="share-title">把主页装进名片，一键分享给客户</view>
+    <view class="share-sub">对方打开后，直接看到您的个人主页，可一键致电或在线咨询</view>
+  </view>
+  <view class="share-card">
+    <view class="share-card-bar"></view>
+    <view class="share-card-top">
+      <image wx:if="{{photo}}" class="share-card-photo" src="{{photo}}" mode="aspectFill" />
+      <view wx:else class="share-card-photo share-card-photo-fallback">{{initial}}</view>
+      <view class="share-card-id">
+        <view class="share-card-name">{{lawyer.name}}</view>
+        <view class="share-card-firm"><image src="/assets/icons/company.svg" />{{lawyer.firm || '单位待补充'}}</view>
+        <view class="share-card-phone"><image src="/assets/icons/phone.svg" />{{lawyer.phone || '待补充'}}</view>
+      </view>
+    </view>
+    <view class="share-card-fields">
+      <view class="share-chip" wx:for="{{lawyer.caseTypes}}" wx:key="id">
+        <image src="/assets/icons/{{item.icon || 'contract'}}.svg" />{{item.name}}
+      </view>
+    </view>
+    <view class="share-card-intro">{{lawyer.intro}}</view>
+    
+  </view>
+  <view class="hint" style="padding:0 32rpx 8rpx">对方打开后看到您的个人主页，点击「立即咨询」即可按提示填写情况。</view>
+  <view class="pad">
+    <button class="btn btn-accent" open-type="share" style="width: 679rpx; display: flex; box-sizing: border-box; left: 0rpx; top: 0rpx"><image class="btn-ic" src="/assets/icons/share-w.svg" />分享主页给客户</button>
+    <view class="actions" style="margin-top:20rpx">
+      <view class="btn btn-ghost" bindtap="preview">预览主页</view>
+      <view class="btn btn-ghost" bindtap="shareTimeline">分享到朋友圈</view>
+    </view>
+  </view>
+  <tab-bar role="lawyer" active="mine" />
+</view>
+<view class="page" wx:else>
+  <view class="empty">{{error || '正在进入…'}}</view>
+</view>

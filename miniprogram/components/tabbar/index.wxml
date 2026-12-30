@@ -1,0 +1,26 @@
+<view class="tabbar">
+  <block wx:if="{{role === 'client'}}">
+    <view class="tab {{active === 'info' ? 'active' : ''}}" data-key="info" bindtap="go">
+      <image class="tab-ic" src="/assets/icons/{{active === 'info' ? 'mine-on' : 'mine'}}.svg" />
+      <text>个人主页</text>
+    </view>
+    <view class="tab {{active === 'records' ? 'active' : ''}}" data-key="records" bindtap="go">
+      <image class="tab-ic" src="/assets/icons/{{active === 'records' ? 'leads-on' : 'leads'}}.svg" />
+      <text>咨询记录</text>
+    </view>
+  </block>
+  <block wx:else>
+    <view class="tab {{active === 'home' ? 'active' : ''}}" data-key="home" bindtap="go">
+      <image class="tab-ic" src="/assets/icons/{{active === 'home' ? 'home-on' : 'home'}}.svg" />
+      <text>工作台</text>
+    </view>
+    <view class="tab {{active === 'leads' ? 'active' : ''}}" data-key="leads" bindtap="go">
+      <image class="tab-ic" src="/assets/icons/{{active === 'leads' ? 'leads-on' : 'leads'}}.svg" />
+      <text>线索</text>
+    </view>
+    <view class="tab {{active === 'mine' ? 'active' : ''}}" data-key="mine" bindtap="go">
+      <image class="tab-ic" src="/assets/icons/{{active === 'mine' ? 'mine-on' : 'mine'}}.svg" />
+      <text>我的</text>
+    </view>
+  </block>
+</view>

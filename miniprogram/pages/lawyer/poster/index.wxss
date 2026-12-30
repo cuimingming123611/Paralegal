@@ -1,0 +1,2 @@
+.poster-wrap { padding: 32rpx; display: flex; justify-content: center; }
+.poster-img { width: 100%; max-width: 640rpx; border-radius: 24rpx; box-shadow: 0 8rpx 32rpx rgba(29, 58, 110, .16); background: #1d3a6e; }
