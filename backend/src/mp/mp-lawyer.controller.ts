@@ -173,7 +173,7 @@ export class MpLawyerController {
         scene: lawyer.id,
         page: 'pages/client/home/index',
         check_path: false,
-        env_version: this.config.get<string>('WX_ENV_VERSION') || 'develop',
+        env_version: this.config.get<string>('WX_ENV_VERSION') || 'release',
       }),
     });
     const buf = Buffer.from(await res.arrayBuffer());
