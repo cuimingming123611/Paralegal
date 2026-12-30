@@ -1,3 +1,4 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
 <view class="page">
   <view style="text-align:center;padding:96rpx 48rpx 24rpx">
     <view class="success-mark"><image src="/assets/icons/check-w.svg" /></view>

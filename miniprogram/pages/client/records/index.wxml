@@ -1,3 +1,4 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
 <view class="page has-tab">
   <view class="section-head">
     <view class="t">我的咨询记录</view>

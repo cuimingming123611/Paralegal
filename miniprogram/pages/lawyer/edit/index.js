@@ -150,7 +150,7 @@ Page(withShare({
     } else {
       lawyer = await request({ url: '/mp/lawyer/profile', method: 'PUT', data });
     }
-    wx.setStorageSync('me_lawyer', { id: lawyer.id, status: lawyer.status });
+    wx.setStorageSync('me_lawyer', { id: lawyer.id, name: lawyer.name, status: lawyer.status });
     let photoWarning = '';
     if (this.pendingPhoto) {
       try {

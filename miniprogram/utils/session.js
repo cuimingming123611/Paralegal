@@ -55,8 +55,9 @@ function parseLawyerId(raw) {
 }
 
 function viewLawyerId() {
-  const app = getApp();
-  const fromApp = parseLawyerId(app.globalData && app.globalData.lawyerId);
+  const app = getApp() || {};
+  const global = app.globalData || {};
+  const fromApp = parseLawyerId(global.lawyerId);
   const fromStore = parseLawyerId(wx.getStorageSync('view_lawyer_id'));
   const id = fromApp || fromStore;
   if (app.globalData) app.globalData.lawyerId = id;
@@ -66,13 +67,15 @@ function viewLawyerId() {
 function setViewLawyer(id) {
   const next = parseLawyerId(id);
   if (!next) return;
-  const app = getApp();
+  const app = getApp() || {};
+  if (!app.globalData) app.globalData = {};
   app.globalData.lawyerId = next;
   wx.setStorageSync('view_lawyer_id', next);
 }
 
 function intake() {
-  const app = getApp();
+  const app = getApp() || {};
+  if (!app.globalData) app.globalData = {};
   if (!app.globalData.intake) {
     app.globalData.intake = { formAnswers: [], description: '', followupQA: [] };
   }

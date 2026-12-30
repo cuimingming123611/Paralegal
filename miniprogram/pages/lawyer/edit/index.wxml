@@ -1,3 +1,4 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
 <view class="page" wx:if="{{error}}">
   <view class="card empty">{{error}}<view class="btn btn-accent" style="margin-top:24rpx" bindtap="load">重试</view></view>
 </view>

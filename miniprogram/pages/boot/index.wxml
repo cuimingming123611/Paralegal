@@ -61,7 +61,7 @@
   </view>
 
   <view class="promo-bar">
-    <view class="promo-btn" bindtap="makeCard">{{authorized ? '立即制作专属名片' : '前往授权'}}</view>
+    <view class="promo-btn" bindtap="makeCard">{{singlePage ? '前往小程序制作名片' : (authorized ? '立即制作专属名片' : '前往授权')}}</view>
   </view>
 </view>
 <view class="page promo" wx:else>

@@ -17,13 +17,17 @@
     "pages/lawyer/profile/index",
     "pages/lawyer/edit/index",
     "pages/lawyer/legal/index",
-    "pages/lawyer/card/index"
+    "pages/lawyer/card/index",
+    "pages/lawyer/poster/index"
   ],
   "window": {
     "navigationBarBackgroundColor": "#1d3a6e",
     "navigationBarTitleText": "律述通",
     "navigationBarTextStyle": "white",
     "backgroundColor": "#f4f6f9"
+  },
+  "usingComponents": {
+    "single-page-tip": "/components/single-page-tip/index"
   },
   "sitemapLocation": "sitemap.json",
   "style": "v2",

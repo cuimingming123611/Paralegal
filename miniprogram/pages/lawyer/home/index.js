@@ -11,7 +11,7 @@ Page(withShare({
     try {
       await ensureLogin();
       const home = await request({ url: '/mp/lawyer/home', toast: false });
-      wx.setStorageSync('me_lawyer', { id: home.lawyer.id, status: home.lawyer.status });
+      wx.setStorageSync('me_lawyer', { id: home.lawyer.id, name: home.lawyer.name, status: home.lawyer.status });
       const hour = new Date().getHours();
       const hello = hour < 12 ? '早上好' : hour < 18 ? '下午好' : '晚上好';
       home.recent = (home.recent || []).map((l) => ({ ...l, time: fmtTime(l.submittedAt) }));
@@ -29,5 +29,8 @@ Page(withShare({
   },
   card() {
     wx.navigateTo({ url: '/pages/lawyer/card/index' });
+  },
+  poster() {
+    wx.navigateTo({ url: '/pages/lawyer/poster/index' });
   },
 }));

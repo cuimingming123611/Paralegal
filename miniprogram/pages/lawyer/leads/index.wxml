@@ -1,3 +1,4 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
 <view class="page has-tab">
   <view class="chips">
     <view class="chip {{status === '' ? 'sel' : ''}}" data-status="" bindtap="setStatus">全部</view>

@@ -1,10 +1,14 @@
 const { request } = require('../../utils/request');
 const { hasLogin, authorize } = require('../../utils/session');
-const { withShare } = require('../../utils/share');
+const { withShare, isSinglePage } = require('../../utils/share');
 
 Page(withShare({
-  data: { ready: false, authorized: false, error: '' },
+  data: { ready: false, authorized: false, error: '', singlePage: false },
   onLoad() {
+    if (isSinglePage()) {
+      this.setData({ ready: true, authorized: false, singlePage: true });
+      return;
+    }
     this.enter();
   },
   async enter() {
@@ -32,7 +36,14 @@ Page(withShare({
     this.setData({ ready: true });
     return false;
   },
+  singlePageTip() {
+    wx.showToast({ title: '请点击底部「前往小程序」继续', icon: 'none', duration: 2500 });
+  },
   async makeCard() {
+    if (this.data.singlePage) {
+      this.singlePageTip();
+      return;
+    }
     if (!this.data.authorized) {
       try {
         await authorize();
@@ -46,4 +57,4 @@ Page(withShare({
     }
     wx.navigateTo({ url: '/pages/lawyer/edit/index' });
   },
-}));
+}, { singlePage: true }));

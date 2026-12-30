@@ -31,4 +31,7 @@ Page(withShare({
   card() {
     wx.navigateTo({ url: '/pages/lawyer/card/index' });
   },
+  poster() {
+    wx.navigateTo({ url: '/pages/lawyer/poster/index' });
+  },
 }));

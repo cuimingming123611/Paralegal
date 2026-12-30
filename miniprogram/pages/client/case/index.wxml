@@ -1,3 +1,4 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
 <view class="page">
   <view class="section-head"><view class="t">您想咨询哪类问题？</view></view>
   <view class="muted" style="padding:0 32rpx 16rpx">选择后补充相关情况，便于沟通，全程约 2 分钟。只显示对方接受的咨询类型。</view>

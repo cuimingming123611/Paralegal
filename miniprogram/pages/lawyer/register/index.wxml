@@ -1,1 +1,2 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
 <view class="page"><view class="empty">正在进入…</view></view>

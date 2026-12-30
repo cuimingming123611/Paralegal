@@ -9,7 +9,6 @@ function sharePath(lawyer) {
 Page(withShare({
   data: { lawyer: null, photo: '', initial: '', code: '', codeError: '', error: '' },
   onShow() {
-    wx.showShareMenu({ menus: ['shareAppMessage'] });
     this.load();
   },
   async load() {
@@ -38,5 +37,11 @@ Page(withShare({
     if (!lawyer) return;
     setViewLawyer(lawyer.id);
     wx.navigateTo({ url: sharePath(lawyer) });
+  },
+  shareTimeline() {
+    const lawyer = this.data.lawyer;
+    if (!lawyer) return;
+    setViewLawyer(lawyer.id);
+    wx.navigateTo({ url: sharePath(lawyer) + '&guide=timeline' });
   },
 }));

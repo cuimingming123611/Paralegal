@@ -233,6 +233,8 @@ button.btn::after { border: none; }
 .lead-item .right { text-align: right; flex-shrink: 0; }
 .lead-item .time { font-size: 22rpx; color: var(--ink-3); margin-bottom: 8rpx; }
 .lead-item .arrow { width: 32rpx; height: 32rpx; flex-shrink: 0; }
+button.invite-item { width: 100%; margin: 0; padding: 28rpx 32rpx; line-height: 1.4; text-align: left; background: #fff; border-radius: 0; font-size: inherit; font-weight: normal; color: inherit; box-sizing: border-box; }
+button.invite-item::after { border: none; }
 .unread-dot { width: 16rpx; height: 16rpx; border-radius: 50%; background: var(--red); flex-shrink: 0; }
 .dot-slot { width: 16rpx; flex-shrink: 0; }
 

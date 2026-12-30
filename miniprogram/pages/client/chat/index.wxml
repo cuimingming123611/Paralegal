@@ -1,3 +1,4 @@
+<single-page-tip show="{{singlePageBlocked}}" lawyer-id="{{singlePageLawyerId}}" />
 <view class="chat-screen" style="height: calc(100vh - {{keyboardHeight}}px);">
   <view class="progress-wrap">
     <view class="progress-bar"><view class="i" style="width:60%"></view></view>
